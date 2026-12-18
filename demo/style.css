@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+:root { color: #153c33; background: #faf5e7; font: 18px/1.55 system-ui, sans-serif; }
+body { max-width: 1240px; margin: auto; padding: 0 clamp(20px, 5vw, 72px); }
+header, footer, nav, .brand, .button { display: flex; align-items: center; gap: 1.5rem; }
+header, footer { justify-content: space-between; padding: 1.3rem 0; border-bottom: 1px solid #abb7a4; }
+a { color: inherit; font-weight: 650; text-underline-offset: 5px; }
+nav a, .brand, .button { text-decoration: none; }
+nav a:hover, .brand:hover { text-decoration: underline; }
+.brand { font: bold 1.65rem Georgia, serif; letter-spacing: -.05em; gap: .4rem; }
+.brand span { color: #b6461a; font-size: 1.4em; transform: rotate(-20deg); }
+main { padding: clamp(2.5rem, 8vw, 6rem) 0; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 7%; }
+h1 { font: 500 clamp(3rem, 6.3vw, 5.3rem)/.99 Georgia, serif; letter-spacing: -.06em; margin: .3em 0; }
+p { max-width: 38ch; }
+.kicker, figcaption, footer { font: 700 .76rem/1.5 monospace; letter-spacing: .09em; text-transform: uppercase; }
+.kicker { color: #9d401a; }
+.button { display: inline-flex; background: #153c33; color: white; padding: .8rem 1.3rem; border-radius: 2rem; margin: .6rem .7rem 0 0; }
+.button:hover { background: #245b48; }
+figure { margin: 0; }
+img { display: block; width: 100%; border-radius: 48% 48% 5px 5px; }
+figcaption { margin-top: .7rem; text-align: center; }
+footer { border-top: 1px solid #abb7a4; border-bottom: 0; }
+form { max-width: 460px; }
+fieldset { margin: 1.6rem 0 .6rem; padding: 1rem; border: 1px solid #abb7a4; }
+label { display: block; padding: .5rem 0; cursor: pointer; }
+input { width: 20px; height: 20px; vertical-align: middle; accent-color: #153c33; }
+@media (max-width: 850px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  figure { max-width: 490px; }
+  nav, header { gap: .8rem; font-size: .9rem; }
+  .brand { font-size: 1.35rem; }
+}
+/* Intentional layout failures on the walk detail page. */
+#meeting { white-space: nowrap; width: 225px; overflow: hidden; }
+@media (max-width: 500px) {
+  #distance { width: 540px; max-width: none; background: #f7c788; padding: .65rem 1rem; }
+}
