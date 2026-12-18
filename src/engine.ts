@@ -62,11 +62,13 @@ function brokenLink(target: Visit, href: string, selector: string): Issue | unde
   };
 }
 
-export async function inspectSite(input: string, outputRoot = "artifacts", scenario: NetworkScenario = { name: "baseline" }) {
+export async function inspectSite(input: string, outputRoot = "artifacts", scenario: NetworkScenario = { name: "baseline" },
+                                  onDirectory?: (directory: string) => void) {
   const start = localTarget(input);
   const startedAt = now();
   await mkdir(outputRoot, { recursive: true });
   const directory = await mkdtemp(join(outputRoot, "run-"));
+  onDirectory?.(directory);
   const browser = await chromium.launch();
   const visits: Visit[] = [];
   const urls = new Set([start.href]);

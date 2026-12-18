@@ -28,7 +28,8 @@ export function runGit(cwd: string, args: string[], input?: string) {
     PATH: `${dirname(executable)};C:\\Windows\\System32;C:\\Windows`, SystemRoot: "C:\\Windows",
     ComSpec: "C:\\Windows\\System32\\cmd.exe", NoDefaultCurrentDirectoryInExePath: "1",
   } : { PATH: "/usr/bin:/bin" };
-  return execFileSync(executable, args, { cwd, env, input, shell: false, encoding: "utf8", stdio: "pipe" });
+  return execFileSync(executable, args, { cwd, env, input, shell: false, encoding: "utf8", stdio: "pipe",
+    timeout: 30_000, killSignal: "SIGKILL" });
 }
 
 export function git(cwd: string, ...args: string[]) {

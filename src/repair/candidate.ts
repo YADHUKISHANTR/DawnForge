@@ -25,8 +25,8 @@ export async function receiptHashes(directory: string) {
     [name, hash("sha256", await readFile(join(directory, name)))])));
 }
 
-export async function generate(target: Target, input: string) {
-  return run(target, await loadFinding(target, input));
+export async function generate(target: Target, input: string, onDirectory?: (directory: string) => void) {
+  return run(target, await loadFinding(target, input), undefined, onDirectory);
 }
 
 // Retry only a failed startup, never a partially completed edit. Keep all prior receipts in place.
@@ -41,8 +41,9 @@ export async function retry(input: string) {
   return run(job.target, source, { plan, from: basename(job.directory) });
 }
 
-async function run(target: Target, source: Evidence, previous?: { plan: Plan; from: string }) {
+async function run(target: Target, source: Evidence, previous?: { plan: Plan; from: string }, onDirectory?: (directory: string) => void) {
   const job = await prepare(target);
+  onDirectory?.(job.directory);
   const startedAt = new Date().toISOString();
   await save(job.directory, "source.json", { job, source, startedAt, reusedPlanFrom: previous?.from });
   let phase = "delegation";
