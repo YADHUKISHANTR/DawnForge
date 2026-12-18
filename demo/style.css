@@ -30,6 +30,11 @@ input { width: 20px; height: 20px; vertical-align: middle; accent-color: #153c33
   nav, header { gap: .8rem; font-size: .9rem; }
   .brand { font-size: 1.35rem; }
 }
+#booking input { display: block; width: 100%; height: auto; margin-top: .25rem; padding: .55rem; font: inherit; border: 1px solid #547467; background: #fffdf5; color: inherit; }
+#booking button { font: inherit; cursor: pointer; border: 0; }
+#booking button:disabled { opacity: .65; cursor: default; }
+#booking[aria-busy="true"] button { cursor: progress; }
+#status { font-weight: 700; }
 /* Intentional layout failures on the walk detail page. */
 #meeting { white-space: nowrap; width: 225px; overflow: hidden; }
 @media (max-width: 500px) {

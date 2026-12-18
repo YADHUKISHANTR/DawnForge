@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { once } from "node:events";
+import { bookingPage, bookingStore } from "./bookings.ts";
 
 const pages = new Map([
   ["/", {
@@ -46,8 +47,8 @@ const pages = new Map([
   }],
 ]);
 
-function render(path: string) {
-  const page = pages.get(path) ?? {
+function render(path: string, bookings: boolean) {
+  const page = bookings && path === "/book" ? bookingPage : pages.get(path) ?? {
     title: "Page not found",
     body: `<section><p class="kicker">404</p><h1>Off the trail.</h1><a href="/">Back home</a></section>`,
   };
@@ -57,24 +58,37 @@ function render(path: string) {
     <link rel="stylesheet" href="/style.css"></head><body>
     <header><a class="brand" href="/"><span aria-hidden="true">◒</span> Daybreak</a>
       <nav aria-label="Main"><a href="/">Home</a><a href="/walks">Walks</a></nav></header>
-    <main>${page.body}</main><footer>Daybreak Walking Club <span>Est. 2018</span></footer></body></html>`;
+    <main>${page.body}${bookings && path === "/pack" ? '<a class="button" href="/book">Reserve a walk</a>' : ""}</main>
+    <footer>Daybreak Walking Club <span>Est. 2018</span></footer></body></html>`;
 }
 
-export async function startDemo(port = 0) {
+export async function startDemo(port = 0, bookingPath?: string) {
   const css = await readFile(new URL("./style.css", import.meta.url));
   const art = await readFile(new URL("./ridge.svg", import.meta.url));
+  const script = bookingPath ? await readFile(new URL("./booking.js", import.meta.url)) : undefined;
+  const store = bookingPath ? bookingStore(bookingPath) : undefined;
   const server = createServer((req, res) => {
     const path = req.url?.split("?")[0] ?? "/";
+    if (store && path === "/api/bookings") {
+      return store.submit(req, res).catch(() => res.writeHead(500).end());
+    }
+    if (script && path === "/booking.js") return res.writeHead(200, { "Content-Type": "text/javascript" }).end(script);
     if (path === "/style.css") return res.writeHead(200, { "Content-Type": "text/css" }).end(css);
     if (path === "/ridge.svg") return res.writeHead(200, { "Content-Type": "image/svg+xml" }).end(art);
-    res.writeHead(pages.has(path) ? 200 : 404, { "Content-Type": "text/html; charset=utf-8" }).end(render(path));
+    const found = pages.has(path) || (store && path === "/book");
+    res.writeHead(found ? 200 : 404, { "Content-Type": "text/html; charset=utf-8" }).end(render(path, !!store));
   });
+  server.on("close", () => store?.close());
   server.listen(port, "127.0.0.1");
-  await once(server, "listening");
+  await once(server, "listening").catch(error => { store?.close(); throw error; });
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("No local demo address");
   return {
     url: `http://127.0.0.1:${address.port}/`,
+    records: () => {
+      if (!store) throw new Error("Booking storage is disabled");
+      return store.records();
+    },
     close: () => new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())),
   };
 }

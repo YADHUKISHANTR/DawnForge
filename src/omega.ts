@@ -1,11 +1,14 @@
-import { McpStdioClient, providerMessageText, ReActParseError, withTextToolCalling } from "@future-agi/omega-core";
+import { appendFile, mkdir } from "node:fs/promises";
+import { McpStdioClient, providerMessageText, ReActParseError, withTextToolCalling, type ModelProvider } from "@future-agi/omega-core";
+import { agent, runAgent, type OmegaAgent } from "@future-agi/omega-sdk";
+import { requestReply, type ReplyFailure } from "./omega-reply.ts";
 
 // Map known errors to fixed labels. CLI stderr and provider bodies may contain secrets.
 function classify(text: string) {
   if (/\b(401|403)\b|unauthorized|invalid_grant|expired|login required/i.test(text)) return "authentication rejected";
   if (/\b429\b|rate limit|quota|usage limit/i.test(text)) return "provider quota or rate limit";
   if (/\b(500|502|503|504)\b/.test(text)) return "model service unavailable";
-  if (/fetch failed|ENOTFOUND|ECONN|EAI_AGAIN|TLS|certificate/i.test(text)) return "model connection failed";
+  if (/fetch failed|ENOTFOUND|ECONN|EAI_AGAIN|TLS|certificate|network error|MCP .*closed|broken pipe|EPIPE/i.test(text)) return "model connection failed";
   if (/timeout|timed out/i.test(text)) return "request timed out";
   if (/not recognized|ENOENT/i.test(text)) return "CLI or model spec not found";
   if (/not supported|unsupported model/i.test(text)) return "model not supported";
@@ -37,28 +40,87 @@ export const cli = new McpStdioClient({
   stderr: text => { failure ??= classify(text); },
 });
 
-export const model = withTextToolCalling({
+async function askOmega(input: string, signal?: AbortSignal) {
+  signal?.throwIfAborted();
+  const reply = await cli.callTool("choose_tool", { input }, { signal });
+  const part = reply.content?.[0];
+  if (reply.isError || !part || typeof part !== "object" || !("text" in part) || typeof part.text !== "string") {
+    failure = classify(JSON.stringify(part ?? null)) ?? (reply.isError ? "provider returned an error" : "empty model reply");
+    throw new Error("Omega did not return a model answer.");
+  }
+  return part.text;
+}
+
+// Write only fixed labels and counts, including failed attempts before a run directory exists.
+async function recordRejectedReply(tool: string, event: ReplyFailure) {
+  const line = JSON.stringify({ time: new Date().toISOString(), event: "omega.reply_rejected", tool, ...event });
+  console.warn(line);
+  try {
+    await mkdir("artifacts", { recursive: true });
+    await appendFile("artifacts/omega-failures.jsonl", `${line}\n`);
+  } catch {
+    console.warn("Could not persist Omega diagnostics; see stderr.");
+  }
+}
+
+export const model: ModelProvider = {
   id: "omega-cli-openai",
   supports: ["text"],
-  async generate({ messages, signal }) {
-    const input = messages.map(message => providerMessageText(message).text).join("\n\n");
-    const reply = await cli.callTool("choose_tool", { input }, { signal });
-    const part = reply.content?.[0];
-    if (reply.isError || !part || typeof part !== "object" || !("text" in part) || typeof part.text !== "string") {
-      failure = classify(JSON.stringify(part ?? null)) ?? (reply.isError ? "provider returned an error" : "empty model reply");
-      throw new Error("Omega did not return a model answer.");
-    }
-    // Strip only an enclosing Markdown fence. Omega still parses and validates the actual call.
-    const content = part.text.trim();
-    const fenced = /^```\w*\s*\n([\s\S]*?)\n```$/.exec(content);
-    return { content: fenced?.[1] ?? content };
+  async generate(request) {
+    // Determine the phase before Omega rewrites tool results into user-visible Observation text.
+    const phase = request.messages.some(message => message.role === "tool") ? "analysis" : "selection";
+    const names = request.tools.map(tool => tool.name);
+    const tool = ["inspect_ui", "inspect_resilience", "node_version"].find(name => names.includes(name)) ?? "unknown";
+    const provider = withTextToolCalling({
+      id: model.id,
+      supports: model.supports,
+      async generate({ messages, signal }) {
+        const prompt = messages.map(message => providerMessageText(message).text).join("\n\n");
+        const content = await requestReply(phase, names,
+          instruction => askOmega(`${prompt}\n\n${instruction}`, signal),
+          event => recordRejectedReply(tool, event),
+        );
+        return { content };
+      },
+    }, {
+      // One retry budget per model turn. Omega still parses and dispatches the validated reply.
+      maxParseRetries: 0,
+      promptTemplate: "Available tools: {tool_names}\n{tools}",
+    });
+    return provider.generate(phase === "analysis" ? { ...request, toolChoice: "none" } : request);
   },
-}, {
-  maxParseRetries: 2,
-  promptTemplate: [
-    "Available tools: {tool_names}", "{tools}",
-    "For a tool call return exactly two plain text lines. The first starts with 'Action: ' followed by the tool name.",
-    "The entire second line must be exactly 'Action Input: {}' without quotes. No comments or Markdown. Stop there.",
-    "After the tool result, reply with Final Answer: followed by your analysis, not another action.",
-  ].join("\n"),
-});
+};
+
+export async function runInspectionTool(inspector: OmegaAgent, prompt: string, expectedTool: string) {
+  const result = await runAgent(inspector, prompt, {
+    providers: [model], maxTurns: 2, onTurnLimit: "error", modelRetry: false,
+  });
+  const [call] = result.toolResults;
+  if (result.toolResults.length !== 1 || !call?.ok || call.name !== expectedTool) {
+    throw new Error("Expected one successful inspection call.");
+  }
+  return { traceId: result.traceId, tool: call.name, callId: call.id, content: result.content };
+}
+
+export async function runInspectionAgent(inspector: OmegaAgent, prompt: string, expectedTool: string) {
+  const { content: analysis, ...receipt } = await runInspectionTool(inspector, prompt, expectedTool);
+  if (typeof analysis !== "string" || !analysis.trim()) throw new Error("Missing model analysis.");
+  return { ...receipt, completedAt: new Date().toISOString(), analysis };
+}
+
+// One model answer per attempt. No browser tool, history replay or implicit SDK retries.
+export async function analyzeObservation(observation: string, instructions: string) {
+  const provider: ModelProvider = {
+    id: model.id, supports: model.supports,
+    async generate({ messages, signal }) {
+      const input = messages.map(message => providerMessageText(message).text).join("\n\n");
+      return { content: await askOmega(input, signal) };
+    },
+  };
+  const analyst = agent({ name: "DawnForge evidence analyst", model: provider.id, tools: [], instructions });
+  const result = await runAgent(analyst, `Observation: ${observation}`, {
+    providers: [provider], maxTurns: 1, onTurnLimit: "error", modelRetry: false,
+  });
+  if (result.toolResults.length) throw new Error("Unexpected tool result in analysis-only run.");
+  return { traceId: result.traceId, content: result.content };
+}
