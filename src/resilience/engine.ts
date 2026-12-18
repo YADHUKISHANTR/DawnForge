@@ -100,10 +100,11 @@ async function exercise(browser: Browser, target: Awaited<ReturnType<typeof star
   }
 }
 
-export async function inspectResilience(root = "artifacts", bookingScript?: Buffer) {
+export async function inspectResilience(root = "artifacts", bookingScript?: Buffer, onDirectory?: (directory: string) => void) {
   const startedAt = now();
   await mkdir(root, { recursive: true });
   const directory = await mkdtemp(join(root, "resilience-"));
+  onDirectory?.(directory);
   const target = await startTarget(join(directory, "bookings.sqlite"));
   const pages = [];
   try {

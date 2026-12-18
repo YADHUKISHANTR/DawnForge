@@ -125,3 +125,42 @@ git diff -- demo
 ```
 
 Application checks the branch, base commit, target, worktree diff, saved evidence and receipts, then uses `git apply` without staging. It records approval and application separately. Nothing merges, commits or pushes. Keep the worktree until review is complete. The original regression suites deliberately expect the unfixed demo; run `npm.cmd run typecheck` and `npm.cmd test` **before** applying. Repair tests use disposable fixture edits and real Git, Chromium and SQLite, not model calls.
+
+## Milestone 5: unattended overnight runs
+
+Use the Milestone 4 prerequisites, a clean `demo/` and a local filesystem with SQLite locking. Run from the repository root on a machine that will stay awake and has enough space for repeated screenshots, traces and databases. Sign in to both CLIs **before** starting. No approval, merge, commit or push is part of this runner.
+
+```powershell
+npm.cmd run overnight:dev
+npm.cmd run overnight:dev -- --duration 150s --interval 90s --max-repairs 1 --max-model-requests 22
+npm.cmd run overnight:status -- overnight-Ab1234
+npm.cmd run overnight:resume -- overnight-Ab1234
+```
+
+Replace `overnight-Ab1234` with the printed ID, not a directory. To **start a real six-hour run**, use `npm.cmd run overnight` when ready. This is a foreground command: keep the terminal or scheduled job running. Durations are positive whole numbers followed by `s`, `m` or `h`.
+
+| Option | Overnight | Dev | Limits |
+| --- | --- | --- | --- |
+| `--duration` | `6h` | `2m` | `1s`–`24h` of operating time |
+| `--interval` | `30m` | `1m` | `30s`–`24h` between cycle starts |
+| `--max-repairs` | `2` | `1` | `0`–`2` attempted jobs per run |
+| `--max-model-requests` | `128` | `28` | `0`–`500` reserved model requests per run |
+
+A cycle starts immediately and finishes even if it crosses the duration limit. Cycles do not overlap or accumulate a catch-up backlog. Each cycle makes fresh UI/axe captures and runs the complete booking fault matrix. Omega dispatches the inspections; the host ranks real evidence and groups recurring defects across widths, ports and cycles. A confirmed duplicate booking takes priority over mobile overflow. The existing Omega/Tirion engine creates a detached checkout and independently verifies each repair. Repeated sightings of an attempted target on the same revision do not trigger another delegation. Only a confirmed transient provider failure before any plan was saved can use a remaining repair slot in a later cycle.
+
+Limits are conservative **reservations**, not measured billing: each Omega scan reserves three requests, and a repair reserves sixteen (three planning, three delegation, ten Tirion). They are checkpointed before dispatch and not refunded on interruption. Insufficient budget skips the model, not local inspections. `--max-model-requests 0 --max-repairs 0` runs local scans only. Provider failure before inspection dispatch falls back to the real local inspector and pauses new model requests for five operating minutes (30 for quota/rate limits or authentication failures). No account switching or limit bypass. Scan/repair worker deadlines are 6/15 minutes, Git calls 30 seconds, and the headless Tirion task has its own 240-second limit and fails rather than asking for permission. Model inputs and permissions are as described above. On Windows the runner uses the default npm and Tirion install directories, Node's directory, System32 and Git for Windows, not the project's executable search path.
+
+### Checkpoints, recovery and morning review
+
+`artifacts/overnight-*/` contains an atomically replaced `checkpoint.json`, `events.jsonl`, `summary.json`, a SQLite ownership lock and unique attempt records. The checkpoint is authoritative: the other views are regenerated on stage transitions and resume. Evidence remains in the original sibling `run-*`, `resilience-*` and `repair-*` directories. Keep all of these together. The summary includes severity-ranked findings, recurrence counts, screenshot/trace references, completed inspections, elapsed and offline time, failures, recoveries, Omega IDs and pending patches. No dashboard is required.
+
+Ctrl+C requests a pause at a stage boundary. After a hard interruption `status` reports `interrupted` when the OS lock is free. Resume uses the original options, request reservations, branch and commit. Active time is measured with a monotonic clock and checkpointed about every two seconds; downtime and long suspension gaps do not advance the schedule. The last uncheckpointed interval can be lost. Resume adopts completed evidence or an intact verified candidate, retries an incomplete inspection at most once, and never automatically replays an uncertain repair. Inspect partial worktrees manually. Pending candidates are rechecked on resume and at completion. `completed-with-errors` exits nonzero; inspect the recorded failure categories even if local scans succeeded.
+
+```powershell
+$run = 'artifacts/overnight-Ab1234'
+Get-Content "$run/summary.json" -Raw | ConvertFrom-Json | Select-Object status,elapsedMs,completedCycles,uniqueFindings,recurringFindings,pendingApprovals
+Get-Content "$run/events.jsonl"
+npm.cmd run repair -- check artifacts/repair-TARGET-ID
+```
+
+Status and the report are snapshots, not approval. Use the separate Milestone 4 review process on each candidate. Stale or changed candidates must not be applied.
