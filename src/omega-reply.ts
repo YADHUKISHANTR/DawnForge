@@ -31,7 +31,7 @@ export function validateReply(raw: string, phase: Phase, tools: string[]) {
   if (!/^Action:/i.test(action) || !/^Action Input:/i.test(input) || Object.keys(step.input).length !== 0) {
     throw new ReActParseError("invalid_action_input", raw.length);
   }
-  // All three DawnForge tools have an empty-object schema. Require that exact JSON value,
+  // All DawnForge tools have an empty-object schema. Require that exact JSON value,
   // including when fenced, with no second action, trailing prose or predicted observation.
   const json = unfence(input.slice("Action Input:".length));
   if (!/^\{[ \t\n\r]*\}$/.test(json)) throw new ReActParseError("invalid_action_input", raw.length);

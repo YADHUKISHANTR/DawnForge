@@ -70,7 +70,7 @@ export const model: ModelProvider = {
     // Determine the phase before Omega rewrites tool results into user-visible Observation text.
     const phase = request.messages.some(message => message.role === "tool") ? "analysis" : "selection";
     const names = request.tools.map(tool => tool.name);
-    const tool = ["inspect_ui", "inspect_resilience", "node_version"].find(name => names.includes(name)) ?? "unknown";
+    const tool = ["inspect_ui", "inspect_resilience", "node_version", "delegate_tirion"].find(name => names.includes(name)) ?? "unknown";
     const provider = withTextToolCalling({
       id: model.id,
       supports: model.supports,

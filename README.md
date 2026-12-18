@@ -89,3 +89,39 @@ npx.cmd playwright show-trace artifacts/RUN/lost-response-defective.zip
 ```
 
 For manual practice, `npm.cmd run demo -- 0` prints an available local address. Open `/book` or `/book?mode=defective` there. Use synthetic names only; manual records persist in `artifacts/demo.sqlite`. The automatic runner never uses that database. Neither workflow takes payment or contacts an external booking service. The UI scanner's existing built-in demo stays read-only. Fault testing covers this booking contract in desktop Chromium, not arbitrary forms or third-party sites.
+
+## Milestone 4: verified repair candidates
+
+Use the repository root, a clean tracked `demo/` at `HEAD`, the Chromium setup above and signed-in Omega and Tirion CLIs on `PATH`. Other uncommitted project changes are not copied or reset. Use only trusted local Daybreak runs. Reuse the existing **directories** (not `analysis.json`); if needed, `npm.cmd run inspect` and `npm.cmd run resilience:local` produce them. Substitute the printed directory names below.
+
+```powershell
+npm.cmd run repair -- overflow artifacts/run-UI
+npm.cmd run repair -- duplicate artifacts/resilience-BOOKING
+```
+
+Each command costs live model requests. Omega receives the scoped finding, a retry summary if applicable, and the demo client and server sources. DawnForge validates the planner's scope and the Omega SDK dispatches `delegate_tirion` once. Omega's command runner launches headless Tirion with the prompt on stdin, workspace access, `read_slice` and `apply_patch` only, in a new detached Git worktree. Tirion uses its configured model. No fallback edit is substituted on failure. These are local processes, not a security boundary for untrusted repositories. Keep artifacts private.
+
+- `overflow` targets `#distance` on `/walks` in `demo/style.css`. Chromium repeats the full crawl and checks that the strip and its text are visible, fit at 390×844 and do not widen the document.
+- `duplicate` targets `demo/booking.js`. The full 14-case matrix uses fresh SQLite storage. A committed POST with a dropped response must retry with the same key, return HTTP 200 and show the one persisted booking in both profiles.
+
+The host runs the original inspectors, serving only the changed asset from the worker. Extra files, staged edits, missing evidence, an unchanged defect or changed unrelated finding identities prevent approval. The original reports, screenshots, traces and database are never the verification destination. A successful run stops at **awaiting approval**. `artifacts/repair-*/` holds `tree/`, `source.json`, `omega-plan.json`, `omega-delegation.json`, `tirion.json`, `candidate.patch`, a fresh inspection folder, `verification.json` and `candidate.json`. A failed attempt retains available evidence and a `failure.json` when the job started. No SonarQube check is run.
+
+If Tirion failed to start with **zero model steps and zero tool calls**, fix its access or login first. `npm.cmd run repair -- retry artifacts/repair-TARGET-ID` reuses the saved Omega plan only at the same Git revision with matching evidence. It requests a new live delegation in a fresh worktree and leaves the failed run intact.
+
+```powershell
+$run = 'artifacts/repair-TARGET-ID'
+Get-Content "$run/candidate.patch"
+Get-Content "$run/verification.json"
+Get-FileHash -Algorithm SHA256 "$run/candidate.patch"
+npm.cmd run repair -- check $run  # local preflight only; no new browser or model run
+git diff -- demo
+```
+
+Stop here to leave the project untouched. **Only after reviewing the diff and receipts**, replace `REVIEWED_SHA256` with that patch's 64-character lowercase SHA-256 to approve it explicitly:
+
+```powershell
+npm.cmd run repair -- apply $run --approve REVIEWED_SHA256
+git diff -- demo
+```
+
+Application checks the branch, base commit, target, worktree diff, saved evidence and receipts, then uses `git apply` without staging. It records approval and application separately. Nothing merges, commits or pushes. Keep the worktree until review is complete. The original regression suites deliberately expect the unfixed demo; run `npm.cmd run typecheck` and `npm.cmd test` **before** applying. Repair tests use disposable fixture edits and real Git, Chromium and SQLite, not model calls.

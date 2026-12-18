@@ -19,7 +19,7 @@ async function display(page: Page): Promise<Display> {
 }
 
 async function exercise(browser: Browser, target: Awaited<ReturnType<typeof startTarget>>,
-                        directory: string, scenario: Scenario, profile: Profile) {
+                        directory: string, scenario: Scenario, profile: Profile, bookingScript?: Buffer) {
   const prefix = `${scenario}-${profile}`;
   const trace = `${prefix}.zip`;
   const beforeScreenshot = `${prefix}-before.png`;
@@ -32,6 +32,9 @@ async function exercise(browser: Browser, target: Awaited<ReturnType<typeof star
     const page = await context.newPage();
     page.setDefaultTimeout(7_000);
     const network = await target.attach(page, scenario, profile);
+    // A repair may substitute only the browser asset, never the server, fault injector or checks.
+    if (bookingScript) await page.route(new URL("/booking.js", network.url).href, route =>
+      route.fulfill({ contentType: "text/javascript", body: bookingScript }));
     const countBefore = target.records().length;
     const response = await page.goto(network.url);
     if (!response?.ok()) throw new Error(`Could not load ${prefix}`);
@@ -97,7 +100,7 @@ async function exercise(browser: Browser, target: Awaited<ReturnType<typeof star
   }
 }
 
-export async function inspectResilience(root = "artifacts") {
+export async function inspectResilience(root = "artifacts", bookingScript?: Buffer) {
   const startedAt = now();
   await mkdir(root, { recursive: true });
   const directory = await mkdtemp(join(root, "resilience-"));
@@ -108,7 +111,7 @@ export async function inspectResilience(root = "artifacts") {
     try {
       for (const scenario of Object.keys(scenarios) as Scenario[]) {
         for (const profile of ["healthy", "defective"] as const) {
-          pages.push(await exercise(browser, target, directory, scenario, profile));
+          pages.push(await exercise(browser, target, directory, scenario, profile, bookingScript));
         }
       }
     } finally { await browser.close(); }
