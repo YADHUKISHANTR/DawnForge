@@ -56,7 +56,7 @@ npm.cmd run typecheck
 npm.cmd test                  # both browser suites, no model calls
 ```
 
-Each command runs the healthy and deliberately defective booking clients through the same seven conditions. The runner clicks **Reserve places** once per case. Retries come from the application, not the test driver.
+Both inspection commands run the healthy and deliberately defective booking clients through the same seven conditions. The runner clicks **Reserve places** once per case. Retries come from the application, not the test driver.
 
 | Condition | What happens |
 | --- | --- |
@@ -70,7 +70,19 @@ Each command runs the healthy and deliberately defective booking clients through
 
 Each `artifacts/resilience-*/` folder contains `bookings.sqlite`, a UI-compatible `inspection.json`, before/after PNGs and Playwright ZIP traces. `pages` holds per-case UI snapshots, observed attempts, injection details and committed rows. `findings` adds expected and actual outcomes, reproduction steps and evidence filenames. The two-second UI deadline starts after transport settles. Match an intent across retries, not a guest name across cases. A finding does not fail the process; incomplete execution or invalid Omega evidence references do.
 
-The live command sends compact demo observations to Omega and saves `analysis.json` separately. To replay a trace, replace `RUN` with the printed directory name:
+### Resume resilience analysis without repeating the inspection
+
+```powershell
+npm.cmd run resilience:analyze -- artifacts/resilience-RUN
+```
+
+Replace `resilience-RUN` with the existing directory name. Passing its `inspection.json` also works. Use only a trusted local demo report. This command does **not** launch Chromium, start the demo, call `inspect_resilience` or change the inspection evidence. It sends the same compact case summary and findings as a fresh run to a tool-free Omega analyst using the existing CLI login. It does not send the database, traces, screenshots or request keys.
+
+`analysis-status.json` distinguishes a completed inspection from pending, failed or completed analysis. Malformed replies or missing/unknown finding references get up to three analysis attempts in total. A transport or authentication failure stops immediately; retry the same command when connectivity or authentication is restored. The status records safe failure categories, missing IDs and whether retries were exhausted, not rejected model text or credentials. A failed command exits nonzero and preserves the report.
+
+Only a validated answer referencing every recorded finding and no unknown IDs is saved to `analysis.json`. A completed run is not reanalyzed. New receipts include the report SHA-256 and analysis trace; `analysis-only` receipts do not claim a new inspection tool call.
+
+To replay a trace, replace `RUN` with the printed directory name:
 
 ```powershell
 npx.cmd playwright show-trace artifacts/RUN/lost-response-defective.zip

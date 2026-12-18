@@ -44,15 +44,19 @@ async function reserve(booking, retry = false) {
   display("Booking confirmed.", false, true);
 }
 
+function handleReservationError() {
+  display("Could not confirm the booking. Check its status before retrying.", false, false);
+}
+
 form.addEventListener("submit", event => {
   event.preventDefault();
   if (submit.disabled) return;
   reserve({ intent: crypto.randomUUID(), requestKey: crypto.randomUUID(),
-    name: guest.value, seats: places.valueAsNumber });
+    name: guest.value, seats: places.valueAsNumber }).catch(handleReservationError);
 });
 window.addEventListener("online", () => {
   if (!pending || defective) return; // The defective client never resumes queued work.
   const booking = pending;
   pending = undefined;
-  reserve(booking);
+  reserve(booking).catch(handleReservationError);
 });

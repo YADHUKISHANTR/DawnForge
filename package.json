@@ -14,7 +14,8 @@
     "inspect": "node --env-file-if-exists=.env src/inspect.ts",
     "resilience": "node --env-file-if-exists=.env src/resilience/agent.ts",
     "resilience:local": "node src/resilience/run.ts",
-    "test": "node --test --test-concurrency=1 tests/inspection.test.ts tests/resilience.test.ts"
+    "resilience:analyze": "node --env-file-if-exists=.env src/resilience/resume.ts",
+    "test": "node --test --test-concurrency=1 tests/inspection.test.ts tests/resilience.test.ts tests/omega-reply.test.ts"
   },
   "dependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -1,9 +1,9 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { agent, runAgent, tool } from "@future-agi/omega-sdk";
+import { agent, tool } from "@future-agi/omega-sdk";
 import { startDemo } from "../demo/site.ts";
 import { inspectSite, type Inspection } from "./engine.ts";
-import { cli, model, omegaFailure } from "./omega.ts";
+import { cli, model, omegaFailure, runInspectionAgent } from "./omega.ts";
 
 // Bind the destination in the host. The model cannot provide URLs, scripts or paths.
 const demo = await startDemo();
@@ -36,23 +36,13 @@ const inspector = agent({
 });
 
 try {
-  const result = await runAgent(inspector, "Inspect the local demo and analyze the observed defects.", {
-    providers: [model], maxTurns: 2, onTurnLimit: "error", modelRetry: false,
-  });
-  const [call] = result.toolResults;
-  if (!inspection || result.toolResults.length !== 1 || !call?.ok || call.name !== inspect.name) {
-    throw new Error("Missing successful inspection call.");
-  }
-  const analysis = result.content;
-  if (typeof analysis !== "string" || !analysis.trim()) throw new Error("No model analysis.");
-  const cited = analysis.match(/\bF\d+\b/g) ?? [];
+  const receipt = await runInspectionAgent(inspector, "Inspect the local demo and analyze the observed defects.", inspect.name);
+  if (!inspection) throw new Error("Missing UI inspection report.");
+  const cited = receipt.analysis.match(/\bF\d+\b/g) ?? [];
   const ids = new Set(inspection.report.findings.map(f => f.id));
   if ((ids.size && !cited.length) || cited.some(id => !ids.has(id))) throw new Error("Invalid evidence references.");
-  const receipt = {
-    traceId: result.traceId, tool: call.name, callId: call.id, completedAt: new Date().toISOString(), analysis,
-  };
   await writeFile(join(inspection.directory, "analysis.json"), JSON.stringify(receipt, null, 2) + "\n");
-  console.log(`Omega analysis (${result.traceId}):\n${analysis}`);
+  console.log(`Omega analysis (${receipt.traceId}):\n${receipt.analysis}`);
 } catch (error) {
   console.error(`Inspection run failed: ${omegaFailure(error)}.`);
   console.error(inspection ? "Omega analysis failed validation or execution; the inspection is saved."

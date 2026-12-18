@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
 import { startDemo } from "../demo/site.ts";
+import { analyzeRun, checkAnalysis } from "../src/resilience/analysis.ts";
+import { readEvidence, savedRun } from "../src/resilience/evidence.ts";
 import { inspectResilience } from "../src/resilience/engine.ts";
 import { slowMs } from "../src/resilience/faults.ts";
 
@@ -39,8 +41,33 @@ test("the demo rejects foreign origins, invalid input and key conflicts; a repla
   } finally { await demo.close(); }
 });
 
+test("analysis requires a final answer citing exactly the saved finding IDs", () => {
+  const ids = ["F1", "F2", "F3"];
+  const check = (text: string) => checkAnalysis(text, ids);
+  for (const invalid of ["", "Final Answer:", "Action: inspect_resilience\nAction Input: {}", "Final Answer: F1 F2 F3"]) {
+    assert.deepEqual(check(invalid), { code: "malformed_analysis" });
+  }
+  assert.deepEqual(check("Final Answer: Compare F1–F3"), {
+    code: "missing_references", missing: ["F2"], unknownCount: 0,
+  });
+  assert.deepEqual(check("Final Answer: Compare F1, F2, F3 and F90"), {
+    code: "unknown_references", missing: [], unknownCount: 1,
+  });
+  const text = "Compare F3 with F1 and F2.";
+  assert.deepEqual(check(`Final Answer: ${text}`), { analysis: text });
+});
+
+test("analysis-only entry rejects unrelated paths and incomplete evidence before contacting Omega", async t => {
+  const root = await scratch(t);
+  await assert.rejects(savedRun(root, root));
+  const dir = await mkdtemp(join(root, "resilience-"));
+  await assert.rejects(savedRun(dir, root));
+  await assert.rejects(readEvidence(dir));
+});
+
 test("real Playwright booking matrix validates UI, transport and independent SQLite records", async t => {
-  const { directory, report } = await inspectResilience(await scratch(t));
+  const root = await scratch(t);
+  const { directory, report } = await inspectResilience(root);
   const { pages, findings } = report;
   const saved = JSON.parse(await readFile(join(directory, "inspection.json"), "utf8"));
   assert.deepEqual(saved.findings, findings);
@@ -112,6 +139,49 @@ test("real Playwright booking matrix validates UI, transport and independent SQL
         assert.equal(row.timedOut, !healthy);
       }
     }
+  });
+
+  await t.test("analysis retries only saved evidence, reports exhaustion and preserves findings on transport failure", async () => {
+    const path = join(directory, "inspection.json");
+    assert.equal(await savedRun(path, root), directory);
+    const original = await readFile(path);
+    const { observation, ids } = await readEvidence(directory);
+    assert.equal(JSON.parse(observation).cases.length, pages.length);
+    assert.deepEqual(ids, findings.map(f => f.id));
+    assert(!observation.includes(pages[0].attempts[0].requestKey));
+    const status = async () => JSON.parse(await readFile(join(directory, "analysis-status.json"), "utf8"));
+    const invalid = ["unparsed private-marker", "Final Answer: Only F1 private-marker", "Final Answer: Only F2"];
+    let calls = 0;
+    const success = await analyzeRun(directory, undefined, async evidence => {
+      assert.equal(evidence, observation);
+      assert.equal((await status()).analysis, "pending");
+      return { traceId: "", content: invalid[calls++] };
+    });
+    assert(!success);
+    assert.equal(calls, 3);
+    const exhausted = await status();
+    assert.equal(exhausted.inspection, "completed");
+    assert.equal(exhausted.analysis, "failed");
+    assert.equal(exhausted.exhausted, true);
+    assert.equal(exhausted.failures[0].code, "malformed_analysis");
+    assert.equal(exhausted.failures[1].code, "missing_references");
+    assert.deepEqual(exhausted.failures[1].missing, ids.slice(1));
+    assert(!JSON.stringify(exhausted).includes("private-marker"));
+    await assert.rejects(readFile(join(directory, "analysis.json")), { code: "ENOENT" });
+
+    const resumed = await analyzeRun(directory, undefined, async evidence => {
+      assert.equal(evidence, observation);
+      calls++;
+      throw new Error("ECONNRESET private-marker");
+    });
+    assert(!resumed);
+    assert.equal(calls, 4);
+    const failed = await status();
+    assert.equal(failed.failures[0].code, "transport_error");
+    assert.equal(failed.exhausted, false);
+    assert(!JSON.stringify(failed).includes("private-marker"));
+    assert.deepEqual(await readFile(path), original);
+    await assert.rejects(readFile(join(directory, "analysis.json")), { code: "ENOENT" });
   });
 
   await t.test("every case has real PNGs, a Playwright archive and traceable finding metadata", async () => {
