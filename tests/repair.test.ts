@@ -47,6 +47,22 @@ test("CLI refuses implicit or malformed approval without calling a model", () =>
   }
 });
 
+test("Git ignores a checkout-local executable, hostile PATH and Git environment overrides", async t => {
+  const root = await scratch(t);
+  await writeFile(join(root, process.platform === "win32" ? "git.exe" : "git"), "not Git", { mode: 0o755 });
+  // Poison the environment before the helper is imported, including any cached resolution.
+  const moduleUrl = new URL("../src/repair/worktree.ts", import.meta.url).href;
+  const result = spawnSync(process.execPath, ["--input-type=module"], {
+    cwd: root, encoding: "utf8",
+    env: { PATH: root, GIT_EXEC_PATH: root, GIT_DIR: join(root, "missing"), ProgramFiles: root },
+    input: `import { git } from ${JSON.stringify(moduleUrl)};
+      process.stdout.write(git(".", "--exec-path"));
+      process.stdout.write(git(".", "rev-parse", "HEAD"));`,
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, git(root, "--exec-path") + git(root, "rev-parse", "HEAD"));
+});
+
 test("a detached worktree rejects no change, extra files, staging and dirty demo inputs", async t => {
   const root = await scratch(t);
   const job = await prepare("overflow", root);

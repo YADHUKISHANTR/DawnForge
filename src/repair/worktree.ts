@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { hash } from "node:crypto";
+import { realpathSync, statSync } from "node:fs";
 import { lstat, mkdir, mkdtemp, readFile, realpath, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 export const targets = { overflow: "demo/style.css", duplicate: "demo/booking.js" } as const;
 export type Target = keyof typeof targets;
@@ -12,8 +13,26 @@ export function requireCheck(ok: unknown, reason: string): asserts ok {
   if (!ok) throw new RepairError(reason);
 }
 
+// Never resolve Git through the checkout, npm's PATH or variables loaded from .env.
+const windows = process.platform === "win32";
+const trustedGit = windows
+  ? ["C:\\Program Files\\Git\\cmd\\git.exe", "C:\\Program Files (x86)\\Git\\cmd\\git.exe"]
+  : ["/usr/bin/git", "/bin/git"];
+const executable = trustedGit.find(path => statSync(path, { throwIfNoEntry: false })?.isFile() &&
+  trustedGit.includes(realpathSync.native(path)));
+
+export function runGit(cwd: string, args: string[], input?: string) {
+  requireCheck(executable, "Git not found in a trusted system location");
+  // Build a fresh environment: no inherited Git config, helper paths or loader overrides.
+  const env = windows ? {
+    PATH: `${dirname(executable)};C:\\Windows\\System32;C:\\Windows`, SystemRoot: "C:\\Windows",
+    ComSpec: "C:\\Windows\\System32\\cmd.exe", NoDefaultCurrentDirectoryInExePath: "1",
+  } : { PATH: "/usr/bin:/bin" };
+  return execFileSync(executable, args, { cwd, env, input, shell: false, encoding: "utf8", stdio: "pipe" });
+}
+
 export function git(cwd: string, ...args: string[]) {
-  return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  return runGit(cwd, args);
 }
 
 export async function save(directory: string, name: string, value: unknown) {

@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { hash } from "node:crypto";
 import { lstat, readFile, realpath } from "node:fs/promises";
 import { join } from "node:path";
@@ -6,7 +5,7 @@ import { isDeepStrictEqual } from "node:util";
 import { readJob, receiptHashes } from "./candidate.ts";
 import type { Evidence } from "./evidence.ts";
 import { checkSource } from "./verify.ts";
-import { candidateDiff, git, requireCheck, save, type Job } from "./worktree.ts";
+import { candidateDiff, git, requireCheck, runGit, save, type Job } from "./worktree.ts";
 
 // A read-only preflight uses the same checks as application, but never treats a saved digest as approval.
 export async function reviewCandidate(input: string, approval?: string) {
@@ -45,8 +44,7 @@ export async function applyVerified(job: Job, source: Evidence, expected: string
   requireCheck(await realpath(path) === path && stat.isFile() && stat.nlink === 1 &&
     hash("sha256", await readFile(path)) === job.originalFileSha256 && !git(root, "status", "--porcelain", "--", file),
   "Original target changed; refusing to overwrite developer work");
-  const apply = (...flags: string[]) => execFileSync("git", ["apply", "--whitespace=error", `--include=${file}`, ...flags, "-"],
-    { cwd: root, input: patch.diff, stdio: ["pipe", "pipe", "pipe"] });
+  const apply = (...flags: string[]) => runGit(root, ["apply", "--whitespace=error", `--include=${file}`, ...flags, "-"], patch.diff);
   apply("--check");
   if (approval === undefined) {
     console.log(`${file}: receipts, evidence and patch verified. SHA-256 ${expected}. No changes applied.`);

@@ -48,16 +48,23 @@ async function attachment(directory: string, file: string, magic: string) {
   return { file, sha256: hash("sha256", bytes) };
 }
 
+// Pin the locale and break ties between distinct strings that collate equally.
+function compareEvidence(a: string, b: string) {
+  const order = a.localeCompare(b, "en");
+  if (order !== 0 || a === b) return order;
+  return a < b ? -1 : 1;
+}
+
 // Compare stable identities, not sequential IDs, dynamic ports, request keys or timestamps.
 export function uiControls(report: UiReport) {
-  const pages = report.pages.map(p => `${new URL(p.url).pathname}:${p.viewport.name}:${p.status}`).sort();
+  const pages = report.pages.map(p => `${new URL(p.url).pathname}:${p.viewport.name}:${p.status}`).sort(compareEvidence);
   const expected = viewports.flatMap(v => ["/", "/walks", "/pack", "/trail-map"].map(path =>
-    `${path}:${v.name}:${path === "/trail-map" ? 404 : 200}`)).sort();
+    `${path}:${v.name}:${path === "/trail-map" ? 404 : 200}`)).sort(compareEvidence);
   requireCheck(!report.truncated && JSON.stringify(pages) === JSON.stringify(expected) &&
     report.pages.every(p => !p.blocked && p.url === p.resolvedUrl && new URL(p.url).origin === new URL(report.startUrl).origin),
   "Incomplete demo crawl");
   return report.findings.filter(f => !isOverflow(f)).map(f =>
-    [new URL(f.url).pathname, f.viewport.name, f.kind, f.selector, f.rule, f.severity].join(":")).sort();
+    [new URL(f.url).pathname, f.viewport.name, f.kind, f.selector, f.rule, f.severity].join(":")).sort(compareEvidence);
 }
 
 export function bookingControls(report: BookingReport) {
@@ -65,7 +72,7 @@ export function bookingControls(report: BookingReport) {
   requireCheck(report.pages.length === Object.keys(scenarios).length * 2 && Object.keys(scenarios).every(s =>
     cases.has(`${s}:healthy`) && cases.has(`${s}:defective`)), "Incomplete booking matrix");
   return report.findings.filter(f => !isDuplicate(f)).map(f =>
-    [f.scenario, f.profile, f.kind, f.selector, f.severity].join(":")).sort();
+    [f.scenario, f.profile, f.kind, f.selector, f.severity].join(":")).sort(compareEvidence);
 }
 
 export async function loadFinding(target: Target, input: string, root = ".") {
