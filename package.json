@@ -12,7 +12,9 @@
     "demo": "node demo/serve.ts",
     "scan": "node src/scan.ts",
     "inspect": "node --env-file-if-exists=.env src/inspect.ts",
-    "test": "node --test tests/inspection.test.ts"
+    "resilience": "node --env-file-if-exists=.env src/resilience/agent.ts",
+    "resilience:local": "node src/resilience/run.ts",
+    "test": "node --test --test-concurrency=1 tests/inspection.test.ts tests/resilience.test.ts"
   },
   "dependencies": {
     "@axe-core/playwright": "4.14.1",
