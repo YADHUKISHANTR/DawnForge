@@ -1,0 +1,8 @@
+{
+  "id": "dawnforge-model",
+  "name": "DawnForge smoke model",
+  "model": "openai",
+  "instructions": "Choose the requested tool from the supplied list. Return only the Action and Action Input lines in the requested format. Do not predict the tool result.",
+  "tools": [],
+  "skills": []
+}
