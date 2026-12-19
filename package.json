@@ -16,12 +16,13 @@
     "resilience:local": "node src/resilience/run.ts",
     "resilience:analyze": "node --env-file-if-exists=.env src/resilience/resume.ts",
     "repair": "node --env-file-if-exists=.env src/repair/run.ts",
+    "game": "node --env-file-if-exists=.env src/game/run.ts",
     "dashboard": "node --env-file-if-exists=.env src/dashboard/start.ts",
     "overnight": "node --env-file-if-exists=.env src/overnight/run.ts start",
     "overnight:dev": "node --env-file-if-exists=.env src/overnight/run.ts dev",
     "overnight:resume": "node --env-file-if-exists=.env src/overnight/run.ts resume",
     "overnight:status": "node src/overnight/run.ts status",
-    "test": "node --test --test-concurrency=1 tests/inspection.test.ts tests/resilience.test.ts tests/omega-reply.test.ts tests/repair.test.ts tests/overnight.test.ts tests/dashboard.test.ts"
+    "test": "node --test --test-concurrency=1 tests/inspection.test.ts tests/resilience.test.ts tests/omega-reply.test.ts tests/repair.test.ts tests/overnight.test.ts tests/dashboard.test.ts tests/game.test.ts"
   },
   "dependencies": {
     "@axe-core/playwright": "4.14.1",

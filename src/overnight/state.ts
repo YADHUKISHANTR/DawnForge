@@ -5,8 +5,12 @@ import { DatabaseSync } from "node:sqlite";
 import { ArtifactDirectory, attemptPattern, runPattern, workspaceArtifacts } from "../artifact-paths.ts";
 import { requireCheck, type Target } from "../repair/worktree.ts";
 
-export type Kind = "ui" | "resilience" | Target;
-export type Options = { durationMs: number; intervalMs: number; maxRepairs: number; maxModelRequests: number };
+export type Engine = "ui" | "resilience" | "game";
+export type Kind = Engine | Target;
+export type Options = { durationMs: number; intervalMs: number; maxRepairs: number; maxModelRequests: number;
+  engines?: Engine[]; gameActions?: number; gameTimeoutMs?: number };
+export const engines = (options: Options): Engine[] => options.engines ?? ["ui", "resilience"];
+export const gameRequests = (options: Options) => options.gameActions ?? 8;
 export type Occurrence = {
   key: string; kind: string; severity: "critical" | "serious" | "moderate" | "minor";
   id: string; viewport: string; page: string; selector: string | null; rule?: string;
@@ -21,6 +25,7 @@ export type Stage = {
   startedAt: string; finishedAt?: string; reason?: string; attempts: string[]; useModel: boolean;
   artifact?: string; source?: string; sourceHash?: string; reportHash?: string; observations?: Occurrence[];
   planningFailed?: boolean;
+  game?: { mode: string; outcome: string; requests: number; actions: number };
   omega?: { traceId: string; callId: string; tool: string }; candidate?: Candidate;
 };
 export type Cycle = { number: number; startedAt: string; startedMs: number; stages: Stage[]; finishedAt?: string };
@@ -36,7 +41,7 @@ export type Run = {
 };
 
 export const now = () => new Date().toISOString();
-export const isScan = (kind: Kind): kind is "ui" | "resilience" => kind === "ui" || kind === "resilience";
+export const isScan = (kind: Kind): kind is Engine => kind === "ui" || kind === "resilience" || kind === "game";
 export const stages = (run: Run) => run.cycles.flatMap(cycle => cycle.stages);
 
 export function directory(id: string) {

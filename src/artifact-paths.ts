@@ -3,8 +3,8 @@ import { dirname, join, resolve } from "node:path";
 import { requireCheck } from "./repair/worktree.ts";
 
 export const runPattern = /^overnight-[a-zA-Z0-9]{6}$/;
-export const repairPattern = /^repair-(duplicate|overflow)-[a-zA-Z0-9]{6}$/;
-export const scanPattern = /^(run|resilience)-[a-zA-Z0-9]{6}$/;
+export const repairPattern = /^repair-(duplicate|overflow|beacon)-[a-zA-Z0-9]{6}$/;
+export const scanPattern = /^(run|resilience|game)-[a-zA-Z0-9]{6}$/;
 export const attemptPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 
 export function workspaceArtifacts() {

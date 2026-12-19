@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Beacon Run · DawnForge</title>
+<link rel="stylesheet" href="./beacon.css">
+<script type="module" src="./play.js"></script>
+</head>
+<body>
+<main>
+  <header><p class="mark">DAWNFORGE FIELD LAB / 07</p><h1>Beacon Run</h1>
+    <p id="objective">Collect three energy cells, then reach the exit to light the relay.</p></header>
+  <div class="station">
+    <section aria-label="Relay map">
+      <dl class="readout"><div><dt>Score</dt><dd id="score">0</dd></div><div><dt>Cells</dt><dd id="cells">0 / 3</dd></div><div><dt>Status</dt><dd id="phase">Playing</dd></div></dl>
+      <div id="board" role="img" aria-label="Relay map loading"></div>
+      <p class="legend"><span>◆ Energy cell</span><span>▦ Obstacle</span><span>◎ Exit</span></p>
+    </section>
+    <section class="controls" aria-label="Game controls">
+      <h2>Controls</h2><p>Use arrow keys or the direction buttons. P pauses; R restarts.</p>
+      <div class="directions">
+        <button type="button" data-action="up" aria-label="Move up">↑</button>
+        <button type="button" data-action="left" aria-label="Move left">←</button>
+        <button type="button" data-action="down" aria-label="Move down">↓</button>
+        <button type="button" data-action="right" aria-label="Move right">→</button>
+      </div>
+      <div class="switches"><button type="button" data-action="pause">Pause</button><button type="button" data-action="restart">Restart</button></div>
+      <p id="message" role="status">Relay offline. Collect all three cells.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

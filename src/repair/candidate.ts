@@ -11,7 +11,7 @@ export async function readJob(input: string) {
   const root = await projectRoot();
   const directory = resolve(input);
   requireCheck(dirname(directory) === join(root, "artifacts") && await realpath(directory) === directory &&
-    /^repair-(overflow|duplicate)-[\w-]+$/.test(basename(directory)), "Expected a local repair directory");
+    /^repair-(overflow|duplicate|beacon)-[\w-]+$/.test(basename(directory)), "Expected a local repair directory");
   const read = async (name: string) => JSON.parse(await readFile(join(directory, name), "utf8"));
   const { job, source }: { job: Job; source: Evidence } = await read("source.json");
   requireCheck(job.root === root && job.directory === directory && job.tree === join(directory, "tree") &&

@@ -4,12 +4,13 @@ import { mkdir, readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { projectRoot, requireCheck } from "../repair/worktree.ts";
 import { actions, Conflict, type Input } from "./actions.ts";
-import { capture, findingAt, folder, history, runDetail } from "./artifacts.ts";
+import { startGame } from "../game/site.ts";
+import { capture, findingAt, folder, gameDetail, gameHistory, history, runDetail } from "./artifacts.ts";
 import { comparison, repairs } from "./repairs.ts";
 
 const assets = new Map(Object.entries({
   "/": "text/html", "/style.css": "text/css", "/icons.svg": "image/svg+xml",
-  "/app.js": "text/javascript", "/ui.js": "text/javascript", "/views.js": "text/javascript", "/report.js": "text/javascript",
+  "/app.js": "text/javascript", "/game.js": "text/javascript", "/ui.js": "text/javascript", "/views.js": "text/javascript", "/report.js": "text/javascript",
 }));
 
 function json(res: ServerResponse, status: number, value: unknown) {
@@ -31,6 +32,7 @@ export async function startDashboard(port = 0) {
   folder();
   const key = randomBytes(32).toString("hex");
   const commands = actions();
+  const demo = await startGame();
   async function serve(req: IncomingMessage, res: ServerResponse) {
     const path = req.url ?? "";
     const host = `127.0.0.1:${req.socket.localPort}`;
@@ -58,15 +60,24 @@ export async function startDashboard(port = 0) {
     const png = (data: Buffer) => res.writeHead(200, { "Content-Type": "image/png" }).end(data);
     if (req.method === "GET") {
       if (path === "/api/runs") return send(history());
+      if (path === "/api/game") return send({ demo: demo.url, episodes: gameHistory() });
+      const game = /^\/api\/game\/(game-[a-zA-Z0-9]{6})(?:\/(preview|G[1-9]\d*))?$/.exec(path);
+      if (game) {
+        const { dir, report, id } = gameDetail(game[1]);
+        if (!game[2]) return send({ id, ...report });
+        const item = game[2] === "preview" ? { screenshot: report.preview, screenshotSha256: report.previewSha256 } : report.findings.find(f => f.id === game[2]);
+        requireCheck(item?.screenshot && /^[a-f0-9]{64}$/.test(item.screenshotSha256 ?? ""), "Missing game screenshot");
+        return png(capture(dir, item.screenshot, item.screenshotSha256));
+      }
       if (path === "/api/repairs") return send(await repairs());
       const run = /^\/api\/runs\/(overnight-[a-zA-Z0-9]{6})$/.exec(path);
       if (run) return send(runDetail(run[1]));
       const evidence = /^\/api\/evidence\/(overnight-[a-zA-Z0-9]{6})\/([a-f0-9]{64})\/(\d{1,6})(\/image)?$/.exec(path);
       if (evidence) {
         const { dir, ...item } = findingAt(evidence[1], evidence[2], Number(evidence[3]));
-        return evidence[4] ? png(capture(dir, item.screenshot)) : send(item);
+        return evidence[4] ? png(capture(dir, item.screenshot, item.screenshotSha256)) : send(item);
       }
-      const repair = /^\/api\/repairs\/(repair-(?:overflow|duplicate)-[a-zA-Z0-9]{6})(?:\/(before|after))?$/.exec(path);
+      const repair = /^\/api\/repairs\/(repair-(?:overflow|duplicate|beacon)-[a-zA-Z0-9]{6})(?:\/(before|after))?$/.exec(path);
       if (repair) return repair[2] ? png(comparison(repair[1], repair[2])) : send(await commands.review(repair[1]));
     }
     const action = /^\/api\/(start|resume|apply|reject)$/.exec(path);
@@ -80,11 +91,11 @@ export async function startDashboard(port = 0) {
     });
   });
   server.listen(port, "127.0.0.1");
-  await once(server, "listening");
+  await once(server, "listening").catch(async error => { await demo.close(); throw error; });
   const address = server.address();
   requireCheck(address && typeof address === "object", "Could not start local server");
   return { url: `http://127.0.0.1:${address.port}/#${key}`, async close() {
     await server[Symbol.asyncDispose]();
-    await commands.close();
+    await Promise.all([commands.close(), demo.close()]);
   } };
 }

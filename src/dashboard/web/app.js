@@ -1,5 +1,6 @@
 import { api, box, h, code, span, badge, cluster, note, label, button, select, row, empty, modal, open, timestamp, date, duration } from "./ui.js";
 import { overview, explorer, inspectFinding, repairView, historyView } from "./views.js";
+import { gameView } from "./game.js";
 import { report, download } from "./report.js";
 
 const main = document.querySelector("main");
@@ -8,13 +9,14 @@ const notice = document.querySelector("#notice");
 const warning = document.querySelector("#warning");
 const updated = document.querySelector("#updated");
 const nav = document.querySelector("nav");
-const pages = { overview: "Overview", findings: "Findings", repairs: "Repairs", history: "Run History", report: "Morning Report" };
+const pages = { overview: "Overview", findings: "Findings", repairs: "Repairs", game: "Game Playtester", history: "Run History", report: "Morning Report" };
 let view = "overview";
 let run, selected, generation = 0;
 let runs = [], repairs = [];
 let busy = false;
 let refreshing = false;
 let updateFindings;
+let repairSelection;
 
 for (const [key, name] of Object.entries(pages)) {
   const item = button(name, () => navigate(key), "nav-item", key);
@@ -47,7 +49,7 @@ function render(severity) {
   const actions = cluster();
   const subtitle = { overview: "Your software improves while you sleep.", findings: "Recorded defects, grouped across inspections.",
     repairs: "All local repair jobs · no changes without approval.", history: "Persisted overnight and development runs.",
-    report: run && `Run snapshot · ${date(run.updatedAt)}` };
+    game: "Autonomous and deterministic Beacon Run evidence.", report: run && `Run snapshot · ${date(run.updatedAt)}` };
   const name = view === "overview" ? "Command center" : pages[view];
   const header = box("page-title split", box("", h("h1", "", name), note(subtitle[view])), actions);
   if (view === "overview" || view === "history") {
@@ -61,10 +63,12 @@ function render(severity) {
     actions.append(start);
   }
   if (run && view === "report") actions.append(button("Download HTML", () => download(run, repairs).catch(showError), "primary", "download"));
-  const job = main.querySelector('select[aria-label="Repair job"]')?.value;
+  const job = repairSelection ?? main.querySelector('select[aria-label="Repair job"]')?.value;
+  repairSelection = undefined;
   main.replaceChildren(header);
   if (view === "repairs") return main.append(repairView(repairs, decision, job));
   if (view === "history" && runs.length) return main.append(historyView(runs, choose));
+  if (view === "game") return main.append(gameView(run, repairs, id => { repairSelection = id; navigate("repairs"); }));
   if (!run) return main.append(empty("No readable runs yet", "Start a new run from Overview or select a saved run."));
   const inspect = f => inspectFinding(run, f);
   if (view === "overview") main.append(...overview(run, repairs, navigate, inspect));
@@ -169,10 +173,12 @@ function configure(resume) {
   }
   const preset = select("Mode", [["development", "Short development · live"], ["overnight", "Overnight · live"],
     ["local", "Local scans · no models"]], "development", reset);
-  const confirmation = confirmForm("Start run", [h("label", "field", "Mode", preset), box("pair",
+  const engine = select("Engines", [["ui,resilience", "UI & network"], ["ui", "UI / accessibility"], ["resilience", "Network resilience"],
+    ["game", "Game Playtester"], ["all", "All three engines"]], "ui,resilience", () => { confirmation.checked = false; confirmation.onchange(); });
+  const confirmation = confirmForm("Start run", [box("pair", h("label", "field", "Mode", preset), h("label", "field", "Engines", engine)), box("pair",
     h("label", "field", "Duration", durationField), h("label", "field", "Inspection interval", interval)),
     note("Use 30s, 2m or 6h. Duration: 1s–24h. Interval: 30s–24h. The last cycle finishes in full."), warning],
-    "start", () => ({ mode: preset.value, duration: durationField.value, interval: interval.value }), "I confirm these run settings and any model use.");
+    "start", () => ({ mode: preset.value, engines: engine.value, duration: durationField.value, interval: interval.value }), "I confirm these run settings and any model use.");
   function reset(mode) {
     durationField.value = mode === "overnight" ? "6h" : "2m";
     interval.value = mode === "overnight" ? "30m" : "1m";

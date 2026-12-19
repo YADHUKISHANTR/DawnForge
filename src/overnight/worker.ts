@@ -9,7 +9,8 @@ import { generate } from "../repair/candidate.ts";
 import { loadFinding } from "../repair/evidence.ts";
 import { git, requireCheck } from "../repair/worktree.ts";
 import { inspectResilience } from "../resilience/engine.ts";
-import { atomic, directory, isScan, load, type Stage } from "./state.ts";
+import { inspectGame } from "../game/engine.ts";
+import { atomic, directory, gameRequests, isScan, load, type Stage } from "./state.ts";
 import type { Progress } from "./stages.ts";
 
 // One bounded process per attempt; it can publish only its unique progress file, never the run checkpoint.
@@ -64,8 +65,15 @@ async function inspect(stage: Stage) {
 async function execute(stage: Stage) {
   requireCheck(git(".", "rev-parse", "HEAD").trim() === run.head &&
     git(".", "rev-parse", "--abbrev-ref", "HEAD").trim() === run.branch, "Revision changed");
+  if (stage.kind === "game") {
+    const maxActions = gameRequests(run.options);
+    const { report } = await inspectGame({ maxActions, maxRequests: stage.useModel ? maxActions : 0,
+      timeoutMs: run.options.gameTimeoutMs ?? 120_000 }, "artifacts", remember);
+    if (report.failure) progress.modelFailure = report.failure;
+    return;
+  }
   if (isScan(stage.kind)) return inspect(stage);
-  requireCheck(stage.useModel && (stage.kind === "duplicate" || stage.kind === "overflow") &&
+  requireCheck(stage.useModel && (stage.kind === "duplicate" || stage.kind === "overflow" || stage.kind === "beacon") &&
     stage.source && scanPattern.test(stage.source), "Invalid repair source");
   const input = ArtifactDirectory.root().child(stage.source).path();
   const evidence = await loadFinding(stage.kind, input);

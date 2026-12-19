@@ -47,7 +47,7 @@ async function applicability(f: Files, { head, branch }: ReturnType<typeof check
 function basic(id: string, f: Files, status: string) {
   return { id, status, target: f.source.job.target, file: f.source.job.file, base: f.source.job.originalSha,
     date: f.source.startedAt, digest: f.candidate?.patchSha256 ?? f.verified?.patchSha256,
-    passed: f.verified?.passed === true, finding: f.source.source.finding.kind, severity: f.source.source.finding.severity };
+    passed: f.verified?.passed === true, sourceRun: f.source.source.run, finding: f.source.source.finding.kind, severity: f.source.source.finding.severity };
 }
 
 export async function repairs() {
@@ -63,6 +63,7 @@ export async function repairs() {
 }
 
 type RepairOutcome = {
+  game?: { observed: string; inputs: string[] };
   bookings?: { profile: string; records: number; status: number; attempts: number; sameKey: boolean }[];
   layout?: { viewport: number; height: number; left: number; right: number; pageWidth?: number; visible?: boolean; clipped?: boolean };
 };
@@ -81,6 +82,12 @@ function outcome(id: string, f: Files, side: "before" | "after"): RepairOutcome 
       }
     }
     const dir = before ? folder(name) : folder(id, name);
+    if (f.source.job.target === "beacon") {
+      const raw = bytes(dir, "inspection.json");
+      requireCheck(digest(raw) === (before ? source.reportSha256 : check.inspectionSha256), "Changed game report");
+      const recorded = before ? source.finding : JSON.parse(raw.toString("utf8"));
+      return { game: { observed: before ? recorded.detail : `Score ${recorded.after.score} with ${recorded.after.cells} unique cells`, inputs: recorded.inputs } };
+    }
     const report = inspection(dir, before ? source.reportSha256 : check.inspectionSha256);
     if (f.source.job.target === "duplicate") {
       dir.sqlite("bookings");
@@ -126,6 +133,13 @@ export function comparison(id: string, side: string) {
   }
   requireCheck(side === "after" && after && scanPattern.test(after.run), "Invalid verification");
   const dir = folder(id, after.run);
+  if (source.job.target === "beacon") {
+    const raw = bytes(dir, "inspection.json");
+    requireCheck(digest(raw) === after.inspectionSha256, "Changed game verification");
+    const result = JSON.parse(raw.toString("utf8"));
+    requireCheck(/^[a-f0-9]{64}$/.test(result.screenshotSha256), "Missing verified game screenshot");
+    return capture(dir, result.screenshot, result.screenshotSha256);
+  }
   const report = inspection(dir, after.inspectionSha256);
   const page = report.pages.find(p => "profile" in p
     ? p.profile === before.finding.profile && p.scenario === before.finding.scenario

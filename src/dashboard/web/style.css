@@ -142,6 +142,8 @@ dialog h2 { font-size: 1.35rem; flex: 1; }
 .disclosure summary { cursor: pointer; padding: 12px 0; min-height: 44px; font-weight: 600; color: var(--amber); }
 .disclosure-body { padding-bottom: 8px; }
 .report .disclosure-body > .panel { padding: 0; border: 0; }
+.game-link { color: var(--amber); font-weight: 600; }
+.game-history code { overflow-wrap: anywhere; }
 .outcome-card { padding: 14px; border: 1px solid var(--line); border-radius: 9px; }
 .outcome-card h3, .outcome-card p + p { margin-bottom: 6px; }
 .outcome-case + .outcome-case { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
@@ -169,7 +171,7 @@ dialog h2 { font-size: 1.35rem; flex: 1; }
   aside { height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 3%; flex-flow: row wrap; justify-content: space-between; align-items: center; gap: 6px; }
   .brand { height: 48px; padding: 0; }
   .local { display: none; }
-  nav { display: flex; margin: 0; gap: 2px; }
+  nav { display: flex; flex-wrap: wrap; margin: 0; gap: 2px; }
   button.nav-item { gap: 7px; padding: 11px 10px; font-size: .88rem; }
   header { min-height: 0; padding-block: 10px; }
 }
@@ -190,6 +192,7 @@ dialog h2 { font-size: 1.35rem; flex: 1; }
   .picker label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .picker { justify-content: space-between; width: 100%; }
   #runs { padding: 7px 4px; font-size: .8rem; }
+  nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   button.nav-item { flex: 1; flex-direction: column; padding: 6px 0; gap: 5px; font-size: .75rem; text-align: center; }
   main { padding: 15px 14px 45px; gap: 14px; }
   .brand { font-size: 1.19rem; }

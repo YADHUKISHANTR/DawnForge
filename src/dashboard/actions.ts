@@ -14,11 +14,16 @@ function fields(data: Input, keys: string[]) {
 }
 
 function options(data: Input) {
-  fields(data, ["mode", "duration", "interval", "confirmed"]);
-  const { mode, duration, interval, confirmed } = data;
+  const hasEngines = data && Object.hasOwn(data, "engines");
+  fields(data, ["mode", "duration", "interval", "confirmed", ...(hasEngines ? ["engines"] : [])]);
+  const { mode, duration, interval, confirmed, engines } = data;
   requireCheck((mode === "overnight" || mode === "development" || mode === "local") &&
     typeof duration === "string" && typeof interval === "string" && confirmed === true, "Confirm run settings");
   const args = ["--duration", duration, "--interval", interval];
+  if (hasEngines) {
+    requireCheck(typeof engines === "string", "Expected an engine selection");
+    args.push("--engines", engines);
+  }
   if (mode === "local") args.push("--max-model-requests", "0", "--max-repairs", "0");
   return parseOptions(mode !== "overnight", args);
 }
