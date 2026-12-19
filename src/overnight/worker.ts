@@ -1,4 +1,5 @@
 import { lstatSync } from "node:fs";
+import { ArtifactDirectory, attemptPattern, scanPattern } from "../artifact-paths.ts";
 import { basename, join } from "node:path";
 import { agent, tool } from "@future-agi/omega-sdk";
 import { startDemo } from "../../demo/site.ts";
@@ -13,7 +14,7 @@ import type { Progress } from "./stages.ts";
 
 // One bounded process per attempt; it can publish only its unique progress file, never the run checkpoint.
 const [id, token] = process.argv.slice(2);
-requireCheck(process.connected && /^[a-f\d-]{36}$/.test(token), "Expected overnight parent");
+requireCheck(process.connected && attemptPattern.test(token), "Expected overnight parent");
 const orphaned = () => process.exit(1);
 process.once("disconnect", orphaned);
 const dir = directory(id);
@@ -65,8 +66,8 @@ async function execute(stage: Stage) {
     git(".", "rev-parse", "--abbrev-ref", "HEAD").trim() === run.branch, "Revision changed");
   if (isScan(stage.kind)) return inspect(stage);
   requireCheck(stage.useModel && (stage.kind === "duplicate" || stage.kind === "overflow") &&
-    stage.source && /^(run|resilience)-[\w-]+$/.test(stage.source), "Invalid repair source");
-  const input = join("artifacts", stage.source);
+    stage.source && scanPattern.test(stage.source), "Invalid repair source");
+  const input = ArtifactDirectory.root().child(stage.source).path();
   const evidence = await loadFinding(stage.kind, input);
   requireCheck(evidence.reportSha256 === stage.sourceHash, "Changed source");
   await generate(stage.kind, input, remember);

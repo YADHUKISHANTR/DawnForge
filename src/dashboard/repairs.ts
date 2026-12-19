@@ -1,12 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { lstatSync } from "node:fs";
-import { basename, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { reviewCandidate } from "../repair/apply.ts";
 import { readJob } from "../repair/candidate.ts";
 import { checkRetry, type BookingCase } from "../repair/evidence.ts";
 import { git, requireCheck, save } from "../repair/worktree.ts";
-import { artifactFile, bytes, capture, digest, folder, ids, inspection, optional, repairPattern, scanPattern } from "./artifacts.ts";
+import { bytes, capture, digest, folder, ids, inspection, optional, optionalBytes, repairPattern, scanPattern } from "./artifacts.ts";
 
 function files(id: string) {
   requireCheck(repairPattern.test(id), "Invalid repair ID");
@@ -18,7 +16,7 @@ function files(id: string) {
   const failure = read("failure");
   const applied = read("applied");
   const rejected = read("rejected");
-  const patch = lstatSync(join(dir, "candidate.patch"), { throwIfNoEntry: false }) && bytes(dir, "candidate.patch");
+  const patch = optionalBytes(dir, "candidate.patch");
   return { dir, read, source, candidate, verified, failure, applied, rejected, patch };
 }
 
@@ -36,12 +34,12 @@ async function applicability(f: Files, { head, branch }: ReturnType<typeof check
   if (f.read("approval")) return stale("approval");
   if (f.source?.job?.originalSha !== head || f.source.job.branch !== branch) return stale("checkout");
   try {
-    const { source } = await readJob(f.dir);
+    const { source } = await readJob(f.dir.path());
     requireCheck(scanPattern.test(source.run) && scanPattern.test(f.verified.observations.run), "Invalid inspection");
     folder(source.run);
-    folder(basename(f.dir), f.verified.observations.run);
+    f.dir.child(f.verified.observations.run);
     for (const name of ["omega-plan", "tirion", "omega-delegation"]) f.read(name);
-    await reviewCandidate(f.dir);
+    await reviewCandidate(f.dir.path());
     return { status: "pending" };
   } catch { return stale("preflight"); }
 }
@@ -85,13 +83,13 @@ function outcome(id: string, f: Files, side: "before" | "after"): RepairOutcome 
     const dir = before ? folder(name) : folder(id, name);
     const report = inspection(dir, before ? source.reportSha256 : check.inspectionSha256);
     if (f.source.job.target === "duplicate") {
-      artifactFile(dir, "bookings.sqlite");
+      dir.sqlite("bookings");
       if (before) requireCheck(digest(bytes(dir, "bookings.sqlite")) === source.databaseSha256, "Changed baseline database");
       const bookings = report.pages.filter((p): p is BookingCase => "profile" in p && p.scenario === "lost-response").map(p => {
         const saved = before ? p.profile === source.finding.profile && source.retry :
           check.retries?.find((r: { profile: string }) => r.profile === p.profile);
         const expected = before && p.profile === source.finding.profile ? 2 : 1;
-        const retry = checkRetry(p, dir, expected);
+        const retry = checkRetry(p, dir.path(), expected);
         requireCheck(typeof retry.retryStatus === "number", "Missing retry status");
         if (saved) requireCheck(isDeepStrictEqual(retry, Object.fromEntries(Object.entries(saved).filter(([key]) => key !== "profile"))),
           "Changed retry observations");
@@ -164,10 +162,10 @@ export function reviewer() {
     const f = files(id);
     requireCheck(f.patch && digest(f.patch) === sha && (await applicability(f, checkout())).status === "pending",
       "Stale repair");
-    if (action === "reject") await save(f.dir, "rejected.json", { patchSha256: sha, rejectedAt: new Date().toISOString() });
+    if (action === "reject") await save(f.dir.path(), "rejected.json", { patchSha256: sha, rejectedAt: new Date().toISOString() });
     else {
       requireCheck(action === "apply", "Unknown decision");
-      await reviewCandidate(f.dir, sha);
+      await reviewCandidate(f.dir.path(), sha);
     }
   }
   return { review, decide };

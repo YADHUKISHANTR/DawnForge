@@ -30,10 +30,13 @@ function navigate(key, severity) {
 function choose(id) {
   selected = id;
   view = "overview";
-  refresh(true);
+  refreshView();
+}
+function refreshView() {
+  refresh(true).catch(showError);
 }
 picker.onchange = () => choose(picker.value);
-document.querySelector("#refresh").onclick = () => refresh(true);
+document.querySelector("#refresh").onclick = refreshView;
 
 function render(severity) {
   document.title = `DawnForge · ${pages[view]}`;
@@ -74,7 +77,7 @@ function render(severity) {
 }
 function showError(error) {
   warning.hidden = false;
-  warning.textContent = error.message || "Dashboard unavailable. Try refreshing.";
+  warning.textContent = error?.message || "Dashboard unavailable. Try refreshing.";
 }
 async function refresh(force = false) {
   const request = ++generation;
@@ -193,7 +196,13 @@ function decision(r, action) {
 
 await refresh(true);
 async function poll() {
-  if (!document.hidden && !busy && !modal.open && !refreshing) await refresh();
-  setTimeout(poll, runs.some(r => r.status === "running") ? 4000 : 20000);
+  try {
+    if (!document.hidden && !busy && !modal.open && !refreshing) await refresh();
+  } finally {
+    setTimeout(schedulePoll, runs.some(r => r.status === "running") ? 4000 : 20000);
+  }
 }
-setTimeout(poll, 4000);
+function schedulePoll() {
+  poll().catch(showError);
+}
+setTimeout(schedulePoll, 4000);

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { appendFile, link, mkdtemp, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
+import { appendFile, link, mkdir, mkdtemp, readFile, realpath, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { test, type TestContext } from "node:test";
@@ -9,7 +9,7 @@ import { inspectSite } from "../src/engine.ts";
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium, type Browser, type Page } from "playwright";
 import { startDashboard } from "../src/dashboard/server.ts";
-import { folder, optional } from "../src/dashboard/artifacts.ts";
+import { bytes, capture, folder, optional } from "../src/dashboard/artifacts.ts";
 import { parseOptions } from "../src/overnight/options.ts";
 import { checkpoint, createRun, directory, load } from "../src/overnight/state.ts";
 import { verifyCandidate } from "../src/repair/verify.ts";
@@ -83,12 +83,55 @@ test("loopback API protects empty data, refuses foreign and malformed actions, a
   run.events.push({ event: "run.started", time: run.startedAt, elapsedMs: 0, cycle: 0 });
   checkpoint(dir, run);
   assert.equal((await get("runs"))[0].status, "interrupted");
-  assert.equal((await request("resume", { id: basename(dir), confirmed: true })).status, 409);
+  assert.equal((await request("resume", { id: dir.id, confirmed: true })).status, 409);
   run.status = "completed-with-errors";
   checkpoint(dir, run);
   assert.equal((await get("runs"))[0].status, "completed-with-errors");
-  await writeFile(join(dir, "checkpoint.json"), "{");
+  await writeFile(join(dir.path(), "checkpoint.json"), "{");
   assert.equal((await get("runs"))[0].status, "failed");
+});
+
+test("dashboard artifact lookup rejects unsafe names and linked directories", async t => {
+  const { root, request, get } = await setup(t);
+  const run = createRun(parseOptions(true, []), "fixture", "fixture");
+  const id = run.id!;
+  const evidence = await mkdir(join(root, "artifacts", "run-Ab1234"), { recursive: true });
+  assert(evidence);
+  const scan = folder("run-Ab1234");
+  const png = Buffer.from("89504e470d0a1a0a", "hex");
+  await writeFile(join(evidence, "0-mobile.png"), png);
+  await writeFile(join(evidence, "inspection.json"), "{}");
+  assert.deepEqual(capture(scan, "0-mobile.png"), png);
+  assert.deepEqual(optional(scan, "inspection.json"), {});
+  assert.equal(optional(scan, "summary.json"), undefined);
+  assert.equal((await get(`runs/${id}`)).id, id);
+
+  for (const bad of ["../outside", "..\\outside", "%2e%2e%2foutside", "%252e%252e%255coutside", "/outside", "C:\\outside",
+    "C:outside", "\\\\server\\share", "\\\\?\\C:\\outside", `${id}.`, `${id} `, `${id}\n`, `${id}:stream`, "file:owner.sqlite?mode=memory"]) {
+    assert.throws(() => folder(bad), /artifact ID/, bad);
+    assert.equal((await request("resume", { id: bad, confirmed: true })).status, 400, bad);
+  }
+  for (const bad of ["../inspection.json", "..\\inspection.json", "%2e%2e%2finspection.json", "/inspection.json",
+    "C:inspection.json", "\\\\server\\share\\inspection.json", "inspection.json:stream", "inspection.json.", "inspection.json\n", "other.json"]) {
+    assert.throws(() => optional(scan, bad), /artifact filename/, bad);
+    assert.throws(() => bytes(scan, bad), /artifact filename/, bad);
+  }
+  for (const bad of ["../0-mobile.png", "..\\0-mobile.png", "%2e%2e%2f0-mobile.png", "/0-mobile.png", "C:0-mobile.png",
+    "0-mobile.png:stream", "0-mobile.png ", "0-mobile.png\n", "CON.png"]) {
+    assert.throws(() => capture(scan, bad), /screenshot filename/, bad);
+  }
+  const external = join(root, "outside");
+  await mkdir(external);
+  const redirect = join(root, "artifacts", "overnight-Zz0000");
+  const linkType = process.platform === "win32" ? "junction" : "dir";
+  await symlink(external, redirect, linkType);
+  assert.equal((await request("runs/overnight-Zz0000")).status, 400);
+  assert.equal((await request("resume", { id: "overnight-Zz0000", confirmed: true })).status, 400);
+  const saved = `${evidence}-saved`;
+  await rename(evidence, saved);
+  await symlink(external, evidence, linkType);
+  assert.throws(() => capture(scan, "0-mobile.png"), /unsafe artifact directory/);
+  assert.throws(() => optional(scan, "inspection.json"), /unsafe artifact directory/);
 });
 
 async function accessible(page: Page) {
@@ -100,6 +143,8 @@ async function accessible(page: Page) {
 test("real local run, duplicate protection, evidence access, keyboard filters and self-contained report", async t => {
   const { get, request, openPage, restart, root } = await setup(t);
   const page = await openPage();
+  const pageErrors: string[] = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
   await page.getByText("No readable runs yet").waitFor();
   const start = page.getByRole("button", { name: "New run" });
   await start.focus();
@@ -128,13 +173,21 @@ test("real local run, duplicate protection, evidence access, keyboard filters an
   const data = await get(`runs/${id}`);
   assert.equal(data.inspectionsCompleted, 2);
   assert.equal(data.uniqueFindings, 9);
-  const persisted = JSON.parse(await readFile(join(directory(id), "summary.json"), "utf8"));
+  const persisted = JSON.parse(await readFile(join(directory(id).path(), "summary.json"), "utf8"));
   assert.deepEqual(data.findings, persisted.findings);
   assert.equal(data.elapsedMs, persisted.elapsedMs);
   assert.equal(persisted.recoveries[0].event, "run.recovered");
   assert.equal(persisted.reservedRequests, 0);
   assert.equal((await request("resume", { id, confirmed: true })).status, 409);
   assert.equal(data.maxModelRequests, 0);
+  const historyRoute = "**/api/runs";
+  await page.route(historyRoute, route => route.fulfill({ status: 503, json: { error: "Run history temporarily unavailable." } }));
+  await page.getByRole("combobox", { name: "Run", exact: true }).dispatchEvent("change");
+  const warning = page.getByText("Run history temporarily unavailable.");
+  await warning.waitFor();
+  await page.unroute(historyRoute);
+  await page.getByRole("button", { name: "Refresh data" }).click();
+  await warning.waitFor({ state: "hidden" });
   const issue = data.findings[0];
   const evidence = `evidence/${id}/${issue.key}/0`;
   const item = await get(evidence);
@@ -155,9 +208,17 @@ test("real local run, duplicate protection, evidence access, keyboard filters an
   await search.fill("no such finding");
   await page.getByText("No matching findings").waitFor();
   await search.fill(issue.selector);
-  await page.locator(".issue").first().focus();
-  await page.keyboard.press("Enter");
+  const finding = page.locator(".issue").first();
   const dialog = page.getByRole("dialog");
+  const evidenceRoute = `**/api/${evidence}`;
+  await page.route(evidenceRoute, route => route.abort());
+  await finding.focus();
+  await page.keyboard.press("Enter");
+  await dialog.getByText("Evidence is unavailable or no longer matches the inspection.").waitFor();
+  await page.unroute(evidenceRoute);
+  await page.keyboard.press("Escape");
+  await finding.focus();
+  await page.keyboard.press("Enter");
   await dialog.locator(".capture img").waitFor();
   assert((await dialog.innerText()).includes(item.detail));
   assert((await dialog.innerText()).includes(ref.trace));
@@ -227,7 +288,7 @@ test("real local run, duplicate protection, evidence access, keyboard filters an
   await writeFile(ref.inspection, inspectionBytes);
   await rm(ref.screenshot);
   await rename(`${ref.screenshot}.saved`, ref.screenshot);
-  const source = await loadFinding("duplicate", folder(basename(dirname(ref.inspection))));
+  const source = await loadFinding("duplicate", folder(basename(dirname(ref.inspection))).path());
   const job = await prepare("duplicate", root);
   const filePath = join(job.tree, job.file);
   const script = await readFile(filePath, "utf8");
@@ -249,6 +310,7 @@ test("real local run, duplicate protection, evidence access, keyboard filters an
   const partial = await get(`repairs/${idOfJob}`);
   assert.equal(partial.comparison.after, undefined);
   assert.deepEqual(partial.comparison.before, repair.comparison.before);
+  assert.deepEqual(pageErrors, []);
   assert.equal(git(root, "status", "--porcelain", "--", "demo"), "");
 });
 
@@ -325,7 +387,17 @@ test("disposable overflow fixture: stale, reject and explicitly approve after re
   assert.deepEqual(historical.comparison, comparison);
   git(root, "switch", branch);
   const page = await openPage();
+  const pageErrors: string[] = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  const repairRoute = `**/api/repairs/${another}`;
+  await page.route(repairRoute, route => route.abort());
   await page.getByRole("navigation").getByText("Repairs").click();
+  await page.getByText("Unable to read this repair safely. Check the saved evidence.").waitFor();
+  await page.unroute(repairRoute);
+  const jobs = page.getByLabel("Repair job");
+  await jobs.selectOption(id);
+  await page.getByText("Rejected by a developer. The original evidence and patch are retained.").waitFor();
+  await jobs.selectOption(another);
   await page.locator(".diff").waitFor();
   assert.equal(await page.getByLabel("Repair job").inputValue(), another);
   await page.getByRole("region", { name: "Screenshot viewer: Candidate in the verification run" }).waitFor();
@@ -344,6 +416,7 @@ test("disposable overflow fixture: stale, reject and explicitly approve after re
   await page.getByRole("checkbox").check();
   await apply.click();
   await page.locator(".badge.applied").waitFor();
+  assert.deepEqual(pageErrors, []);
   assert.equal(git(root, "diff"), diff);
   assert.equal(git(root, "diff", "--cached"), "");
   assert.equal(git(root, "rev-parse", "HEAD").trim(), head);

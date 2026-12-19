@@ -88,19 +88,20 @@ export function inspectFinding(run, f) {
   const list = f.evidence.map((e, i) => [String(i), `Cycle ${e.cycle} · ${label(e.viewport)} · ${e.id}`]);
   const control = select("Observation", list, String(list.length - 1), load);
   const related = run.findings.filter(other => other.page === f.page && other.key !== f.key);
-  async function load(index) {
+  function load(index) {
+    loadEvidence(index).catch(() => {
+      if (control.value === index) details.replaceChildren(note("Evidence is unavailable or no longer matches the inspection."));
+    });
+  }
+  async function loadEvidence(index) {
     const route = evidenceURL(run, f, index);
     details.replaceChildren(note("Loading evidence…"));
-    try {
-      const item = await api(route);
-      if (control.value !== index) return;
-      details.replaceChildren(h("p", "", item.detail), row("Viewport", `${item.viewport.width} × ${item.viewport.height} px`),
-        picture(`${route}/image`, `Captured ${item.viewport.name} page for ${title(f)}`), h("h3", "", "Reproduction"),
-        h("ol", "steps", item.steps.map(step => h("li", "", step))), row("Evidence", code(f.evidence[index].screenshot)));
-      if (item.trace) details.append(row("Trace", code(f.evidence[index].trace)));
-    } catch {
-      if (control.value === index) details.replaceChildren(note("Evidence is unavailable or no longer matches the inspection."));
-    }
+    const item = await api(route);
+    if (control.value !== index) return;
+    details.replaceChildren(h("p", "", item.detail), row("Viewport", `${item.viewport.width} × ${item.viewport.height} px`),
+      picture(`${route}/image`, `Captured ${item.viewport.name} page for ${title(f)}`), h("h3", "", "Reproduction"),
+      h("ol", "steps", item.steps.map(step => h("li", "", step))), row("Evidence", code(f.evidence[index].screenshot)));
+    if (item.trace) details.append(row("Trace", code(f.evidence[index].trace)));
   }
   open(title(f), cluster(badge(f.severity), code(`${f.page} ${f.selector || ""}`), control), details,
     related.length > 0 && h("h3", "", "On the same page"), related.map(other => button(title(other), () => inspectFinding(run, other), "link")));
@@ -150,40 +151,41 @@ export function repairView(repairs, decide, previous) {
   const body = box("details");
   const selectRepair = select("Repair job", repairs.map(r => [r.id, `${label(r.status)} · ${r.id}`]),
     repairs.find(r => r.id === previous)?.id || repairs.find(r => r.status === "pending")?.id || repairs[0].id, load);
-  async function load(id) {
-    body.replaceChildren(note("Checking receipts and patch…"));
-    try {
-      const r = await api(`repairs/${id}`);
-      if (selectRepair.value !== id) return;
-      const v = r.verification;
-      const facts = panel(heading("Recorded verification", v && badge(v.passed ? "passed" : "failed")),
-        v ? row(r.target === "duplicate" ? "Booking fault cases (both clients)" : "Page visits across viewports", v.pages) :
-          note("No verification result recorded."),
-        v?.finishedAt && row("Finished", date(v.finishedAt)),
-        v?.run && row("Inspection", code(`artifacts/${r.id}/${v.run}/inspection.json`)));
-      const receipts = panel(heading("Execution receipts"), row("Omega plan", r.planTrace), row("Omega delegation", r.delegationTrace),
-        row("Tirion worker", r.worker), row("Session", r.session), row("Outcome", r.outcome));
-      const action = r.status === "pending" ? cluster(button("Reject patch", () => decide(r, "reject")),
-        button("Review & apply", () => decide(r, "apply"), "primary", "check")) : null;
-      const statusText = { stale: staleReasons[r.staleReason] || "This patch is no longer eligible to apply.",
-        pending: "Eligible for explicit approval. No application is recorded.",
-        rejected: "Rejected by a developer. The original evidence and patch are retained.",
-        failed: `Repair failed during ${r.phase || "verification"}. No approval is available.`,
-        incomplete: "No final candidate has been recorded.",
-        applied: `Application as an unstaged edit was recorded${r.appliedAt ? ` on ${date(r.appliedAt)}` : ""}.` };
-      body.replaceChildren(panel(heading(title({ kind: r.finding }), badge(r.status)), h("p", "", r.impact),
-        h("p", "", h("strong", "", "Patch applicability: "), statusText[r.status]),
-        row("Target", code(r.file)), row("Base revision", code(r.base)), row("Patch SHA-256", code(r.digest || "No patch"))),
-        outcomeComparison(r),
-        r.diagnosis && panel(h("h2", "", "Omega diagnosis"), note(r.diagnosis)),
-        r.diff ? panel(heading("Proposed changes", code(r.file)), h("pre", "diff", r.diff.split("\n").map(line =>
-          span(line.startsWith("+") ? "add" : line.startsWith("-") ? "remove" : "", line + "\n")))) : note(r.patchChanged ? "Patch contents do not match the recorded SHA-256." : "No patch recorded."),
-        box("pair", facts, receipts), box("pair", panel(heading("Original inspection screenshot"), picture(`repairs/${id}/before`, "Original inspection")),
-          panel(heading("Candidate verification screenshot"), v?.run ? picture(`repairs/${id}/after`, "Candidate in the verification run") : note("Not captured."))));
-      if (action) body.append(action);
-    } catch {
+  function load(id) {
+    loadRepair(id).catch(() => {
       if (selectRepair.value === id) body.replaceChildren(note("Unable to read this repair safely. Check the saved evidence."));
-    }
+    });
+  }
+  async function loadRepair(id) {
+    body.replaceChildren(note("Checking receipts and patch…"));
+    const r = await api(`repairs/${id}`);
+    if (selectRepair.value !== id) return;
+    const v = r.verification;
+    const facts = panel(heading("Recorded verification", v && badge(v.passed ? "passed" : "failed")),
+      v ? row(r.target === "duplicate" ? "Booking fault cases (both clients)" : "Page visits across viewports", v.pages) :
+        note("No verification result recorded."),
+      v?.finishedAt && row("Finished", date(v.finishedAt)),
+      v?.run && row("Inspection", code(`artifacts/${r.id}/${v.run}/inspection.json`)));
+    const receipts = panel(heading("Execution receipts"), row("Omega plan", r.planTrace), row("Omega delegation", r.delegationTrace),
+      row("Tirion worker", r.worker), row("Session", r.session), row("Outcome", r.outcome));
+    const action = r.status === "pending" ? cluster(button("Reject patch", () => decide(r, "reject")),
+      button("Review & apply", () => decide(r, "apply"), "primary", "check")) : null;
+    const statusText = { stale: staleReasons[r.staleReason] || "This patch is no longer eligible to apply.",
+      pending: "Eligible for explicit approval. No application is recorded.",
+      rejected: "Rejected by a developer. The original evidence and patch are retained.",
+      failed: `Repair failed during ${r.phase || "verification"}. No approval is available.`,
+      incomplete: "No final candidate has been recorded.",
+      applied: `Application as an unstaged edit was recorded${r.appliedAt ? ` on ${date(r.appliedAt)}` : ""}.` };
+    body.replaceChildren(panel(heading(title({ kind: r.finding }), badge(r.status)), h("p", "", r.impact),
+      h("p", "", h("strong", "", "Patch applicability: "), statusText[r.status]),
+      row("Target", code(r.file)), row("Base revision", code(r.base)), row("Patch SHA-256", code(r.digest || "No patch"))),
+      outcomeComparison(r),
+      r.diagnosis && panel(h("h2", "", "Omega diagnosis"), note(r.diagnosis)),
+      r.diff ? panel(heading("Proposed changes", code(r.file)), h("pre", "diff", r.diff.split("\n").map(line =>
+        span(line.startsWith("+") ? "add" : line.startsWith("-") ? "remove" : "", line + "\n")))) : note(r.patchChanged ? "Patch contents do not match the recorded SHA-256." : "No patch recorded."),
+      box("pair", facts, receipts), box("pair", panel(heading("Original inspection screenshot"), picture(`repairs/${id}/before`, "Original inspection")),
+        panel(heading("Candidate verification screenshot"), v?.run ? picture(`repairs/${id}/after`, "Candidate in the verification run") : note("Not captured."))));
+    if (action) body.append(action);
   }
   load(selectRepair.value);
   return box("stack", selectRepair, body);

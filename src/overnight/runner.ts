@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { dirname } from "node:path";
+import type { ArtifactDirectory } from "../artifact-paths.ts";
 import { setTimeout as sleep } from "node:timers/promises";
 import { git, requireCheck } from "../repair/worktree.ts";
 import { validateOptions } from "./options.ts";
@@ -38,7 +39,7 @@ export function reserve(run: Run, stage: Stage) {
 
 type Log = (event: string, stage?: Stage, reason?: string) => void;
 
-export async function settle(dir: string, run: Run, stage: Stage, log: Log, recovering: boolean, failure?: string) {
+export async function settle(dir: ArtifactDirectory, run: Run, stage: Stage, log: Log, recovering: boolean, failure?: string) {
   let result: Progress = {};
   try {
     result = await progress(dir, stage);
@@ -47,7 +48,7 @@ export async function settle(dir: string, run: Run, stage: Stage, log: Log, reco
       run.cooldownUntilMs = run.elapsedMs + delay;
       log("model.failed", stage, result.modelFailure);
     }
-    await collect(stage, result, dirname(dir));
+    await collect(stage, result, dirname(dir.path()));
   } catch {
     // Never replay a possibly submitted repair. Its unique worktree and any partial receipts remain for review.
     if (recovering && isScan(stage.kind) && stage.attempts.length < 2 && !result.finished && !result.failure) {
@@ -71,7 +72,7 @@ export async function settle(dir: string, run: Run, stage: Stage, log: Log, reco
   return true;
 }
 
-async function dispatch(dir: string, run: Run, stage: Stage, log: Log) {
+async function dispatch(dir: ArtifactDirectory, run: Run, stage: Stage, log: Log) {
   reserve(run, stage);
   if (stage.reason && !isScan(stage.kind)) {
     stage.status = "skipped";
@@ -86,7 +87,7 @@ async function dispatch(dir: string, run: Run, stage: Stage, log: Log) {
   await settle(dir, run, stage, log, false, failure);
 }
 
-async function cycleStep(dir: string, run: Run, cycle: Cycle, log: Log) {
+async function cycleStep(dir: ArtifactDirectory, run: Run, cycle: Cycle, log: Log) {
   const last = cycle.stages.at(-1);
   if (last?.status === "running") {
     if (await settle(dir, run, last, log, true)) return;
@@ -119,7 +120,7 @@ export async function validateQueue(run: Run, log: Log) {
   }
 }
 
-async function schedule(dir: string, run: Run, log: Log, signal: AbortSignal) {
+async function schedule(dir: ArtifactDirectory, run: Run, log: Log, signal: AbortSignal) {
   while (!signal.aborted) {
     const cycle = run.cycles.at(-1);
     if (cycle && !cycle.finishedAt) {
@@ -142,7 +143,7 @@ async function schedule(dir: string, run: Run, log: Log, signal: AbortSignal) {
   }
 }
 
-export async function operate(dir: string, signal: AbortSignal) {
+export async function operate(dir: ArtifactDirectory, signal: AbortSignal) {
   const release = acquire(dir);
   requireCheck(release, "Another worker owns this overnight run");
   try {

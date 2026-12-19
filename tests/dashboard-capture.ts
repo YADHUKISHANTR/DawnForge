@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "playwright";
-import { bytes, folder, optional, repairPattern, runPattern, scanPattern } from "../src/dashboard/artifacts.ts";
+import { bytes, capture, folder, optional, repairPattern, runPattern, scanPattern } from "../src/dashboard/artifacts.ts";
 import { startDashboard } from "../src/dashboard/server.ts";
 import { load } from "../src/overnight/state.ts";
 
@@ -40,11 +40,11 @@ async function checkSavedRun(url: string, id: string) {
       const item = await get(path);
       for (const key of ["detail", "steps", "viewport", "screenshot", "trace"]) assert.deepEqual(item[key], record[key]);
       assert.equal(ref.screenshot, `artifacts/${name}/${item.screenshot}`);
-      assert.deepEqual(await get(`${path}/image`), bytes(scan, item.screenshot));
+      assert.deepEqual(await get(`${path}/image`), capture(scan, item.screenshot));
       if (item.trace) {
         assert.match(item.trace, /^[\w-]+\.zip$/);
         assert.equal(ref.trace, `artifacts/${name}/${item.trace}`);
-        assert.equal((await readFile(join(scan, item.trace))).toString("hex", 0, 4), "504b0304");
+        assert.equal((await readFile(join(scan.path(), item.trace))).toString("hex", 0, 4), "504b0304");
       }
       count++;
     }

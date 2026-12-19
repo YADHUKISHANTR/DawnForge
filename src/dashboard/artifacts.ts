@@ -1,59 +1,45 @@
 import { hash } from "node:crypto";
-import { lstatSync, readFileSync, realpathSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { ArtifactDirectory, repairPattern, runPattern, scanPattern } from "../artifact-paths.ts";
 import { observation, summary } from "../overnight/report.ts";
 import { acquire, directory, load, type Stage } from "../overnight/state.ts";
 import type { BookingReport, UiReport } from "../repair/evidence.ts";
 import { requireCheck } from "../repair/worktree.ts";
 
-export const runPattern = /^overnight-[a-zA-Z0-9]{6}$/;
-export const repairPattern = /^repair-(duplicate|overflow)-[a-zA-Z0-9]{6}$/;
-export const scanPattern = /^(run|resilience)-[a-zA-Z0-9]{6}$/;
+export { runPattern, repairPattern, scanPattern };
 export const digest = (bytes: Buffer) => hash("sha256", bytes);
 
-// Only generated names and fixed filenames, never a filesystem path from the browser.
-export function folder(...parts: string[]) {
-  let path = resolve("artifacts");
-  for (const name of ["", ...parts]) {
-    requireCheck(!name || /^[\w-]+$/.test(name), "Invalid directory");
-    path = join(path, name);
-    requireCheck(lstatSync(path).isDirectory() && realpathSync.native(path) === path, "Unsafe directory");
-  }
-  return path;
+export function folder(...ids: string[]) {
+  return ids.reduce((dir, id) => dir.child(id), ArtifactDirectory.root());
 }
 
 export function ids(pattern: RegExp) {
-  return readdirSync(folder(), { withFileTypes: true }).filter(d => d.isDirectory() && pattern.test(d.name)).map(d => d.name);
+  return readdirSync(folder().path(), { withFileTypes: true }).filter(d => d.isDirectory() && pattern.test(d.name)).map(d => d.name);
 }
 
-export function artifactFile(dir: string, name: string) {
-  requireCheck(/^[\w-]+\.(json|png|patch)$/.test(name) || name === "bookings.sqlite", "Invalid filename");
-  const path = join(dir, name);
-  const stat = lstatSync(path);
-  requireCheck(stat.isFile() && stat.nlink === 1 && stat.size <= 32_000_000 && realpathSync.native(path) === path,
-    "Unsafe file");
-  return path;
+export function bytes(dir: ArtifactDirectory, name: string) {
+  return readFileSync(dir.dashboardFile(name)!);
 }
 
-export function bytes(dir: string, name: string) {
-  return readFileSync(artifactFile(dir, name));
+export function optionalBytes(dir: ArtifactDirectory, name: string) {
+  const path = dir.dashboardFile(name, true);
+  return path === undefined ? undefined : readFileSync(path);
 }
 
-export function optional(dir: string, name: string) {
-  if (!lstatSync(join(dir, name), { throwIfNoEntry: false })) return;
-  return JSON.parse(bytes(dir, name).toString("utf8"));
+export function optional(dir: ArtifactDirectory, name: string) {
+  const raw = optionalBytes(dir, name);
+  if (raw !== undefined) return JSON.parse(raw.toString("utf8"));
 }
 
-export function capture(dir: string, filename: string, expected?: string) {
-  requireCheck(/^[\w-]+\.png$/.test(filename), "Invalid screenshot");
-  const image = bytes(dir, filename);
+export function capture(dir: ArtifactDirectory, filename: string, expected?: string) {
+  const image = readFileSync(dir.screenshot(filename));
   requireCheck(image.toString("hex", 0, 8) === "89504e470d0a1a0a" && (!expected || expected === digest(image)), "Bad screenshot");
   return image;
 }
 
 export function snapshot(id: string) {
   requireCheck(runPattern.test(id), "Invalid run ID");
-  const dir = directory(id, folder());
+  const dir = directory(id);
   const run = load(dir);
   let status: string = run.status;
   if (status === "running" || status === "paused") {
@@ -92,7 +78,7 @@ export function runDetail(id: string) {
       s.artifact && repairPattern.test(s.artifact) ? [s.artifact] : [])) };
 }
 
-export function inspection(dir: string, checksum: string): BookingReport | UiReport {
+export function inspection(dir: ArtifactDirectory, checksum: string): BookingReport | UiReport {
   const raw = bytes(dir, "inspection.json");
   requireCheck(digest(raw) === checksum, "Changed inspection");
   return JSON.parse(raw.toString("utf8"));
@@ -111,7 +97,7 @@ function evidence(stage: Stage, key: string, index: number) {
 }
 
 export function findingAt(id: string, key: string, index: number) {
-  const run = load(directory(id, folder()));
+  const run = load(directory(id));
   for (const cycle of run.cycles) {
     for (const stage of cycle.stages) {
       if (stage.status !== "completed") continue;

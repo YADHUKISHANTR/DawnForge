@@ -1,4 +1,3 @@
-import { basename } from "node:path";
 import { parseOptions, validateOptions } from "../overnight/options.ts";
 import { operate } from "../overnight/runner.ts";
 import { acquire, atomic, createRun, directory, load } from "../overnight/state.ts";
@@ -65,7 +64,7 @@ export function actions() {
         atomic(dir, "dashboard-failure.json", JSON.stringify({ updatedAt: run.updatedAt }));
       }).finally(release);
       running = true;
-      return { id: basename(dir) };
+      return { id: dir.id };
     } finally { if (!running) release(); }
   }
   return { execute, review, async close() { controller.abort(); await work; } };

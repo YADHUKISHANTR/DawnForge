@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { link, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { test, type TestContext } from "node:test";
@@ -13,7 +13,7 @@ import { acquire, atomic, checkpoint, createRun, directory, load, now, type Cycl
 import { git } from "../src/repair/worktree.ts";
 
 async function scratch(t: TestContext) {
-  const root = await mkdtemp(join(tmpdir(), "dawnforge-overnight-"));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "dawnforge-overnight-")));
   t.after(() => rm(root, { recursive: true, force: true }));
   const dir = createRun(parseOptions(true, ["--max-model-requests", "0"]), git(".", "rev-parse", "HEAD").trim(),
     git(".", "rev-parse", "--abbrev-ref", "HEAD").trim(), root);
@@ -39,7 +39,7 @@ test("a checkpoint survives a torn temp file, and the same run cannot have two w
   assert(release);
   try {
     checkpoint(dir, run);
-    await writeFile(join(dir, "checkpoint.json.interrupted.tmp"), "{");
+    await writeFile(join(dir.path(), "checkpoint.json.interrupted.tmp"), "{");
     assert.deepEqual(load(dir), run);
     await assert.rejects(operate(dir, new AbortController().signal), /Another worker/);
     assert.deepEqual(load(dir), run);
@@ -47,6 +47,53 @@ test("a checkpoint survives a torn temp file, and the same run cannot have two w
   const next = acquire(dir);
   assert(next);
   next();
+});
+
+test("overnight state rejects unsafe identifiers, linked files and redirected directories", async t => {
+  const { root, dir, run } = await scratch(t);
+  const outside = await mkdir(join(root, "outside"), { recursive: true });
+  assert(outside);
+  const path = dir.path();
+  const checkpointFile = join(path, "checkpoint.json");
+  for (const bad of ["../outside", "..\\outside", "/tmp/overnight-abcdef", "C:\\outside", "C:outside",
+    "\\\\server\\share\\overnight-abcdef", "\\\\?\\C:\\outside", "%2e%2e%2foutside", "%252e%252e", "overnight-abcdef.",
+    "overnight-abcdef:stream", "overnight-abcdef ", "overnight-abcdef\n", "file:owner.sqlite?mode=memory&cache=shared"]) {
+    assert.throws(() => directory(bad), /run ID/, bad);
+    assert.throws(() => atomic(dir, bad, "not written"), /state file/, bad);
+  }
+  assert.throws(() => atomic(dir, "outside.json", "not written"), /state file/);
+  assert.deepEqual(load(dir), { ...run, cycles: [] });
+
+  const outsideFile = join(outside, "protected.json");
+  const originalBytes = await readFile(checkpointFile);
+  await writeFile(outsideFile, originalBytes);
+  await rm(checkpointFile);
+  await link(outsideFile, checkpointFile);
+  assert.throws(() => load(dir), /unsafe artifact file/);
+  await rm(checkpointFile);
+  checkpoint(dir, run);
+  for (const name of ["owner.sqlite", "owner.sqlite-journal", "owner.sqlite-wal", "owner.sqlite-shm"]) {
+    const lock = join(path, name);
+    await link(outsideFile, lock);
+    assert.throws(() => acquire(dir), /unsafe artifact file/, name);
+    await rm(lock);
+  }
+  acquire(dir)?.();
+  assert.deepEqual(await readFile(outsideFile), originalBytes);
+
+  const saved = `${path}-saved`;
+  await rename(path, saved);
+  try {
+    await symlink(outside, path, process.platform === "win32" ? "junction" : "dir");
+    assert.throws(() => load(dir), /unsafe artifact directory/);
+    assert.throws(() => acquire(dir), /unsafe artifact directory/);
+    assert.throws(() => checkpoint(dir, run), /unsafe artifact directory/);
+    assert.deepEqual(await readdir(outside), ["protected.json"]);
+  } finally {
+    await rm(path, { force: true });
+    await rename(saved, path);
+  }
+  assert.deepEqual(load(dir), run);
 });
 
 test("an interrupted browser stage adopts complete real evidence; IDs, ports and viewports do not duplicate issues", async t => {
@@ -162,7 +209,7 @@ test("completed checkpoints are idempotent and downtime is not credited as opera
   assert.equal(resumed.cycles.length, 1);
   assert.equal(summary(resumed).recoveries.length, 1);
   assert(summary(resumed).downtimeMs >= 58_000);
-  const before = await readFile(join(dir, "checkpoint.json"));
+  const before = await readFile(join(dir.path(), "checkpoint.json"));
   await operate(dir, signal);
-  assert.deepEqual(await readFile(join(dir, "checkpoint.json")), before);
+  assert.deepEqual(await readFile(join(dir.path(), "checkpoint.json")), before);
 });

@@ -2,6 +2,7 @@ import { fork } from "node:child_process";
 import { hash } from "node:crypto";
 import { lstat, readFile } from "node:fs/promises";
 import { delimiter, dirname, join } from "node:path";
+import { ArtifactDirectory, attemptPattern, repairPattern, scanPattern } from "../artifact-paths.ts";
 import { reviewCandidate } from "../repair/apply.ts";
 import { readJob } from "../repair/candidate.ts";
 import { bookingControls, uiControls, type BookingReport, type UiReport } from "../repair/evidence.ts";
@@ -44,11 +45,11 @@ export async function launch(run: Run, stage: Stage) {
   });
 }
 
-export async function progress(dir: string, stage: Stage): Promise<Progress> {
+export async function progress(dir: ArtifactDirectory, stage: Stage): Promise<Progress> {
   const token = stage.attempts.at(-1);
-  requireCheck(token && /^[a-f\d-]{36}$/.test(token), "Invalid attempt ID");
-  const path = join(dir, `${token}.json`);
-  const bytes = await readFile(path, "utf8").catch(error => {
+  requireCheck(token && attemptPattern.test(token), "Invalid attempt ID");
+  const path = dir.attempt(token);
+  const bytes = path && await readFile(path, "utf8").catch(error => {
     if (error.code !== "ENOENT") throw error;
   });
   return bytes ? JSON.parse(bytes) : {};
@@ -56,10 +57,10 @@ export async function progress(dir: string, stage: Stage): Promise<Progress> {
 
 async function collectScan(stage: Stage, artifact: string, root: string) {
   const ui = stage.kind === "ui";
-  requireCheck((ui ? /^run-[\w-]+$/ : /^resilience-[\w-]+$/).test(artifact), "Invalid inspection location");
-  const dir = join(root, artifact);
-  const path = join(dir, "inspection.json");
-  requireCheck((await lstat(dir)).isDirectory() && (await lstat(path)).isFile(), "Invalid inspection path");
+  requireCheck(scanPattern.test(artifact) && artifact.startsWith(ui ? "run-" : "resilience-"), "Invalid inspection location");
+  const scan = ArtifactDirectory.root(root).child(artifact);
+  const dir = scan.path();
+  const path = scan.dashboardFile("inspection.json")!;
   const bytes = await readFile(path);
   const report = JSON.parse(bytes.toString("utf8"));
   const url = new URL(report.startUrl);
@@ -87,8 +88,8 @@ async function collectScan(stage: Stage, artifact: string, root: string) {
 }
 
 export async function checkedCandidate(stage: Stage, artifact: string): Promise<Candidate> {
-  requireCheck(!isScan(stage.kind) && /^repair-(duplicate|overflow)-[\w-]+$/.test(artifact), "Invalid repair location");
-  const dir = join("artifacts", artifact);
+  requireCheck(!isScan(stage.kind) && repairPattern.test(artifact), "Invalid repair location");
+  const dir = ArtifactDirectory.root().child(artifact).path();
   const { job, source, read } = await readJob(dir);
   const candidate = await read("candidate.json");
   requireCheck(job.target === stage.kind && source.run === stage.source && source.reportSha256 === stage.sourceHash &&
