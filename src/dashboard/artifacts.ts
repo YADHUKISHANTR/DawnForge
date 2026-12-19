@@ -1,8 +1,10 @@
 import { hash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { ArtifactDirectory, repairPattern, runPattern, scanPattern } from "../artifact-paths.ts";
-import { observation, summary } from "../overnight/report.ts";
+import { gameObservation, observation, summary } from "../overnight/report.ts";
 import { acquire, directory, load, type Stage } from "../overnight/state.ts";
+import { objective } from "../game/site.ts";
+import type { GameReport } from "../game/engine.ts";
 import type { BookingReport, UiReport } from "../repair/evidence.ts";
 import { requireCheck } from "../repair/worktree.ts";
 
@@ -74,6 +76,8 @@ export function runDetail(id: string) {
   return { id, status, head, branch, startedAt, updatedAt, elapsedMs, downtimeMs, completedCycles, inspectionsCompleted,
     recurringFindings, uniqueFindings, events, durationMs: run.options.durationMs, intervalMs: run.options.intervalMs,
     maxModelRequests: run.options.maxModelRequests, maxRepairs: run.options.maxRepairs,
+    engines: run.options.engines ?? ["ui", "resilience"],
+    games: run.cycles.flatMap(c => c.stages.flatMap(s => s.kind === "game" ? [{ ...s.game, status: s.status, artifact: s.artifact, cycle: c.number }] : [])),
     findings: data.findings, repairs: data.cycles.flatMap(c => c.stages.flatMap(s =>
       s.artifact && repairPattern.test(s.artifact) ? [s.artifact] : [])) };
 }
@@ -89,11 +93,38 @@ function evidence(stage: Stage, key: string, index: number) {
     "Missing inspection");
   const item = stage.observations?.filter(o => o.key === key)[index];
   const dir = folder(stage.artifact);
+  if (stage.kind === "game") {
+    const raw = bytes(dir, "inspection.json");
+    requireCheck(digest(raw) === stage.reportHash, "Changed game inspection");
+    const report: GameReport = JSON.parse(raw.toString("utf8"));
+    const f = report.findings.find(f => f.id === item?.id && f.screenshot === item.screenshot && gameObservation(f).key === key);
+    requireCheck(f?.reproduction === "verified" && /^[a-f0-9]{64}$/.test(f.screenshotSha256), "Missing game finding");
+    return { dir, id: f.id, detail: `Expected: ${f.expected}. Observed: ${f.observed}.`, steps: f.inputs,
+      screenshot: f.screenshot, screenshotSha256: f.screenshotSha256, viewport: f.viewport, trace: undefined };
+  }
   const report = inspection(dir, stage.reportHash);
   const finding = report.findings.find(f => f.id === item?.id && f.screenshot === item.screenshot && observation(f).key === key);
   requireCheck(finding, "Missing finding");
   const { id, detail, steps, screenshot, viewport } = finding;
-  return { dir, id, detail, steps, screenshot, viewport, trace: "trace" in finding ? finding.trace : undefined };
+  return { dir, id, detail, steps, screenshot, viewport, screenshotSha256: undefined, trace: "trace" in finding ? finding.trace : undefined };
+}
+
+export function gameDetail(id: string) {
+  requireCheck(/^game-[a-zA-Z0-9]{6}$/.test(id), "Invalid game ID");
+  const dir = folder(id);
+  const report: GameReport = optional(dir, "inspection.json");
+  requireCheck(report?.version === 1 && Array.isArray(report.actions) && report.actions.length <= 30 &&
+    Array.isArray(report.findings) && report.findings.length <= 12, "Invalid game evidence");
+  return { dir, report: { ...report, objective }, id };
+}
+
+export function gameHistory() {
+  return ids(/^game-[a-zA-Z0-9]{6}$/).flatMap(id => {
+    try {
+      const { report } = gameDetail(id);
+      return [{ id, outcome: report.outcome, startedAt: report.startedAt, mode: report.mode }];
+    } catch { return []; }
+  }).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
 }
 
 export function findingAt(id: string, key: string, index: number) {

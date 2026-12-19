@@ -1,4 +1,5 @@
 import { hash } from "node:crypto";
+import { gameEvidence } from "../game/evidence.ts";
 import { lstat, readFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -75,7 +76,13 @@ export function bookingControls(report: BookingReport) {
     [f.scenario, f.profile, f.kind, f.selector, f.severity].join(":")).sort(compareEvidence);
 }
 
-export async function loadFinding(target: Target, input: string, root = ".") {
+export function loadFinding(target: "overflow" | "duplicate", input: string, root?: string): ReturnType<typeof daybreakFinding>;
+export function loadFinding(target: Target, input: string, root?: string): ReturnType<typeof daybreakFinding> | ReturnType<typeof gameEvidence>;
+export function loadFinding(target: Target, input: string, root = ".") {
+  return target === "beacon" ? gameEvidence(input, root) : daybreakFinding(target, input, root);
+}
+
+async function daybreakFinding(target: "overflow" | "duplicate", input: string, root = ".") {
   const directory = resolve(input);
   const artifacts = resolve(root, "artifacts");
   requireCheck(dirname(directory) === artifacts && (await lstat(artifacts)).isDirectory() && (await lstat(directory)).isDirectory() &&

@@ -138,6 +138,13 @@ function outcomeComparison(r) {
         tested && typeof data.layout.visible === "boolean" && row("Element visible", data.layout.visible ? "Yes" : "No"),
         tested && typeof data.layout.clipped === "boolean" && row("Element clips content", data.layout.clipped ? "Yes" : "No")] :
       note(tested ? "Candidate measurements unavailable." : "Original measurements unavailable."));
+  if (r.target === "beacon") return panel(heading("Recorded gameplay comparison"),
+    note("Independent replay of the recorded inputs. This does not indicate the patch was applied."),
+    box("pair", ...["before", "after"].map(side => {
+      const result = r.comparison?.[side]?.game;
+      return box("outcome-card", h("h3", "", side === "before" ? "Original run" : "Candidate replay"),
+        result ? [note(result.observed), row("Inputs", result.inputs.map(label).join(" → "))] : note("Evidence unavailable."));
+    })));
   return panel(heading("Recorded outcome comparison", r.verification && badge(r.verification.passed ? "passed" : "failed",
     r.verification.passed ? "Historical pass" : "Historical failure")),
     note(booking ? "Lost-response test: the first POST commits and its response is dropped before the client retries. Counts are for that intent in each test database." :
@@ -162,7 +169,7 @@ export function repairView(repairs, decide, previous) {
     if (selectRepair.value !== id) return;
     const v = r.verification;
     const facts = panel(heading("Recorded verification", v && badge(v.passed ? "passed" : "failed")),
-      v ? row(r.target === "duplicate" ? "Booking fault cases (both clients)" : "Page visits across viewports", v.pages) :
+      v ? row(r.target === "duplicate" ? "Booking fault cases (both clients)" : r.target === "beacon" ? "Browser replay captures" : "Page visits across viewports", v.pages) :
         note("No verification result recorded."),
       v?.finishedAt && row("Finished", date(v.finishedAt)),
       v?.run && row("Inspection", code(`artifacts/${r.id}/${v.run}/inspection.json`)));

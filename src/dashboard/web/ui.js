@@ -39,13 +39,15 @@ export function duration(ms) {
   return [Math.floor(n / 3600), Math.floor(n / 60) % 60, n % 60].map(v => String(v).padStart(2, "0")).join(":");
 }
 export const titles = {
+  "game-score": "Repeat energy cell increases score", "game-restart": "Restart retains game progress", "game-pause": "Pause does not preserve progress",
+  "game-state": "Inconsistent game state", "game-runtime": "Game runtime or resource failure", "game-layout": "Game layout overflow",
   "duplicate-submission": "Duplicate booking submission", "recovery-failure": "Booking does not resume after reconnect",
   "frozen-loading": "Booking stuck in loading state", "lost-form-data": "Form data lost after server error",
   "state-mismatch": "Confirmation and saved booking differ", overflow: "Horizontal overflow on mobile",
   "clipped-text": "Clipped text", "broken-navigation": "Broken navigation", runtime: "Uncaught runtime error",
 };
 export const title = f => f.rule === "image-alt" ? "Missing image alternative text" : titles[f.kind] || label(f.rule || f.kind);
-export const category = f => f.scenario ? "Resilience" : ({ overflow: "Layout", "clipped-text": "Layout", "broken-navigation": "Navigation" }[f.kind] || label(f.kind));
+export const category = f => f.kind.startsWith("game-") ? "Gameplay" : f.scenario ? "Resilience" : ({ overflow: "Layout", "clipped-text": "Layout", "broken-navigation": "Navigation" }[f.kind] || label(f.kind));
 export function svg(name, attrs) {
   const node = document.createElementNS("http://www.w3.org/2000/svg", name);
   for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);

@@ -1,7 +1,7 @@
 import { api, box, h, span, badge, note, panel, heading, row, code, date, timestamp, duration, title, label,
   disclosure, evidenceURL } from "./ui.js";
 
-const stages = { ui: "UI & accessibility", resilience: "Network resilience", duplicate: "Duplicate booking repair", overflow: "Mobile layout repair" };
+const stages = { ui: "UI & accessibility", resilience: "Network resilience", game: "Beacon Run playtesting", beacon: "Beacon Run repair", duplicate: "Duplicate booking repair", overflow: "Mobile layout repair" };
 const events = { "run.started": "Run started", "cycle.started": "Cycle started", "cycle.completed": "Cycle completed",
   "model.skipped": "Model call skipped", "model.failed": "Model request failed", "run.recovered": "Run resumed",
   "interval.elapsed": "Scan interval elapsed", "scan.retry": "Inspection retry", "run.completed-with-errors": "Run completed with errors" };
@@ -22,6 +22,8 @@ export function timeline(run, action) {
 }
 
 const recommendations = new Map([
+  ["game-score", "Ensure a repeat visit cannot award points for an already collected cell; replay the recorded inputs."],
+  ["game-restart", "Reset inventory, score and player position when a new game starts."],
   ["duplicate-submission", "Preserve the request key after a dropped response and verify that a retry leaves one booking for the intent."],
   ["image-alt", "Give informative images descriptive alternative text, or mark decorative images with an empty alternative."],
   ["frozen-loading", "Release the busy state when retries are exhausted and let the user try again."],
@@ -97,6 +99,9 @@ function buildReport(run, repairs, offline) {
     h("p", "lead", `${count(run.inspectionsCompleted, "completed inspection")} across ${count(run.completedCycles, "completed cycle")}. ` +
       `${count(run.uniqueFindings, "unique finding")}; ${run.recurringFindings} recurred across cycles. ` +
       (ranked.length ? `Highest recorded severity: ${ranked[0].severity}.` : "No findings recorded.")),
+    run.games?.length > 0 && note(`Beacon Run: ${run.games.filter(s => s.mode === "omega" && s.outcome === "objective").length} autonomous objectives completed, ` +
+      `${run.games.filter(s => s.mode === "omega" && s.outcome === "budget").length} stopped at budget, ` +
+      `${run.games.filter(s => s.outcome === "local-only").length} deterministic-only episodes.`),
     box("summary-badges cluster", severities.map(s => badge(s, `${ranked.filter(f => f.severity === s).length} ${s}`))),
     note(`${count(failures, "failure event")} · ${count(recovered, "recovery event")} · ${duration(run.elapsedMs)} operating time · ${duration(run.downtimeMs)} downtime`));
   const impact = panel(heading("Priority findings & recommended actions"), ranked.length ? ranked.slice(0, 3).map(f =>

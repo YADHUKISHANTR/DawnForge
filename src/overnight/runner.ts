@@ -6,9 +6,13 @@ import { git, requireCheck } from "../repair/worktree.ts";
 import { validateOptions } from "./options.ts";
 import { publish, record } from "./report.ts";
 import { checkedCandidate, collect, launch, progress, type Progress } from "./stages.ts";
-import { acquire, checkpoint, clock, isScan, load, now, stages, type Cycle, type Kind, type Run, type Stage } from "./state.ts";
+import { acquire, checkpoint, clock, engines, gameRequests, isScan, load, now, stages, type Cycle, type Kind, type Run, type Stage } from "./state.ts";
 
-const order: Kind[] = ["ui", "resilience", "duplicate", "overflow"]; // Critical duplicate first, then moderate overflow.
+function order(run: Run): Kind[] {
+  const selected = engines(run.options);
+  return [...selected, ...(["duplicate", "overflow", "beacon"] as const).filter(target =>
+    selected.includes(target === "duplicate" ? "resilience" : target === "overflow" ? "ui" : "game"))];
+}
 
 export function nextStage(run: Run, cycle: Cycle, kind: Kind): Stage {
   const stage: Stage = { kind, status: "running", startedAt: now(), attempts: [], useModel: false };
@@ -28,8 +32,10 @@ export function nextStage(run: Run, cycle: Cycle, kind: Kind): Stage {
 // Reserve the worst case BEFORE dispatch. A crash cannot give back requests that may already have been spent.
 export function reserve(run: Run, stage: Stage) {
   if (stage.reason) return;
-  const cost = isScan(stage.kind) ? 3 : 16; // selection x3, or plan x3 + delegate x3 + Tirion x10
-  if (run.elapsedMs < run.cooldownUntilMs) stage.reason = "provider cooldown";
+  const cost = stage.kind === "game" ? gameRequests(run.options) : isScan(stage.kind) ? 3 : 16; // selection x3, or plan x3 + delegate x3 + Tirion x10
+  if (stage.kind === "game" && stages(run).some(s => s.kind === "game" && (s !== stage ? s.useModel || s.reason === "autonomous episode already attempted; local replay only" : s.attempts.length > 0))) {
+    stage.reason = "autonomous episode already attempted; local replay only";
+  } else if (run.elapsedMs < run.cooldownUntilMs) stage.reason = "provider cooldown";
   else if (run.reservedRequests + cost > run.options.maxModelRequests) stage.reason = "model request limit";
   else {
     stage.useModel = true;
@@ -63,8 +69,11 @@ export async function settle(dir: ArtifactDirectory, run: Run, stage: Stage, log
     return true;
   }
   if (failure || result.failure) log("worker.failed", stage, failure ?? result.failure);
-  if (stage.useModel && isScan(stage.kind) && !stage.omega && !result.modelFailure) {
+  if (stage.useModel && isScan(stage.kind) && stage.kind !== "game" && !stage.omega && !result.modelFailure) {
     log("model.failed", stage, "inspection saved without an Omega receipt");
+  }
+  if (stage.kind === "game" && ["failed", "timeout"].includes(stage.game?.outcome ?? "")) {
+    log("game.autonomy.failed", stage, "Autonomous episode did not finish; independently verified evidence is retained");
   }
   stage.status = "completed";
   stage.finishedAt = now();
@@ -97,7 +106,7 @@ async function cycleStep(dir: ArtifactDirectory, run: Run, cycle: Cycle, log: Lo
     await dispatch(dir, run, last, log);
     return;
   }
-  const kind = order[cycle.stages.length];
+  const kind = order(run)[cycle.stages.length];
   if (!kind) {
     cycle.finishedAt = now();
     const failed = cycle.stages.some(s => isScan(s.kind) && s.status !== "completed");

@@ -8,7 +8,8 @@ import { readJob } from "../repair/candidate.ts";
 import { bookingControls, uiControls, type BookingReport, type UiReport } from "../repair/evidence.ts";
 import { requireCheck } from "../repair/worktree.ts";
 import { readEvidence } from "../resilience/evidence.ts";
-import { observation } from "./report.ts";
+import { readGame } from "../game/evidence.ts";
+import { gameObservation, observation } from "./report.ts";
 import { isScan, type Candidate, type Run, type Stage } from "./state.ts";
 
 export type Progress = Pick<Stage, "artifact" | "omega" | "planningFailed"> & {
@@ -56,6 +57,19 @@ export async function progress(dir: ArtifactDirectory, stage: Stage): Promise<Pr
 }
 
 async function collectScan(stage: Stage, artifact: string, root: string) {
+  if (stage.kind === "game") {
+    const dir = ArtifactDirectory.root(root).child(artifact);
+    const { report, reportSha256 } = await readGame(dir);
+    requireCheck(stage.useModel === (report.mode === "omega"), "Unexpected game execution mode");
+    for (const f of report.findings) {
+      requireCheck(f.reproduction === "verified" && hash("sha256", await readFile(dir.screenshot(f.screenshot))) === f.screenshotSha256,
+        "Missing or changed game evidence");
+    }
+    stage.game = { outcome: report.outcome, mode: report.mode, requests: report.requests, actions: report.actions.length };
+    stage.observations = report.findings.map(gameObservation);
+    stage.reportHash = reportSha256;
+    return;
+  }
   const ui = stage.kind === "ui";
   requireCheck(scanPattern.test(artifact) && artifact.startsWith(ui ? "run-" : "resilience-"), "Invalid inspection location");
   const scan = ArtifactDirectory.root(root).child(artifact);

@@ -44,7 +44,8 @@ export async function applyVerified(job: Job, source: Evidence, expected: string
   const path = join(root, file);
   const stat = await lstat(path);
   requireCheck(await realpath(path) === path && stat.isFile() && stat.nlink === 1 &&
-    hash("sha256", await readFile(path)) === job.originalFileSha256 && !git(root, "status", "--porcelain", "--", file),
+    hash("sha256", await readFile(path)) === job.originalFileSha256 && git(root, "status", "--porcelain", "--", file).trimEnd() ===
+      (job.target === "beacon" && job.newGameBase ? `?? ${file}` : ""),
   "Original target changed; refusing to overwrite developer work");
   const apply = (...flags: string[]) => runGit(root, ["apply", "--whitespace=error", `--include=${file}`, ...flags, "-"], patch.diff);
   apply("--check");

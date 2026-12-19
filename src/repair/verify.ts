@@ -1,4 +1,5 @@
 import { hash } from "node:crypto";
+import { verifyGame } from "../game/verify.ts";
 import { readFile, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
@@ -69,12 +70,19 @@ export async function verifyCandidate(job: Job, source: Evidence) {
   try {
     const bytes = await readFile(join(job.tree, job.file));
     requireCheck(hash("sha256", bytes) === fingerprints.fileSha256, "Candidate changed before verification");
-    const { directory, ...checks } = job.target === "overflow"
-      ? await inspectOverflow(job.directory, bytes) : await inspectDuplicate(job.directory, bytes);
-    observations = { ...checks, run: basename(directory),
-      inspectionSha256: hash("sha256", await readFile(join(directory, "inspection.json"))) };
-    requireCheck(checks.resolved, "Target defect remains or its control failed");
-    requireCheck(isDeepStrictEqual(checks.controls, source.controls), "Unrelated findings changed");
+    if (job.target === "beacon") {
+      requireCheck("game" in source, "Expected Beacon Run evidence");
+      const result = await verifyGame(job.directory, bytes, source);
+      observations = { ...result, inspectionSha256: hash("sha256", await readFile(join(job.directory, result.run, "inspection.json"))) };
+    } else {
+      requireCheck(!("game" in source), "Expected Daybreak evidence");
+      const { directory, ...checks } = job.target === "overflow"
+        ? await inspectOverflow(job.directory, bytes) : await inspectDuplicate(job.directory, bytes);
+      observations = { ...checks, run: basename(directory),
+        inspectionSha256: hash("sha256", await readFile(join(directory, "inspection.json"))) };
+      requireCheck(checks.resolved, "Target defect remains or its control failed");
+      requireCheck(isDeepStrictEqual(checks.controls, source.controls), "Unrelated findings changed");
+    }
     await checkSource(job, source);
     requireCheck(isDeepStrictEqual(await candidateDiff(job), { diff, ...fingerprints }), "Candidate changed during verification");
   } catch (error) {

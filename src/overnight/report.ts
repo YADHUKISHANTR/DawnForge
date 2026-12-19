@@ -1,7 +1,8 @@
 import { hash } from "node:crypto";
 import type { ArtifactDirectory } from "../artifact-paths.ts";
 import { isDuplicate, isOverflow, type BookingReport, type UiReport } from "../repair/evidence.ts";
-import { atomic, checkpoint, isScan, stages, type Occurrence, type Run, type Stage } from "./state.ts";
+import type { GameFinding } from "../game/engine.ts";
+import { atomic, checkpoint, engines, isScan, stages, type Occurrence, type Run, type Stage } from "./state.ts";
 
 const priority = { critical: 0, serious: 1, moderate: 2, minor: 3 };
 
@@ -19,6 +20,12 @@ export function observation(f: UiReport["findings"][number] | BookingReport["fin
   const target = booking ? isDuplicate(f) && "duplicate" : isOverflow(f) && "overflow";
   return { key: hash("sha256", JSON.stringify(identity)), kind, severity, page, selector, rule, scenario, profile,
     viewport: f.viewport.name, id, screenshot, trace: booking ? f.trace : undefined, target: target || undefined };
+}
+
+export function gameObservation(f: GameFinding): Occurrence {
+  return { key: hash("sha256", `beacon:${f.kind}`), kind: f.kind, severity: f.severity, id: f.id,
+    viewport: f.viewport.name, page: "/beacon/", selector: null, screenshot: f.screenshot,
+    target: f.kind === "game-score" ? "beacon" : undefined };
 }
 
 export function findings(run: Run) {
@@ -54,7 +61,7 @@ export function summary(run: Run) {
     startedAt: run.startedAt, updatedAt: run.updatedAt, elapsedMs: run.elapsedMs,
     downtimeMs: Math.max(0, Date.parse(run.updatedAt) - Date.parse(run.startedAt) - run.elapsedMs),
     reservedRequests: run.reservedRequests, cooldownUntilMs: run.cooldownUntilMs,
-    completedCycles: run.cycles.filter(c => c.finishedAt && c.stages.filter(s => isScan(s.kind) && s.status === "completed").length === 2).length,
+    completedCycles: run.cycles.filter(c => c.finishedAt && engines(run.options).every(engine => c.stages.some(s => s.kind === engine && s.status === "completed"))).length,
     inspectionsCompleted: inspections.length, uniqueFindings: ranked.length, recurringFindings: ranked.filter(f => f.cycles > 1).length,
     findings: ranked, candidates, pendingApprovals: candidates.filter(c => c.status === "pending"),
     failures: run.events.filter(e => e.event.endsWith("failed")), recoveries: run.events.filter(e => e.event.endsWith("recovered")),
