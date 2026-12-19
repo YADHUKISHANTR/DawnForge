@@ -21,7 +21,7 @@ export async function verifyGame(root: string, bytes: Buffer, evidence: Awaited<
         const healthy = await replay(browser, baseline.url, "healthy", inputs, viewport.name);
         const fixed = await replay(browser, candidate.url, "defective", inputs, viewport.name);
         // The source sequence may end in another deliberate defect; compare the unrelated findings separately.
-        const kinds = (result: typeof fixed) => [...new Set(result.issues.map(f => f.kind))].sort();
+        const kinds = (result: typeof fixed) => [...new Set(result.issues.map(f => f.kind))].sort((a, b) => a.localeCompare(b, "en"));
         const controls = kinds(original).filter(k => k !== kind);
         requireCheck(kinds(original).includes(kind) && !healthy.issues.length && !kinds(fixed).includes(kind) &&
           isDeepStrictEqual(kinds(fixed), controls), "Game defect remains or its control failed");
