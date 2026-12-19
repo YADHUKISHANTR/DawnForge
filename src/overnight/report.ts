@@ -1,4 +1,5 @@
 import { hash } from "node:crypto";
+import type { ArtifactDirectory } from "../artifact-paths.ts";
 import { isDuplicate, isOverflow, type BookingReport, type UiReport } from "../repair/evidence.ts";
 import { atomic, checkpoint, isScan, stages, type Occurrence, type Run, type Stage } from "./state.ts";
 
@@ -61,12 +62,12 @@ export function summary(run: Run) {
   };
 }
 
-export function publish(dir: string, run: Run) {
+export function publish(dir: ArtifactDirectory, run: Run) {
   atomic(dir, "events.jsonl", run.events.map(e => JSON.stringify(e) + "\n").join(""));
   atomic(dir, "summary.json", JSON.stringify(summary(run), null, 2) + "\n");
 }
 
-export function record(dir: string, run: Run, event: string, stage?: Stage, reason?: string) {
+export function record(dir: ArtifactDirectory, run: Run, event: string, stage?: Stage, reason?: string) {
   const entry = { time: run.updatedAt, elapsedMs: run.elapsedMs, cycle: run.cycles.length,
     event, stage: stage?.kind, artifact: stage?.artifact, reason, omega: stage?.omega,
     workerId: stage?.candidate?.workerId, delegationTraceId: stage?.candidate?.traceId };

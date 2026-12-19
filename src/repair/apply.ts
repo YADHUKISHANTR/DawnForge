@@ -1,5 +1,6 @@
 import { hash } from "node:crypto";
 import { lstat, readFile, realpath } from "node:fs/promises";
+import { lstatSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { readJob, receiptHashes } from "./candidate.ts";
@@ -11,6 +12,7 @@ import { candidateDiff, git, requireCheck, runGit, save, type Job } from "./work
 export async function reviewCandidate(input: string, approval?: string) {
   if (approval !== undefined) requireCheck(/^[0-9a-f]{64}$/.test(approval), "Expected the reviewed patch SHA-256");
   const { job, source, read } = await readJob(input);
+  requireCheck(!lstatSync(join(job.directory, "rejected.json"), { throwIfNoEntry: false }), "Developer rejected this repair");
   const candidate = await read("candidate.json");
   requireCheck(candidate.status === "awaiting-approval" && (approval === undefined || candidate.patchSha256 === approval) &&
     isDeepStrictEqual(candidate.receipts, await receiptHashes(job.directory)), "Unapproved patch or changed receipts");

@@ -1,4 +1,5 @@
-import { basename, join } from "node:path";
+import { join } from "node:path";
+import type { ArtifactDirectory } from "../artifact-paths.ts";
 import { git, projectRoot, RepairError, requireCheck } from "../repair/worktree.ts";
 import { parseOptions } from "./options.ts";
 import { summary } from "./report.ts";
@@ -17,7 +18,7 @@ function print(run: Run, status: string = run.status) {
 
 async function main() {
   const [action, ...args] = process.argv.slice(2);
-  let dir: string;
+  let dir: ArtifactDirectory;
   if (action === "resume" || action === "status") {
     requireCheck(args.length === 1, `Usage: npm.cmd run overnight:${action} -- overnight-RUNID`);
     dir = directory(args[0]);
@@ -36,7 +37,7 @@ async function main() {
     requireCheck(!git(root, "status", "--porcelain", "--", "demo"), "Expected a clean demo at HEAD");
     dir = createRun(options, git(root, "rev-parse", "HEAD").trim(), git(root, "rev-parse", "--abbrev-ref", "HEAD").trim());
   }
-  console.log(`Overnight run: ${basename(dir)}`);
+  console.log(`Overnight run: ${dir.id}`);
   const stop = new AbortController();
   process.once("SIGINT", () => stop.abort());
   process.once("SIGTERM", () => stop.abort());
