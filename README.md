@@ -163,4 +163,34 @@ Get-Content "$run/events.jsonl"
 npm.cmd run repair -- check artifacts/repair-TARGET-ID
 ```
 
-Status and the report are snapshots, not approval. Use the separate Milestone 4 review process on each candidate. Stale or changed candidates must not be applied.
+Status and the report are snapshots, not approval. Use the Milestone 4 review process or the local dashboard below. Stale or changed candidates must not be applied.
+
+## Milestone 6: local dashboard
+
+From the Git repository root, use Node.js 22.18+ and Git. Install dependencies and Chromium once (skip the first two commands if already set up):
+
+```powershell
+npm.cmd ci
+npx.cmd playwright install chromium --only-shell
+npm.cmd run dashboard
+```
+
+Open the **full private link printed in that terminal**, including the `#…` fragment. The server listens only on `http://127.0.0.1:4317/`; the bare address does not authorize a new tab. The browser stores the key in tab session storage and removes it from the address bar. Each server restart issues a different key. If access fails, reopen the latest terminal link. Do not share it, proxy it or bind it to a network interface. No `.env`, model login or running demo is needed to review existing results.
+
+- **Overview / Run History:** select a saved `overnight-*` run, including local and development runs. The authoritative `checkpoint.json` supplies the counts, operating time, downtime and timeline. A finding repeated at several widths counts once; recurrence requires more than one cycle. The approval count covers **all** local jobs. Unreadable checkpoints are not usable runs.
+- **New run:** choose **Local scans · no models** for real Chromium and SQLite inspections with zero repair and model budgets. For one short cycle, set duration `1s` and interval `30s`, then check the confirmation and start. A cycle finishes in full even if it exceeds the duration. Development and overnight presets are **live**, use the Milestone 5 defaults and require the signed-in CLIs. Review the model-use warning and settings before starting. A clean tracked `demo/` is required.
+- **Resume run:** keep the server terminal open. Closing the browser does not stop the worker. Ctrl+C requests a pause at a stage boundary. Restart the dashboard, select the interrupted run and confirm resume on the original branch and commit. Resume keeps the saved limits, including any live model budget. The dashboard serializes its own runs and decisions; do not launch a separate CLI worker or change checkouts concurrently. Updates are polled; use Refresh for a fresh snapshot.
+- **Findings:** filter by severity, category or text, then open a finding and select a cycle/viewport to see its steps, image and local evidence references. Keep sibling inspection and repair directories intact. Missing or changed inspection evidence can make a capture unavailable. ZIP traces are file references, not embedded players (use the Milestone 3 trace command).
+- **Repairs:** this is the workspace-wide list, not just the selected run. Compare the original inspection with independent candidate verification above the diff. Booking counts are per submission intent, not database totals; the dropped-response test shows the HTTP retry result and whether the key was reused. Overflow shows recorded CSS-pixel viewport and element bounds when present. Missing or changed evidence is not replaced with estimates. Inspect the diff, SHA-256, screenshots and execution receipts. A historical pass is neither an application nor permission to apply: jobs from another revision or with changed evidence are stale. Only a current pending job offers a decision. Review and explicitly confirm the exact patch; review tokens expire after 15 minutes or a new review of the job. **Apply writes an unstaged edit to the original checkout**; rejection records a permanent decision. Neither action commits, merges or pushes. The historical overnight summary is not rewritten. Keep the detached worktree until review is complete.
+- **Morning Report → Download HTML:** export the summary, priority findings, suggested follow-ups, repair outcomes and expandable evidence references. The print-friendly, self-contained report embeds up to two selected PNGs from the checked inspection, up to 4 MiB each. If a capture is unavailable or too large, the reference stays in the evidence index. Older runs bind screenshot filenames, not individual PNG hashes, to their inspection report. The export contains no scripts, access key, databases or trace archives. It can include sensitive screenshots, IDs, and filenames; keep it private.
+
+This is a single-user dashboard for trusted local Daybreak artifacts, not a hosted service, authentication system or arbitrary-site scanner. Standalone scans are not overnight history. No data is seeded. An empty workspace needs a run before it has metrics. A new checkout cannot reproduce saved results without the ignored `artifacts/` directories.
+
+```powershell
+npm.cmd run typecheck
+npm.cmd test
+node tests/dashboard-capture.ts overnight-6lalpf
+node tests/dashboard-capture.ts overnight-Dn4Gk3
+```
+
+The last two commands are optional: substitute **completed** local IDs that actually exist. Each cross-checks saved summaries, events and inspection evidence and writes five full-page PNGs at each of 1440×960, 768×1024 and 390×844 into a fresh `artifacts/dashboard-*/` folder. They check axe and horizontal overflow, not physical devices or every interaction. Dashboard tests run in temporary clones with fresh local artifacts and no model calls. Clearly marked test-only receipt fixtures exercise the approval gate; Playwright, SQLite, Git, inspection reports and candidate verification run for real. No saved production repair or worktree is required.

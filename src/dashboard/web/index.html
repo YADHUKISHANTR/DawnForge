@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>DawnForge · Overview</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <aside>
+    <div class="brand">
+      <svg viewBox="0 0 44 39" width="39" height="36" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M7 24a15 15 0 0 1 30 0H7Z"/>
+        <path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M2 28h40M8 33h28M17 37h10M22 2v3M8 7l2 2m24 0 2-2M2 16l2 1m36 0 2-1"/>
+      </svg>DawnForge
+    </div>
+    <nav aria-label="Workspace"></nav>
+    <div class="local"><svg class="icon" aria-hidden="true"><use href="/icons.svg#lock"/></svg>Local workspace</div>
+  </aside>
+  <div class="workspace">
+    <header>
+      <div class="cluster picker"><svg class="icon" aria-hidden="true"><use href="/icons.svg#stack"/></svg>
+        <label for="runs">Run</label><select id="runs" disabled><option>Loading…</option></select><span id="state"></span>
+      </div>
+      <div class="cluster sync"><span id="updated">Connecting…</span><button class="icon-button" id="refresh" aria-label="Refresh data"><svg class="icon" aria-hidden="true"><use href="/icons.svg#refresh"/></svg></button></div>
+    </header>
+    <div role="status" class="sr" id="notice"></div>
+    <div id="warning" role="alert" hidden></div>
+    <main id="main" tabindex="-1"><p>Loading local runs…</p></main>
+  </div>
+  <dialog aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

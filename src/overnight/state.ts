@@ -23,7 +23,10 @@ export type Stage = {
   omega?: { traceId: string; callId: string; tool: string }; candidate?: Candidate;
 };
 export type Cycle = { number: number; startedAt: string; startedMs: number; stages: Stage[]; finishedAt?: string };
-export type Event = { time: string; elapsedMs: number; event: string; cycle: number; stage?: Kind; reason?: string; artifact?: string };
+export type Event = {
+  time: string; elapsedMs: number; event: string; cycle: number; stage?: Kind; reason?: string; artifact?: string;
+  omega?: Stage["omega"]; workerId?: string; delegationTraceId?: string;
+};
 export type Run = {
   version: 1; id: string; options: Options; head: string; branch: string;
   status: "running" | "paused" | "completed" | "completed-with-errors";
