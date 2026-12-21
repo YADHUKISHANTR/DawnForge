@@ -3,11 +3,13 @@ import { cli, omegaFailure } from "../omega.ts";
 import { git, projectRoot, RepairError, requireCheck } from "../repair/worktree.ts";
 import { SonarError } from "./client.ts";
 import { verifyGate } from "./gate.ts";
+import { prNumber } from "./github.ts";
+import { verifyPrGate } from "./pr-gate.ts";
 import { recordDir, repairId } from "./storage.ts";
 import { inspect, propose, requestBudget } from "./workflow.ts";
 import { eligibleIssues, targetFile } from "./scope.ts";
 
-const usage = "Usage: npm.cmd run sonar -- inspect | propose --issue ISSUE_KEY | propose --all-supported | gate CANDIDATE_ID BRANCH COMMIT";
+const usage = "Usage: npm.cmd run sonar -- inspect | propose --issue ISSUE_KEY | propose --all-supported | gate CANDIDATE_ID BRANCH COMMIT | gate-pr CANDIDATE_ID PR_NUMBER COMMIT";
 const [command, ...args] = process.argv.slice(2);
 try {
   const root = await projectRoot();
@@ -26,6 +28,14 @@ try {
     const result = await verifyGate(root, recordDir(root, id), branch, revision);
     console.log(JSON.stringify(result, null, 2));
     if (result.state !== "sonarqube-quality-gate-passed") process.exitCode = 1;
+  } else if (command === "gate-pr" && args.length === 3) {
+    const [id, pull, revision] = args;
+    requireCheck(repairId.test(id), "Expected SonarQube candidate ID");
+    const number = Number(pull);
+    requireCheck(/^[1-9]\d*$/.test(pull) && prNumber(number), "Expected a positive GitHub PR number");
+    const result = await verifyPrGate(root, recordDir(root, id), number, revision);
+    console.log(JSON.stringify(result, null, 2));
+    if (result.state !== "sonarqube-pr-quality-gate-passed") process.exitCode = 1;
   } else requireCheck(false, usage);
 } catch (error) {
   console.error(error instanceof SonarError || error instanceof RepairError ? error.message :
