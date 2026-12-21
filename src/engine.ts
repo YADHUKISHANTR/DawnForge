@@ -62,7 +62,9 @@ function brokenLink(target: Visit, href: string, selector: string): Issue | unde
   };
 }
 
-export async function inspectSite(input: string, outputRoot = "artifacts", scenario: NetworkScenario = { name: "baseline" },
+function defaultInspectionScenario(): NetworkScenario { return { name: "baseline" }; }
+
+export async function inspectSite(input: string, outputRoot = "artifacts", scenario: NetworkScenario = defaultInspectionScenario(),
                                   onDirectory?: (directory: string) => void) {
   const start = localTarget(input);
   const startedAt = now();
