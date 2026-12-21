@@ -50,6 +50,13 @@ verified repair proposals — without automatic merges.
 SonarQube Cloud is used for static code analysis,
 reliability and security checks throughout development.
 
+## AI tools used
+
+- **Tirion:** Primary development and automated repair worker.
+- **Omega:** Agent orchestration, autonomous testing and gameplay.
+- **ChatGPT:** Project planning, development guidance and documentation.
+- **Google Gemini:** Three-second logo animation for the demo video.
+
 ## Architecture
 
 | Component           | Role                                                                                                                                                                                                                                                                 |
@@ -59,8 +66,6 @@ reliability and security checks throughout development.
 | **Playwright**      | The browser executor and verifier. It drives headless Chromium, injects controlled booking failures, records screenshots and traces, and repeats checks independently of the model and coding worker.                                                                |
 | **SQLite**          | The booking source of truth: persisted rows distinguish a lost reply from a lost write or duplicate booking. A separate SQLite lock coordinates ownership of an overnight run; the JSON checkpoint records progress.                                                 |
 | **SonarQube Cloud** | Development-time static analysis, separate from the runtime. Git history records SonarQube-related reliability and security fixes. No SonarQube scan runs as part of candidate verification, and this submission does not claim a current cloud quality-gate result. |
-
-## Submission evidence
 
 ## Submission evidence
 
