@@ -1,6 +1,7 @@
 import { lstatSync, realpathSync } from "node:fs";
 import { parseInspection } from "../sonar/client.ts";
 import { cachedGate, loadVerified } from "../sonar/gate.ts";
+import { cachedPrGate } from "../sonar/pr-gate.ts";
 import { readRecord, records, repairId } from "../sonar/storage.ts";
 
 // No network or agent execution from the dashboard. Project records are read as bounded data, never markup.
@@ -27,7 +28,7 @@ export function sonarHistory() {
           worker: w && { id: w.id, sessionId: w.sessionId, status: w.status, outcome: w.outcome, modelSteps: w.modelSteps },
           candidate: repairId.test(id) ? { local: binding ? "local-verification-passed" : v?.passed === false ? "local-verification-failed" : "incomplete",
             patchSha256: binding?.patchSha256, patch: binding && readRecord(directory, "candidate.patch")!.toString("utf8"),
-            cloud: gate?.state ?? "awaiting-sonarqube-analysis", gate, approval: "awaiting-developer-approval" } : undefined };
+            cloud: gate?.state ?? "awaiting-sonarqube-analysis", gate, prGate: binding && cachedPrGate(root, directory, binding), approval: "awaiting-developer-approval" } : undefined };
       } catch { return { id, unreadable: true }; }
     });
 }

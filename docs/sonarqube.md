@@ -114,6 +114,34 @@ quality gate and fail on an unavailable or non-passing result before enabling
 merges. DawnForge does not configure the repository, publish or merge the PR, or
 change issue state.
 
+### Verify a PR-only SonarQube setup
+
+PR verification is separate from `gate`. It reads GitHub's public REST API for
+`YADHUKISHANTR/DawnForge`; it does not require credentials, run any models, or
+mutate the PR. For the existing candidate and PR #8, run from the repository root:
+
+```powershell
+npm.cmd run sonar -- gate-pr candidate-f2636457d9bd8938e346e0fcce4eb92d074d29b90ba0fee3f58b3bc18d18f49a 8 51f6dd527ce3f5dbff5dd2506ca4a077bc6e965f
+```
+
+The command revalidates the same local candidate patch, base, local checks and
+execution receipts as `gate`. It requires an open, non-draft PR from a local
+`dawnforge-sonar/` branch at the exact candidate commit, targeting the same
+repository's `main`. The PR base and current `main` must still equal the recorded
+base. The public branch response must show protection enabled and the exact
+`SonarCloud Code Analysis` check required for everyone from GitHub App ID 12526.
+The latest check must be completed successfully on that commit, from App ID 12526
+(`sonarqubecloud`), and explicitly associated with the same PR, head and base.
+Checks predating local verification or PR creation, ambiguous or unavailable
+responses, and changes observed during verification cannot pass.
+
+The CLI exits nonzero for a non-pass and saves each GitHub verification separately
+under `.dawnforge-sonar/pr-gates-<candidate-id>/`. The dashboard displays a recent
+snapshot for up to 15 minutes and rechecks the local binding, but does not poll
+GitHub. Re-run the command before reviewing or merging. A passing **SonarQube PR
+quality gate** is not evidence of standalone branch analysis and never replaces
+**awaiting developer approval** or GitHub's own merge controls.
+
 ## Overnight opt-in
 
 Add `--sonar inspect` to an existing `overnight` or `overnight:dev` command. It

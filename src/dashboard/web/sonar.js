@@ -35,10 +35,15 @@ export function sonarView() {
           row("Selected issue", decision.issue), row("Trace ID", decision.traceId), row("Tool call ID", decision.callId)),
         worker && disclosure("Tirion execution receipt", row("Worker ID", worker.id), row("Session ID", worker.sessionId),
           row("Task outcome", `${worker.status} / ${worker.outcome ?? "unknown"}`), row("Model steps", worker.modelSteps)),
-        candidate && box("report-item", row("Local checks", badge(candidate.local)), row("Candidate cloud status", badge(candidate.cloud)),
+        candidate && box("report-item", row("Local checks", badge(candidate.local)), row("Standalone SonarQube branch analysis", badge(candidate.cloud)),
           row("Approval", badge(candidate.approval)), candidate.gate && [row("Analyzed candidate commit", code(candidate.gate.revision)),
             row("Analysis ID", candidate.gate.analysis?.id), row("Checked at", date(candidate.gate.checkedAt)),
             candidate.gate.reason && note(candidate.gate.reason)],
+          row("SonarQube PR quality gate", candidate.prGate ? badge(candidate.prGate.state) : "No current PR verification"),
+          candidate.prGate && disclosure("GitHub PR verification evidence", row("Pull request", `${candidate.prGate.repository} #${candidate.prGate.number}`),
+            row("Candidate commit", code(candidate.prGate.revision)), row("Checked at", date(candidate.prGate.checkedAt)),
+            candidate.prGate.checkId && row("Required check run / App", `${candidate.prGate.checkId} / ${candidate.prGate.app}`),
+            candidate.prGate.reason && note(candidate.prGate.reason), note("Saved snapshot. Reverify before review; this is not merge approval.")),
           candidate.patch && disclosure("Proposed patch", row("SHA-256", code(candidate.patchSha256)), h("pre", "patch", candidate.patch))));
     }) : [note("No SonarQube records. Run npm.cmd run sonar -- inspect first.")]))).catch(() => {
     result.replaceChildren(note("Saved SonarQube records are unavailable."));
