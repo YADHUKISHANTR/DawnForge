@@ -11,17 +11,20 @@ import { readEvidence } from "../resilience/evidence.ts";
 import { readGame } from "../game/evidence.ts";
 import { gameObservation, observation } from "./report.ts";
 import { isScan, type Candidate, type Run, type Stage } from "./state.ts";
+import { parseInspection } from "../sonar/client.ts";
+import { readRecord, recordDir, scanId } from "../sonar/storage.ts";
 
-export type Progress = Pick<Stage, "artifact" | "omega" | "planningFailed"> & {
+export type Progress = Pick<Stage, "artifact" | "omega" | "planningFailed" | "reportHash"> & {
   finished?: boolean; failure?: string; modelFailure?: string;
 };
 
-function environment() {
+function environment(stage: Stage) {
   const env: NodeJS.ProcessEnv = {};
   for (const key of ["HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "SystemRoot", "TEMP", "TMP", "TMPDIR",
     "PLAYWRIGHT_BROWSERS_PATH", "OMEGA_HOME", "OMEGA_PROFILE", "OMEGA_OPENAI_MODEL", "TIRION_HOME"]) {
     if (process.env[key]) env[key] = process.env[key];
   }
+  if (stage.kind === "sonar" && process.env.DAWNFORGE_SONAR_TOKEN) env.DAWNFORGE_SONAR_TOKEN = process.env.DAWNFORGE_SONAR_TOKEN;
   const windows = process.platform === "win32";
   const bins = windows ? ["C:\\Windows\\System32", "C:\\Program Files\\Git\\cmd",
     join(env.APPDATA!, "npm"), join(env.LOCALAPPDATA!, "Programs", "tirion")]
@@ -33,11 +36,11 @@ function environment() {
 
 export async function launch(run: Run, stage: Stage) {
   const child = fork(new URL("./worker.ts", import.meta.url), [run.id, stage.attempts.at(-1)!], {
-    execPath: process.execPath, execArgv: [], env: environment(), stdio: ["ignore", "ignore", "ignore", "ipc"],
+    execPath: process.execPath, execArgv: [], env: environment(stage), stdio: ["ignore", "ignore", "ignore", "ipc"],
   });
   return new Promise<string | undefined>(resolve => {
     let expired = false;
-    const timer = setTimeout(() => { expired = true; child.kill("SIGKILL"); }, isScan(stage.kind) ? 360_000 : 900_000);
+    const timer = setTimeout(() => { expired = true; child.kill("SIGKILL"); }, stage.kind === "sonar" ? 60_000 : isScan(stage.kind) ? 360_000 : 900_000);
     child.once("error", () => { clearTimeout(timer); resolve("worker error"); });
     child.once("exit", code => {
       clearTimeout(timer);
@@ -102,7 +105,7 @@ async function collectScan(stage: Stage, artifact: string, root: string) {
 }
 
 export async function checkedCandidate(stage: Stage, artifact: string): Promise<Candidate> {
-  requireCheck(!isScan(stage.kind) && repairPattern.test(artifact), "Invalid repair location");
+  requireCheck(!isScan(stage.kind) && stage.kind !== "sonar" && repairPattern.test(artifact), "Invalid repair location");
   const dir = ArtifactDirectory.root().child(artifact).path();
   const { job, source, read } = await readJob(dir);
   const candidate = await read("candidate.json");
@@ -119,7 +122,13 @@ export async function checkedCandidate(stage: Stage, artifact: string): Promise<
 export async function collect(stage: Stage, result: Progress, root: string) {
   requireCheck(result.artifact, "No stage output");
   stage.artifact = result.artifact;
-  if (isScan(stage.kind)) {
+  if (stage.kind === "sonar") {
+    requireCheck(!stage.useModel && scanId.test(result.artifact), "Invalid SonarQube inspection location");
+    const bytes = readRecord(recordDir(dirname(root), result.artifact), "inspection.json")!;
+    requireCheck(hash("sha256", bytes) === result.reportHash, "Changed SonarQube inspection evidence");
+    stage.sonar = parseInspection(JSON.parse(bytes.toString("utf8")));
+    stage.reportHash = result.reportHash;
+  } else if (isScan(stage.kind)) {
     await collectScan(stage, result.artifact, root);
     stage.omega = result.omega;
   } else {

@@ -8,17 +8,18 @@ import { publish, record } from "./report.ts";
 import { checkedCandidate, collect, launch, progress, type Progress } from "./stages.ts";
 import { acquire, checkpoint, clock, engines, gameRequests, isScan, load, now, stages, type Cycle, type Kind, type Run, type Stage } from "./state.ts";
 
-function order(run: Run): Kind[] {
+export function order(run: Run, cycle: Cycle): Kind[] {
   const selected = engines(run.options);
   return [...selected, ...(["duplicate", "overflow", "beacon"] as const).filter(target =>
-    selected.includes(target === "duplicate" ? "resilience" : target === "overflow" ? "ui" : "game"))];
+    selected.includes(target === "duplicate" ? "resilience" : target === "overflow" ? "ui" : "game")),
+    ...(run.options.sonar === "inspect" && cycle.number === 1 ? ["sonar" as const] : [])];
 }
 
 export function nextStage(run: Run, cycle: Cycle, kind: Kind): Stage {
   const stage: Stage = { kind, status: "running", startedAt: now(), attempts: [], useModel: false };
-  if (isScan(kind)) return stage;
+  if (isScan(kind) || kind === "sonar") return stage;
   const source = cycle.stages.find(s => s.status === "completed" && s.observations?.some(f => f.target === kind));
-  const repairs = stages(run).filter(s => !isScan(s.kind) && s.attempts.length);
+  const repairs = stages(run).filter(s => !isScan(s.kind) && s.kind !== "sonar" && s.attempts.length);
   if (!source) stage.reason = "no verified target";
   else if (repairs.some(s => s.kind === kind && !s.planningFailed)) stage.reason = "already attempted for this revision";
   else if (repairs.length >= run.options.maxRepairs) stage.reason = "repair limit";
@@ -31,7 +32,7 @@ export function nextStage(run: Run, cycle: Cycle, kind: Kind): Stage {
 
 // Reserve the worst case BEFORE dispatch. A crash cannot give back requests that may already have been spent.
 export function reserve(run: Run, stage: Stage) {
-  if (stage.reason) return;
+  if (stage.reason || stage.kind === "sonar") return;
   const cost = stage.kind === "game" ? gameRequests(run.options) : isScan(stage.kind) ? 3 : 16; // selection x3, or plan x3 + delegate x3 + Tirion x10
   if (stage.kind === "game" && stages(run).some(s => s.kind === "game" && (s !== stage ? s.useModel || s.reason === "autonomous episode already attempted; local replay only" : s.attempts.length > 0))) {
     stage.reason = "autonomous episode already attempted; local replay only";
@@ -57,12 +58,12 @@ export async function settle(dir: ArtifactDirectory, run: Run, stage: Stage, log
     await collect(stage, result, dirname(dir.path()));
   } catch {
     // Never replay a possibly submitted repair. Its unique worktree and any partial receipts remain for review.
-    if (recovering && isScan(stage.kind) && stage.attempts.length < 2 && !result.finished && !result.failure) {
+    if (recovering && (isScan(stage.kind) || stage.kind === "sonar") && stage.attempts.length < 2 && !result.finished && !result.failure) {
       log("scan.retry", stage, "incomplete inspection after interruption");
       return false;
     }
     stage.status = "failed";
-    if (!isScan(stage.kind) && result.planningFailed && result.modelFailure) stage.planningFailed = true;
+    if (!isScan(stage.kind) && stage.kind !== "sonar" && result.planningFailed && result.modelFailure) stage.planningFailed = true;
     stage.finishedAt = now();
     stage.reason = result.failure ?? failure ?? (recovering ? "incomplete interrupted stage" : "missing or invalid evidence");
     log("stage.failed", stage, stage.reason);
@@ -91,7 +92,7 @@ async function dispatch(dir: ArtifactDirectory, run: Run, stage: Stage, log: Log
   }
   stage.attempts.push(randomUUID());
   log("stage.started", stage);
-  if (!stage.useModel) log("model.skipped", stage, stage.reason);
+  if (!stage.useModel && stage.kind !== "sonar") log("model.skipped", stage, stage.reason);
   const failure = await launch(run, stage).catch(() => "worker start failed");
   await settle(dir, run, stage, log, false, failure);
 }
@@ -106,7 +107,7 @@ async function cycleStep(dir: ArtifactDirectory, run: Run, cycle: Cycle, log: Lo
     await dispatch(dir, run, last, log);
     return;
   }
-  const kind = order(run)[cycle.stages.length];
+  const kind = order(run, cycle)[cycle.stages.length];
   if (!kind) {
     cycle.finishedAt = now();
     const failed = cycle.stages.some(s => isScan(s.kind) && s.status !== "completed");

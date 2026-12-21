@@ -1,7 +1,9 @@
 import { api, box, h, span, badge, note, panel, heading, row, code, date, timestamp, duration, title, label,
   disclosure, evidenceURL } from "./ui.js";
 
-const stages = { ui: "UI & accessibility", resilience: "Network resilience", game: "Beacon Run playtesting", beacon: "Beacon Run repair", duplicate: "Duplicate booking repair", overflow: "Mobile layout repair" };
+import { sonarReport } from "./sonar.js";
+
+const stages = { sonar: "SonarQube Cloud inspection", ui: "UI & accessibility", resilience: "Network resilience", game: "Beacon Run playtesting", beacon: "Beacon Run repair", duplicate: "Duplicate booking repair", overflow: "Mobile layout repair" };
 const events = { "run.started": "Run started", "cycle.started": "Cycle started", "cycle.completed": "Cycle completed",
   "model.skipped": "Model call skipped", "model.failed": "Model request failed", "run.recovered": "Run resumed",
   "interval.elapsed": "Scan interval elapsed", "scan.retry": "Inspection retry", "run.completed-with-errors": "Run completed with errors" };
@@ -125,7 +127,7 @@ function buildReport(run, repairs, offline) {
     disclosure("Run settings and revision", row("Commit", code(run.head)), row("Duration / interval", `${duration(run.durationMs)} / ${duration(run.intervalMs)}`),
       row("Repair / model request limits", `${run.maxRepairs} / ${run.maxModelRequests}`),
       row("Checkpoint", code(`artifacts/${run.id}/checkpoint.json`)), row("Event log", code(`artifacts/${run.id}/events.jsonl`))));
-  return { article: h("article", "stack report", executive, impact, gallery.section, decisions, index),
+  return { article: h("article", "stack report", executive, impact, gallery.section, decisions, sonarReport(run.sonar), index),
     ready: loadCaptures(run, gallery.choices, offline) };
 }
 

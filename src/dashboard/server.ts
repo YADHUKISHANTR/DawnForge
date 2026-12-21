@@ -7,10 +7,11 @@ import { actions, Conflict, type Input } from "./actions.ts";
 import { startGame } from "../game/site.ts";
 import { capture, findingAt, folder, gameDetail, gameHistory, history, runDetail } from "./artifacts.ts";
 import { comparison, repairs } from "./repairs.ts";
+import { sonarHistory } from "./sonar.ts";
 
 const assets = new Map(Object.entries({
   "/": "text/html", "/style.css": "text/css", "/icons.svg": "image/svg+xml",
-  "/app.js": "text/javascript", "/game.js": "text/javascript", "/ui.js": "text/javascript", "/views.js": "text/javascript", "/report.js": "text/javascript",
+  "/app.js": "text/javascript", "/game.js": "text/javascript", "/ui.js": "text/javascript", "/views.js": "text/javascript", "/report.js": "text/javascript", "/sonar.js": "text/javascript",
 }));
 
 function json(res: ServerResponse, status: number, value: unknown) {
@@ -60,6 +61,7 @@ export async function startDashboard(port = 0) {
     const png = (data: Buffer) => res.writeHead(200, { "Content-Type": "image/png" }).end(data);
     if (req.method === "GET") {
       if (path === "/api/runs") return send(history());
+      if (path === "/api/sonar") return send(sonarHistory());
       if (path === "/api/game") return send({ demo: demo.url, episodes: gameHistory() });
       const game = /^\/api\/game\/(game-[a-zA-Z0-9]{6})(?:\/(preview|G[1-9]\d*))?$/.exec(path);
       if (game) {

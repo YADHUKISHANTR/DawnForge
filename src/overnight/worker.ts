@@ -1,4 +1,7 @@
 import { lstatSync } from "node:fs";
+import { SonarError } from "../sonar/client.ts";
+import { inspect as inspectSonar } from "../sonar/workflow.ts";
+import { readRecord, sha256 } from "../sonar/storage.ts";
 import { ArtifactDirectory, attemptPattern, scanPattern } from "../artifact-paths.ts";
 import { basename, join } from "node:path";
 import { agent, tool } from "@future-agi/omega-sdk";
@@ -7,7 +10,7 @@ import { inspectSite } from "../engine.ts";
 import { cli, model, omegaFailure, runInspectionTool } from "../omega.ts";
 import { generate } from "../repair/candidate.ts";
 import { loadFinding } from "../repair/evidence.ts";
-import { git, requireCheck } from "../repair/worktree.ts";
+import { git, projectRoot, requireCheck } from "../repair/worktree.ts";
 import { inspectResilience } from "../resilience/engine.ts";
 import { inspectGame } from "../game/engine.ts";
 import { atomic, directory, gameRequests, isScan, load, type Stage } from "./state.ts";
@@ -65,6 +68,14 @@ async function inspect(stage: Stage) {
 async function execute(stage: Stage) {
   requireCheck(git(".", "rev-parse", "HEAD").trim() === run.head &&
     git(".", "rev-parse", "--abbrev-ref", "HEAD").trim() === run.branch, "Revision changed");
+  if (stage.kind === "sonar") {
+    requireCheck(run.options.sonar === "inspect" && !stage.useModel, "SonarQube overnight stages are read-only");
+    await inspectSonar(await projectRoot(), undefined, path => {
+      progress.reportHash = sha256(readRecord(path, "inspection.json")!);
+      remember(path);
+    });
+    return;
+  }
   if (stage.kind === "game") {
     const maxActions = gameRequests(run.options);
     const { report } = await inspectGame({ maxActions, maxRequests: stage.useModel ? maxActions : 0,
@@ -85,8 +96,9 @@ try {
   await execute(active);
   progress.finished = true;
 } catch (error) {
-  progress.failure = isScan(active.kind) ? "inspection failed" : "repair failed";
-  if (!isScan(active.kind)) {
+  progress.failure = active.kind === "sonar" ? (error instanceof SonarError ? error.message : "SonarQube inspection failed") :
+    isScan(active.kind) ? "inspection failed" : "repair failed";
+  if (!isScan(active.kind) && active.kind !== "sonar") {
     const reason = omegaFailure(error);
     if (reason !== "agent run failed") progress.modelFailure = reason;
     // The repair engine saves the plan before it can dispatch Tirion. Only a known pre-plan
