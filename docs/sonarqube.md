@@ -42,6 +42,12 @@ invoke a single zero-argument, host-scoped tool. Its trace and tool call IDs are
 recorded. Tirion's structured execution receipt must show real successful tool
 use; a patch without that receipt is not a verified candidate.
 
+If selection fails, see `omega-failure.json` in the new inspection directory.
+It records the failed phase, request count, recognized error codes, whether an
+SDK tool failed, and whether delegation reached the repair claim. It contains no
+model reply, prompt, credentials, or worker error text. It is not a decision or
+execution receipt. A failed selection does not trigger another model request.
+
 The initial whitelist is intentionally one case: an open low-severity
 `typescript:S7737` code smell on `src/engine.ts`, on the `inspectSite` scenario
 parameter. The exact location and base must match the latest Cloud main analysis;

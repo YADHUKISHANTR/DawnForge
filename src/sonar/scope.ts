@@ -30,9 +30,12 @@ export function eligibleIssues(report: Inspection, base: string, source: string)
     ? report.issues.filter(issue => expectedSource(issue, source) !== undefined) : [];
 }
 
-export function noArguments(input: unknown) {
-  requireCheck(input && typeof input === "object" && !Array.isArray(input) && Object.keys(input).length === 0,
-    "SonarQube choices do not accept arguments");
+export function noArguments(input: unknown, sdkCallId?: string) {
+  requireCheck(input && typeof input === "object" && !Array.isArray(input), "SonarQube choices do not accept arguments");
+  const keys = Reflect.ownKeys(input);
+  // Omega's registry adds its call ID to the execution input after model arguments have been validated.
+  requireCheck(keys.length === 0 || (keys.length === 1 && keys[0] === "callId" && typeof sdkCallId === "string" &&
+    Object.getOwnPropertyDescriptor(input, "callId")?.value === sdkCallId), "SonarQube choices do not accept arguments");
 }
 
 export function tirionTask(issue: Issue) {

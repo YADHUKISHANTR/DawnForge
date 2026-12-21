@@ -15,8 +15,8 @@ export function validateReply(raw: string, phase: Phase, tools: string[]) {
   return checkedReply(raw, phase, tools).text;
 }
 
-// The CLI spec can select a tool, or answer the board observation with its exact name.
-// Only gameplay accepts both envelopes; neither permits arguments or a second choice.
+// A bounded choice turn accepts either the CLI's tool selection or a final answer with the exact offered name.
+// Neither envelope permits arguments or a second choice.
 export function gameToolName(raw: string, tools: string[]) {
   const { text, step } = checkedReply(raw, "game", tools);
   const name = step.kind === "action" ? step.tool : text.slice("Final Answer:".length).trim();
