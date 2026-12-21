@@ -1,0 +1,386 @@
+{
+  "id": "overnight-gqThqy",
+  "head": "943658941dd4ac3448ef0e71a8d33921ac466d66",
+  "branch": "main",
+  "status": "completed",
+  "options": {
+    "durationMs": 30000,
+    "intervalMs": 60000,
+    "maxRepairs": 0,
+    "maxModelRequests": 3,
+    "engines": [
+      "ui",
+      "resilience",
+      "game"
+    ]
+  },
+  "startedAt": "2026-12-20T08:44:14.821Z",
+  "updatedAt": "2026-12-20T08:47:05.370Z",
+  "elapsedMs": 64302,
+  "downtimeMs": 106247,
+  "reservedRequests": 3,
+  "cooldownUntilMs": 0,
+  "completedCycles": 1,
+  "inspectionsCompleted": 3,
+  "uniqueFindings": 11,
+  "recurringFindings": 0,
+  "findings": [
+    {
+      "key": "a1e6c3b8866de537efd8f064c3b5e5c59720aab88a0969c9d76864624e9c3afc",
+      "kind": "duplicate-submission",
+      "severity": "critical",
+      "page": "/book",
+      "selector": "#confirmation",
+      "scenario": "lost-response",
+      "profile": "defective",
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-NMMwiL/inspection.json",
+          "screenshot": "artifacts/resilience-NMMwiL/lost-response-defective.png",
+          "trace": "artifacts/resilience-NMMwiL/lost-response-defective.zip"
+        }
+      ]
+    },
+    {
+      "key": "b7f496e2c4d5a9bcd4d6285b481e68ac834703fdd07ff112652e29d798242760",
+      "kind": "accessibility",
+      "severity": "critical",
+      "page": "/walks",
+      "selector": "#ridge",
+      "rule": "image-alt",
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-desktop.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-tablet.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-mobile.png"
+        }
+      ]
+    },
+    {
+      "key": "194dd3a481806bdf9ced4e30e99a601b72180f855f34a5f1fbc8d9223251a15f",
+      "kind": "game-restart",
+      "severity": "serious",
+      "page": "/beacon/",
+      "selector": null,
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-QW0Sq6/inspection.json",
+          "screenshot": "artifacts/game-QW0Sq6/G2.png"
+        }
+      ]
+    },
+    {
+      "key": "38145aa188d0121575b1fdfa063f791ae814d6c2f6a4796099c42656ebbd9fcb",
+      "kind": "frozen-loading",
+      "severity": "serious",
+      "page": "/book",
+      "selector": "#booking",
+      "scenario": "failed-request",
+      "profile": "defective",
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-NMMwiL/inspection.json",
+          "screenshot": "artifacts/resilience-NMMwiL/failed-request-defective.png",
+          "trace": "artifacts/resilience-NMMwiL/failed-request-defective.zip"
+        }
+      ]
+    },
+    {
+      "key": "3afcc3925040f3cd4c2fc02e73f7954eb197afdcb8b4df623e07d95944d048db",
+      "kind": "recovery-failure",
+      "severity": "serious",
+      "page": "/book",
+      "selector": "#status",
+      "scenario": "offline",
+      "profile": "defective",
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-NMMwiL/inspection.json",
+          "screenshot": "artifacts/resilience-NMMwiL/offline-defective.png",
+          "trace": "artifacts/resilience-NMMwiL/offline-defective.zip"
+        }
+      ]
+    },
+    {
+      "key": "a439d51b8a0261b56c6890a84c9fb7c9b5d8ceb9b0d9f5aa16983d72f36dda1e",
+      "kind": "broken-navigation",
+      "severity": "serious",
+      "page": "/walks",
+      "selector": "#map",
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-desktop.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-tablet.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-mobile.png"
+        }
+      ]
+    },
+    {
+      "key": "b1d6ad27a3075d82319031d3bf77ae1cd251c22cb924656665fa757caac88822",
+      "kind": "lost-form-data",
+      "severity": "serious",
+      "page": "/book",
+      "selector": "#booking",
+      "scenario": "http-500",
+      "profile": "defective",
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-NMMwiL/inspection.json",
+          "screenshot": "artifacts/resilience-NMMwiL/http-500-defective.png",
+          "trace": "artifacts/resilience-NMMwiL/http-500-defective.zip"
+        }
+      ]
+    },
+    {
+      "key": "e366bc7128416d4946ad06601635af155281f653fe6dcaeb55a65c3cbb813b0a",
+      "kind": "runtime",
+      "severity": "serious",
+      "page": "/walks",
+      "selector": null,
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-desktop.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-tablet.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-mobile.png"
+        }
+      ]
+    },
+    {
+      "key": "384c922c85be7cd06e4bd8cb49be93f3aca83c3ec8431a547b10337945c3d7af",
+      "kind": "game-score",
+      "severity": "moderate",
+      "page": "/beacon/",
+      "selector": null,
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-QW0Sq6/inspection.json",
+          "screenshot": "artifacts/game-QW0Sq6/G1.png"
+        }
+      ]
+    },
+    {
+      "key": "55827a5735cc1848ec86e12ca8f1f7df8e8e4a1e2901d22f71c105395d6ca87a",
+      "kind": "overflow",
+      "severity": "moderate",
+      "page": "/walks",
+      "selector": "#distance",
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-mobile.png"
+        }
+      ]
+    },
+    {
+      "key": "55c7a70b737d6941d4428b09473be064b75f86cc0f53e137b110dbda502ba81f",
+      "kind": "clipped-text",
+      "severity": "moderate",
+      "page": "/walks",
+      "selector": "#meeting",
+      "cycles": 1,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-desktop.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-tablet.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-gQ8vjZ/inspection.json",
+          "screenshot": "artifacts/run-gQ8vjZ/2-mobile.png"
+        }
+      ]
+    }
+  ],
+  "candidates": [],
+  "pendingApprovals": [],
+  "failures": [],
+  "recoveries": [
+    {
+      "time": "2026-12-20T08:46:31.452Z",
+      "elapsedMs": 30384,
+      "cycle": 1,
+      "event": "run.recovered"
+    }
+  ],
+  "cycles": [
+    {
+      "number": 1,
+      "startedAt": "2026-12-20T08:44:14.968Z",
+      "startedMs": 122,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-20T08:44:14.978Z",
+          "attempts": [
+            "e2cb65eb-14fd-46b6-bfb3-cda904cf7ec9"
+          ],
+          "useModel": true,
+          "artifact": "run-gQ8vjZ",
+          "reportHash": "d5d3d61bea36da701f5b146c330a6855b1ea80c5f3c2884e761d602cdde0fd89",
+          "omega": {
+            "traceId": "trace_6540d2ac-8e7b-4bc5-a4a1-4f403c8e37e7",
+            "callId": "react_call_0",
+            "tool": "inspect_ui"
+          },
+          "finishedAt": "2026-12-20T08:44:33.482Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-20T08:44:33.492Z",
+          "attempts": [
+            "d800b915-19a4-4f3c-8cec-c93d1d96df62",
+            "6abd8a7f-3893-48d9-b55e-fd3bef7507d8"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "resilience-NMMwiL",
+          "reportHash": "d5f06826698a2f947efab3417827cc26cd5735466e58e17d119ee21c3b59bcb8",
+          "finishedAt": "2026-12-20T08:46:51.932Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-20T08:46:51.940Z",
+          "attempts": [
+            "58f4b454-225d-49d4-bf2a-4e764a1cf551"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "game-QW0Sq6",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "dac4e01632bc20e923cf4d016c48e551316efab44a3b5c3e2885b2854369aa4b",
+          "finishedAt": "2026-12-20T08:47:05.317Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-20T08:47:05.325Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-20T08:47:05.325Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-20T08:47:05.334Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-20T08:47:05.334Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-20T08:47:05.343Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-20T08:47:05.343Z"
+        }
+      ],
+      "finishedAt": "2026-12-20T08:47:05.351Z"
+    }
+  ]
+}

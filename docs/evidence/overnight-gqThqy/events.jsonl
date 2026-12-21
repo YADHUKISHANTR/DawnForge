@@ -1,0 +1,19 @@
+{"time":"2026-12-20T08:44:14.959Z","elapsedMs":122,"cycle":0,"event":"run.started"}
+{"time":"2026-12-20T08:44:14.968Z","elapsedMs":131,"cycle":1,"event":"cycle.started"}
+{"time":"2026-12-20T08:44:14.978Z","elapsedMs":142,"cycle":1,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-20T08:44:33.482Z","elapsedMs":18646,"cycle":1,"event":"stage.completed","stage":"ui","artifact":"run-gQ8vjZ","omega":{"traceId":"trace_6540d2ac-8e7b-4bc5-a4a1-4f403c8e37e7","callId":"react_call_0","tool":"inspect_ui"}}
+{"time":"2026-12-20T08:44:33.493Z","elapsedMs":18656,"cycle":1,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-20T08:44:33.502Z","elapsedMs":18665,"cycle":1,"event":"model.skipped","stage":"resilience","reason":"model request limit"}
+{"time":"2026-12-20T08:46:31.452Z","elapsedMs":30384,"cycle":1,"event":"run.recovered"}
+{"time":"2026-12-20T08:46:31.474Z","elapsedMs":30406,"cycle":1,"event":"scan.retry","stage":"resilience","artifact":"resilience-yPJqoM","reason":"incomplete inspection after interruption"}
+{"time":"2026-12-20T08:46:31.484Z","elapsedMs":30416,"cycle":1,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-20T08:46:31.493Z","elapsedMs":30425,"cycle":1,"event":"model.skipped","stage":"resilience","reason":"model request limit"}
+{"time":"2026-12-20T08:46:51.932Z","elapsedMs":50864,"cycle":1,"event":"stage.completed","stage":"resilience","artifact":"resilience-NMMwiL"}
+{"time":"2026-12-20T08:46:51.940Z","elapsedMs":50872,"cycle":1,"event":"stage.started","stage":"game"}
+{"time":"2026-12-20T08:46:51.948Z","elapsedMs":50880,"cycle":1,"event":"model.skipped","stage":"game","reason":"model request limit"}
+{"time":"2026-12-20T08:47:05.317Z","elapsedMs":64249,"cycle":1,"event":"stage.completed","stage":"game","artifact":"game-QW0Sq6"}
+{"time":"2026-12-20T08:47:05.325Z","elapsedMs":64257,"cycle":1,"event":"stage.skipped","stage":"duplicate","reason":"repair limit"}
+{"time":"2026-12-20T08:47:05.334Z","elapsedMs":64266,"cycle":1,"event":"stage.skipped","stage":"overflow","reason":"repair limit"}
+{"time":"2026-12-20T08:47:05.343Z","elapsedMs":64275,"cycle":1,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-20T08:47:05.351Z","elapsedMs":64283,"cycle":1,"event":"cycle.completed"}
+{"time":"2026-12-20T08:47:05.370Z","elapsedMs":64302,"cycle":1,"event":"run.completed"}
