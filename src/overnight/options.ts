@@ -17,7 +17,8 @@ export function validateOptions(options: Options) {
     "--max-model-requests must be an integer from 0 to 500");
   requireCheck(Number.isSafeInteger(maxRepairs) && maxRepairs >= 0 && maxRepairs <= 2,
     "--max-repairs must be 0, 1 or 2");
-  const { engines, gameActions, gameTimeoutMs } = options;
+  const { engines, gameActions, gameTimeoutMs, sonar } = options;
+  requireCheck(sonar === undefined || sonar === "inspect", "--sonar accepts only inspect (read-only)");
   requireCheck(engines === undefined || Array.isArray(engines) && engines.length > 0 && engines.length <= 3 &&
     engines.every(engine => ["ui", "resilience", "game"].includes(engine)) && new Set(engines).size === engines.length, "Invalid inspection engines");
   requireCheck(gameActions === undefined || Number.isInteger(gameActions) && gameActions >= 1 && gameActions <= 30, "--game-actions must be 1–30");
@@ -30,7 +31,7 @@ export function parseOptions(dev: boolean, args: string[]) {
   const flags = new Map<string, string>();
   for (let i = 0; i < args.length; i += 2) {
     const key = args[i];
-    requireCheck(["--duration", "--interval", "--max-repairs", "--max-model-requests", "--engines", "--game-actions", "--game-timeout"].includes(key), "Unknown overnight option");
+    requireCheck(["--duration", "--interval", "--max-repairs", "--max-model-requests", "--engines", "--game-actions", "--game-timeout", "--sonar"].includes(key), "Unknown overnight option");
     requireCheck(!flags.has(key) && args[i + 1], `Duplicate or missing value for ${key}`);
     flags.set(key, args[i + 1]);
   }
@@ -47,5 +48,6 @@ export function parseOptions(dev: boolean, args: string[]) {
     ...(flags.has("--engines") && { engines: (flags.get("--engines") === "all" ? "ui,resilience,game" : flags.get("--engines")!).split(",") as Engine[] }),
     ...(flags.has("--game-actions") && { gameActions: integer("--game-actions", 8) }),
     ...(flags.has("--game-timeout") && { gameTimeoutMs: duration(flags.get("--game-timeout")!) }),
+    ...(flags.has("--sonar") && { sonar: flags.get("--sonar") as Options["sonar"] }),
   });
 }

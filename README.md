@@ -48,7 +48,9 @@ verified repair proposals — without automatic merges.
 [View DawnForge on SonarQube Cloud](https://sonarcloud.io/dashboard?id=YADHUKISHANTR_DawnForge)
 
 SonarQube Cloud is used for static code analysis,
-reliability and security checks throughout development.
+reliability and security checks throughout development. Milestone 8 adds an
+opt-in [SonarQube inspection and candidate verification workflow](docs/sonarqube.md).
+It was not part of the published six-hour run.
 
 ## AI tools used
 
@@ -65,7 +67,7 @@ reliability and security checks throughout development.
 | **Tirion**          | The coding worker. It uses its own configured model to edit one allowlisted file in a detached Git worktree. It does not verify, approve, or apply the patch to the original checkout.                                                                               |
 | **Playwright**      | The browser executor and verifier. It drives headless Chromium, injects controlled booking failures, records screenshots and traces, and repeats checks independently of the model and coding worker.                                                                |
 | **SQLite**          | The booking source of truth: persisted rows distinguish a lost reply from a lost write or duplicate booking. A separate SQLite lock coordinates ownership of an overnight run; the JSON checkpoint records progress.                                                 |
-| **SonarQube Cloud** | Development-time static analysis, separate from the runtime. Git history records SonarQube-related reliability and security fixes. No SonarQube scan runs as part of candidate verification, and this submission does not claim a current cloud quality-gate result. |
+| **SonarQube Cloud** | Opt-in read-only Cloud API integration. Omega can select a supported finding for a detached Tirion repair. Independent local checks and a gate for the exact analyzed candidate commit remain separate from developer approval. |
 
 ## Submission evidence
 

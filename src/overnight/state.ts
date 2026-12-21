@@ -4,11 +4,12 @@ import { basename, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { ArtifactDirectory, attemptPattern, runPattern, workspaceArtifacts } from "../artifact-paths.ts";
 import { requireCheck, type Target } from "../repair/worktree.ts";
+import type { Inspection as SonarInspection } from "../sonar/client.ts";
 
 export type Engine = "ui" | "resilience" | "game";
-export type Kind = Engine | Target;
+export type Kind = Engine | Target | "sonar";
 export type Options = { durationMs: number; intervalMs: number; maxRepairs: number; maxModelRequests: number;
-  engines?: Engine[]; gameActions?: number; gameTimeoutMs?: number };
+  engines?: Engine[]; gameActions?: number; gameTimeoutMs?: number; sonar?: "inspect" };
 export const engines = (options: Options): Engine[] => options.engines ?? ["ui", "resilience"];
 export const gameRequests = (options: Options) => options.gameActions ?? 8;
 export type Occurrence = {
@@ -24,6 +25,7 @@ export type Stage = {
   kind: Kind; status: "running" | "completed" | "failed" | "skipped";
   startedAt: string; finishedAt?: string; reason?: string; attempts: string[]; useModel: boolean;
   artifact?: string; source?: string; sourceHash?: string; reportHash?: string; observations?: Occurrence[];
+  sonar?: SonarInspection;
   planningFailed?: boolean;
   game?: { mode: string; outcome: string; requests: number; actions: number };
   omega?: { traceId: string; callId: string; tool: string }; candidate?: Candidate;

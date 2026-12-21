@@ -2,6 +2,7 @@ import { api, box, h, code, span, badge, cluster, note, label, button, select, r
 import { overview, explorer, inspectFinding, repairView, historyView } from "./views.js";
 import { gameView } from "./game.js";
 import { report, download } from "./report.js";
+import { sonarView } from "./sonar.js";
 
 const main = document.querySelector("main");
 const picker = document.querySelector("#runs");
@@ -9,7 +10,7 @@ const notice = document.querySelector("#notice");
 const warning = document.querySelector("#warning");
 const updated = document.querySelector("#updated");
 const nav = document.querySelector("nav");
-const pages = { overview: "Overview", findings: "Findings", repairs: "Repairs", game: "Game Playtester", history: "Run History", report: "Morning Report" };
+const pages = { overview: "Overview", findings: "Findings", repairs: "Repairs", game: "Game Playtester", sonar: "SonarQube", history: "Run History", report: "Morning Report" };
 let view = "overview";
 let run, selected, generation = 0;
 let runs = [], repairs = [];
@@ -49,7 +50,7 @@ function render(severity) {
   const actions = cluster();
   const subtitle = { overview: "Your software improves while you sleep.", findings: "Recorded defects, grouped across inspections.",
     repairs: "All local repair jobs · no changes without approval.", history: "Persisted overnight and development runs.",
-    game: "Autonomous and deterministic Beacon Run evidence.", report: run && `Run snapshot · ${date(run.updatedAt)}` };
+    game: "Autonomous and deterministic Beacon Run evidence.", sonar: "Cloud findings, scoped repairs and candidate verification.", report: run && `Run snapshot · ${date(run.updatedAt)}` };
   const name = view === "overview" ? "Command center" : pages[view];
   const header = box("page-title split", box("", h("h1", "", name), note(subtitle[view])), actions);
   if (view === "overview" || view === "history") {
@@ -69,6 +70,7 @@ function render(severity) {
   if (view === "repairs") return main.append(repairView(repairs, decision, job));
   if (view === "history" && runs.length) return main.append(historyView(runs, choose));
   if (view === "game") return main.append(gameView(run, repairs, id => { repairSelection = id; navigate("repairs"); }));
+  if (view === "sonar") return main.append(sonarView());
   if (!run) return main.append(empty("No readable runs yet", "Start a new run from Overview or select a saved run."));
   const inspect = f => inspectFinding(run, f);
   if (view === "overview") main.append(...overview(run, repairs, navigate, inspect));

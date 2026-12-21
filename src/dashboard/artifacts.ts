@@ -77,6 +77,7 @@ export function runDetail(id: string) {
     recurringFindings, uniqueFindings, events, durationMs: run.options.durationMs, intervalMs: run.options.intervalMs,
     maxModelRequests: run.options.maxModelRequests, maxRepairs: run.options.maxRepairs,
     engines: run.options.engines ?? ["ui", "resilience"],
+    sonar: data.sonar,
     games: run.cycles.flatMap(c => c.stages.flatMap(s => s.kind === "game" ? [{ ...s.game, status: s.status, artifact: s.artifact, cycle: c.number }] : [])),
     findings: data.findings, repairs: data.cycles.flatMap(c => c.stages.flatMap(s =>
       s.artifact && repairPattern.test(s.artifact) ? [s.artifact] : [])) };

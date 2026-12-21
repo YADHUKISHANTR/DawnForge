@@ -62,18 +62,20 @@ function workerFailure(message: unknown) {
   return "worker failure";
 }
 
-async function runTirion(job: Job, task: string, traceId: string) {
+export const tirionRequestLimit = 10;
+
+export async function runTirion(job: Pick<Job, "tree" | "directory">, task: string, traceId: string, parentAgent = "dawnforge-repair") {
   const command = process.platform === "win32" ? "tirion.exe" : "tirion";
   const args = ["--mode", "build", "--access", "workspace", "--prompt", "-", "--format", "result-json",
     "--prompt-permission-mode", "fail-on-ask", "--no-subagents", "--no-memory-auto-save", "--ephemeral",
-    "--allow-tool", "read_slice", "--allow-tool", "apply_patch", "--max-model-requests", "10", "--timeout", "240"];
+    "--allow-tool", "read_slice", "--allow-tool", "apply_patch", "--max-model-requests", String(tirionRequestLimit), "--timeout", "240"];
   const profile = createShellSubagentProfile({
     id: "dawnforge-tirion", name: "Tirion repair worker", command, args, env: environment(), timeoutMs: 270_000,
   });
   const sandbox = new LocalSandbox({ mode: "local", root: job.tree, inheritEnv: false, commandAllowlist: [command] });
   try {
     const result = await new CommandSubagentRunner().run({
-      profile, task, sandbox, traceValueFree: true, parent: { agentId: "dawnforge-repair", traceId },
+      profile, task, sandbox, traceValueFree: true, parent: { agentId: parentAgent, traceId },
     });
     // Keep the CLI's structured receipt, not arbitrary final text, stderr, paths or environment values.
     let json;

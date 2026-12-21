@@ -64,8 +64,10 @@ export function summary(run: Run) {
     completedCycles: run.cycles.filter(c => c.finishedAt && engines(run.options).every(engine => c.stages.some(s => s.kind === engine && s.status === "completed"))).length,
     inspectionsCompleted: inspections.length, uniqueFindings: ranked.length, recurringFindings: ranked.filter(f => f.cycles > 1).length,
     findings: ranked, candidates, pendingApprovals: candidates.filter(c => c.status === "pending"),
+    ...(run.options.sonar && { sonar: all.filter(s => s.kind === "sonar").map(s => ({ status: s.status,
+      artifact: s.artifact, reportHash: s.reportHash, reason: s.reason, inspection: s.sonar && { ...s.sonar, issues: s.sonar.issues.slice(0, 5) } })) }),
     failures: run.events.filter(e => e.event.endsWith("failed")), recoveries: run.events.filter(e => e.event.endsWith("recovered")),
-    cycles: run.cycles.map(c => ({ ...c, stages: c.stages.map(({ observations, ...s }) => ({ ...s, findings: observations?.length })) })),
+    cycles: run.cycles.map(c => ({ ...c, stages: c.stages.map(({ observations, sonar: _sonar, ...s }) => ({ ...s, findings: observations?.length })) })),
   };
 }
 
