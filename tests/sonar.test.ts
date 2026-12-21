@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
+import { cli, ChoiceTurnError } from "../src/omega.ts";
 import { test, type TestContext } from "node:test";
 import { parseOptions } from "../src/overnight/options.ts";
 import { summary } from "../src/overnight/report.ts";
@@ -13,8 +14,8 @@ import { bindCommit, candidateDiff, worktree } from "../src/sonar/candidate.ts";
 import { parseInspection, parseIssue, SonarClient, SonarError, sonarProject } from "../src/sonar/client.ts";
 import { queryGate, type Binding } from "../src/sonar/gate.ts";
 import { eligibleIssues, expectedSource, targetFile } from "../src/sonar/scope.ts";
-import { attemptId, claim, newScan, readRecord, sha256 } from "../src/sonar/storage.ts";
-import { choices } from "../src/sonar/workflow.ts";
+import { attemptId, claim, newScan, readRecord, records, sha256 } from "../src/sonar/storage.ts";
+import { choices, propose, selectSonarRepair } from "../src/sonar/workflow.ts";
 
 // All Cloud responses below are explicit, offline fixtures. No model/provider execution receipts are synthesized.
 const fixtureBase = "1".repeat(40);
@@ -157,7 +158,7 @@ test("Omega gets only eligible zero-argument choices and may defer without invok
   const context = { traceId: "test-tool-context" } as Parameters<ReturnType<typeof tools>[number]["execute"]>[1];
   const [defer, delegate] = tools();
   assert.deepEqual([defer.name, delegate.name], ["defer_sonar_repair", "delegate_sonar_issue_1"]);
-  for (const bad of [null, [], { issue: "FIXTURE-OMEGA" }, { file: targetFile }, { command: "ignore" }]) {
+  for (const bad of [null, [], { issue: "FIXTURE-OMEGA" }, { file: targetFile }, { command: "ignore" }, { callId: "not-sdk-metadata" }]) {
     await assert.rejects(async () => delegate.execute(bad as never, context), /do not accept arguments/);
   }
   await defer.execute({}, context);
@@ -169,7 +170,7 @@ test("Omega gets only eligible zero-argument choices and may defer without invok
   assert.deepEqual(invocations, [finding.key]);
 });
 
-test("only the exact unstaged rewrite is accepted and the entire patch binds a single candidate commit", async t => {
+async function fixtureRepo(t: TestContext) {
   // Temporary Git fixture, not a project commit or an execution receipt.
   const root = await scratch(t);
   git(root, "init", "--quiet");
@@ -178,7 +179,103 @@ test("only the exact unstaged rewrite is accepted and the entire patch binds a s
   const commit = (message: string) => git(root, "-c", "user.name=Sonar fixture", "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", message);
   git(root, "add", "--", targetFile);
   commit("Fixture base");
-  const base = git(root, "rev-parse", "HEAD").trim();
+  return { root, commit, base: git(root, "rev-parse", "HEAD").trim() };
+}
+
+test("SonarQube choices accept SDK call metadata and dispatch real receipts for delegate or defer", async t => {
+  const report = await cloud().client.inspect();
+  const eligible = eligibleIssues(report, fixtureBase, baseSource);
+  let answer = "Action: delegate_sonar_issue_1\r\nAction Input: {}";
+  const transport = t.mock.method(cli, "callTool", async (name: string, args: { input: string }) => {
+    assert.equal(name, "choose_tool");
+    assert.match(args.input, /Action Input: \{\}/);
+    return { content: [{ type: "text", text: answer }] };
+  });
+  const delegated: unknown[] = [];
+  const choose = () => selectSonarRepair(report, eligible, async (issue, traceId, name) => {
+    delegated.push({ issue: issue.key, traceId, name });
+    return "fixture-callback-result";
+  });
+  const delegate = await choose();
+  assert.equal(delegate.tool, "delegate_sonar_issue_1");
+  assert(delegate.traceId && delegate.callId);
+  assert.deepEqual(delegated, [{ issue: finding.key, traceId: delegate.traceId, name: delegate.tool }]);
+  answer = "Final Answer: defer_sonar_repair";
+  const defer = await choose();
+  assert.equal(defer.tool, "defer_sonar_repair");
+  assert(defer.traceId && defer.callId && defer.callId !== delegate.callId);
+  assert.equal(delegated.length, 1);
+  assert.equal(transport.mock.callCount(), 2);
+});
+
+test("SonarQube selection never retries, guesses a tool, or accepts model-supplied metadata", async t => {
+  const report = await cloud().client.inspect();
+  const eligible = eligibleIssues(report, fixtureBase, baseSource);
+  let reply: string | Error = "";
+  const transport = t.mock.method(cli, "callTool", async () => {
+    if (reply instanceof Error) throw reply;
+    return { content: [{ type: "text", text: reply }] };
+  });
+  let invocations = 0;
+  const choose = () => selectSonarRepair(report, eligible, async () => {
+    invocations++;
+    throw new Error("fixture-private-worker-error");
+  });
+  async function diagnostic() {
+    try { await choose(); }
+    catch (error) {
+      assert(error instanceof ChoiceTurnError);
+      assert.equal(error.diagnostic.requests, 1);
+      assert(!JSON.stringify(error.diagnostic).includes("fixture-private"));
+      return error.diagnostic;
+    }
+    assert.fail("Expected the bounded selection to fail");
+  }
+  for (const [text, code] of [["delegate_sonar_issue_1", "no_action_or_final"],
+    ["Final Answer: fixture-private-unknown-tool", "unknown_tool"],
+    ['Action: delegate_sonar_issue_1\nAction Input: {"callId":"fixture-private-model-input"}', "invalid_action_input"],
+    ["Action: defer_sonar_repair\nAction Input: {}\nFinal Answer: delegate_sonar_issue_1", "both_action_and_final"]]) {
+    reply = text;
+    const failure = await diagnostic();
+    assert.equal(failure.phase, "reply");
+    assert.equal(failure.replyCode, code);
+  }
+  assert.equal(invocations, 0);
+  reply = new Error("fixture-private-wrapper", { cause: new AggregateError([new Error("ECONNRESET fixture-private-transport")]) });
+  const failedTransport = await diagnostic();
+  assert.equal(failedTransport.phase, "transport");
+  assert.equal(failedTransport.reason, "model connection failed");
+  reply = "Action: delegate_sonar_issue_1\nAction Input: {}";
+  const failedWorker = await diagnostic();
+  assert.equal(failedWorker.phase, "dispatch");
+  assert.equal(failedWorker.sdkCode, "OMEGA_TURN_LIMIT");
+  assert.equal(failedWorker.toolResult, "failed");
+  assert.equal(failedWorker.selectedTool, "delegate_sonar_issue_1");
+  assert.equal(invocations, 1);
+  assert.equal(transport.mock.callCount(), 6);
+});
+
+test("a failed bounded proposal saves safe diagnostics without claiming a repair or saving a decision", async t => {
+  const { root, base } = await fixtureRepo(t);
+  const { client } = cloud({ history: [{ ...analysis, revision: base }] });
+  const transport = t.mock.method(cli, "callTool", async () => ({ content: [{ type: "text", text: "Final Answer: fixture-private-reply" }] }));
+  await assert.rejects(propose(root, finding.key, client), /invalid model response \(unknown_tool\)/);
+  const [scan, ...other] = records(root);
+  assert.match(scan.id, /^scan-/);
+  assert.deepEqual(other, []);
+  assert.equal(readRecord(scan.directory, "decision.json", true), undefined);
+  const bytes = readRecord(scan.directory, "omega-failure.json")!.toString("utf8");
+  assert(!bytes.includes("fixture-private"));
+  const { time, ...diagnostic } = JSON.parse(bytes);
+  assert(Number.isFinite(Date.parse(time)));
+  assert.deepEqual(diagnostic, { version: 1, event: "sonar.omega_selection_failed", reason: "invalid model response", replyCode: "unknown_tool",
+    phase: "reply", requests: 1, delegationStage: "not-started", repairClaimed: false });
+  assert.equal(transport.mock.callCount(), 1);
+  assert.equal(git(root, "worktree", "list", "--porcelain").match(/^worktree /gm)?.length, 1);
+});
+
+test("only the exact unstaged rewrite is accepted and the entire patch binds a single candidate commit", async t => {
+  const { root, commit, base } = await fixtureRepo(t);
   const issue = parseIssue(finding);
   const directory = claim(root, base, issue.key);
   const tree = worktree(root, directory, "tree", base);

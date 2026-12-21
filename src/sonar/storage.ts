@@ -7,7 +7,7 @@ import { issueKeyPattern, revisionPattern, sonarProject } from "./client.ts";
 export const scanId = /^scan-[a-zA-Z0-9]{6}$/;
 export const repairId = /^candidate-[a-f0-9]{64}$/;
 export const gateFile = /^gate-\d{13}-[a-f0-9-]{36}\.json$/;
-const files = new Set(["inspection.json", "decision.json", "candidate.patch", "tirion.json", "verification.json"]);
+const files = new Set(["inspection.json", "decision.json", "omega-failure.json", "candidate.patch", "tirion.json", "verification.json"]);
 export const sha256 = (bytes: string | Buffer) => hash("sha256", bytes);
 
 export function canonicalDir(path: string) {
