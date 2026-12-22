@@ -1,0 +1,53 @@
+{
+  "id": "subagent_a04dd3d1-13aa-45a8-aa9a-f43e78994c58",
+  "planTraceId": "trace_f18b2e19-c9e6-4318-9c90-255d7f897f60",
+  "status": "succeeded",
+  "exitCode": 0,
+  "startedAt": "2026-12-21T19:11:01.071Z",
+  "endedAt": "2026-12-21T19:11:16.581Z",
+  "durationMs": 15510,
+  "command": "tirion.exe",
+  "args": [
+    "--mode",
+    "build",
+    "--access",
+    "workspace",
+    "--prompt",
+    "-",
+    "--format",
+    "result-json",
+    "--prompt-permission-mode",
+    "fail-on-ask",
+    "--no-subagents",
+    "--no-memory-auto-save",
+    "--ephemeral",
+    "--allow-tool",
+    "read_slice",
+    "--allow-tool",
+    "apply_patch",
+    "--max-model-requests",
+    "10",
+    "--timeout",
+    "240"
+  ],
+  "taskSha256": "6429063ec76c75db0941592c2c3b6f5dfccc6e2389c0b303064cedbf5a339ef0",
+  "stdoutSha256": "70800ac4855158f9362ab9b1a64412b8b844959d13023d54b42411d3767845b0",
+  "schemaVersion": 1,
+  "sessionId": "sess_98e4006d4013200b",
+  "turnIds": [
+    "turn-1"
+  ],
+  "modelSteps": 3,
+  "outcome": "completed",
+  "cliExitCode": 0,
+  "exitClassification": "success",
+  "stopReason": "end_turn",
+  "provider": "openai_codex",
+  "model": "gpt-6.3-astra",
+  "tools": {
+    "calls": 2,
+    "successes": 2,
+    "errors": 0,
+    "denials": 0
+  }
+}

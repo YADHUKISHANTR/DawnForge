@@ -1,5 +1,6 @@
 # DawnForge
-Autonomous overnight UI testing, resilience analysis and verified code repair
+
+Autonomous overnight UI testing, network resilience, AI game playtesting, verified code repair and SonarQube Cloud integration.
 
 ## Milestone 1: live Omega smoke test
 
@@ -58,15 +59,15 @@ npm.cmd test                  # both browser suites, no model calls
 
 Both inspection commands run the healthy and deliberately defective booking clients through the same seven conditions. The runner clicks **Reserve places** once per case. Retries come from the application, not the test driver.
 
-| Condition | What happens |
-| --- | --- |
-| `baseline` | Unmodified local POST and confirmation. |
-| `interruption` | Reset the first request before it reaches the server, then allow a retry. |
-| `lost-response` | Verify the first SQLite commit and HTTP 201, drop the reply, then observe the retry. The healthy client reuses its idempotency key; the defective client changes it. |
-| `offline` | Take Chromium offline, submit, reconnect, verify server reachability and check the pending form. |
-| `slow` | Hold the successful API response for 800 ms. A delayed success is not a frozen UI. |
-| `http-500` | Return HTTP 500 without writing; compare both draft fields. |
-| `failed-request` | Abort all attempts before delivery and check that the UI releases the submit button. |
+| Condition        | What happens                                                                                                                                                         |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `baseline`       | Unmodified local POST and confirmation.                                                                                                                              |
+| `interruption`   | Reset the first request before it reaches the server, then allow a retry.                                                                                            |
+| `lost-response`  | Verify the first SQLite commit and HTTP 201, drop the reply, then observe the retry. The healthy client reuses its idempotency key; the defective client changes it. |
+| `offline`        | Take Chromium offline, submit, reconnect, verify server reachability and check the pending form.                                                                     |
+| `slow`           | Hold the successful API response for 800 ms. A delayed success is not a frozen UI.                                                                                   |
+| `http-500`       | Return HTTP 500 without writing; compare both draft fields.                                                                                                          |
+| `failed-request` | Abort all attempts before delivery and check that the UI releases the submit button.                                                                                 |
 
 Each `artifacts/resilience-*/` folder contains `bookings.sqlite`, a UI-compatible `inspection.json`, before/after PNGs and Playwright ZIP traces. `pages` holds per-case UI snapshots, observed attempts, injection details and committed rows. `findings` adds expected and actual outcomes, reproduction steps and evidence filenames. The two-second UI deadline starts after transport settles. Match an intent across retries, not a guest name across cases. A finding does not fail the process; incomplete execution or invalid Omega evidence references do.
 
@@ -139,12 +140,12 @@ npm.cmd run overnight:resume -- overnight-Ab1234
 
 Replace `overnight-Ab1234` with the printed ID, not a directory. To **start a real six-hour run**, use `npm.cmd run overnight` when ready. This is a foreground command: keep the terminal or scheduled job running. Durations are positive whole numbers followed by `s`, `m` or `h`.
 
-| Option | Overnight | Dev | Limits |
-| --- | --- | --- | --- |
-| `--duration` | `6h` | `2m` | `1s`–`24h` of operating time |
-| `--interval` | `30m` | `1m` | `30s`–`24h` between cycle starts |
-| `--max-repairs` | `2` | `1` | `0`–`2` attempted jobs per run |
-| `--max-model-requests` | `128` | `28` | `0`–`500` reserved model requests per run |
+| Option                 | Overnight | Dev  | Limits                                    |
+| ---------------------- | --------- | ---- | ----------------------------------------- |
+| `--duration`           | `6h`      | `2m` | `1s`–`24h` of operating time              |
+| `--interval`           | `30m`     | `1m` | `30s`–`24h` between cycle starts          |
+| `--max-repairs`        | `2`       | `1`  | `0`–`2` attempted jobs per run            |
+| `--max-model-requests` | `128`     | `28` | `0`–`500` reserved model requests per run |
 
 A cycle starts immediately and finishes even if it crosses the duration limit. Cycles do not overlap or accumulate a catch-up backlog. Each cycle makes fresh UI/axe captures and runs the complete booking fault matrix. Omega dispatches the inspections; the host ranks real evidence and groups recurring defects across widths, ports and cycles. A confirmed duplicate booking takes priority over mobile overflow. The existing Omega/Tirion engine creates a detached checkout and independently verifies each repair. Repeated sightings of an attempted target on the same revision do not trigger another delegation. Only a confirmed transient provider failure before any plan was saved can use a remaining repair slot in a later cycle.
 
@@ -194,3 +195,194 @@ node tests/dashboard-capture.ts overnight-Dn4Gk3
 ```
 
 The last two commands are optional: substitute **completed** local IDs that actually exist. Each cross-checks saved summaries, events and inspection evidence and writes five full-page PNGs at each of 1440×960, 768×1024 and 390×844 into a fresh `artifacts/dashboard-*/` folder. They check axe and horizontal overflow, not physical devices or every interaction. Dashboard tests run in temporary clones with fresh local artifacts and no model calls. Clearly marked test-only receipt fixtures exercise the approval gate; Playwright, SQLite, Git, inspection reports and candidate verification run for real. No saved production repair or worktree is required.
+
+## Milestone 7: autonomous AI game playtesting
+
+DawnForge includes Beacon Run, a controlled browser-based game designed to demonstrate autonomous gameplay testing and independently reproducible gameplay defects.
+
+The objective is to collect three energy cells and reach the exit to activate the relay.
+
+```powershell
+npm.cmd run game -- serve
+npm.cmd run game -- local
+npm.cmd run game -- live --actions 16 --requests 16 --timeout-ms 240000
+```
+
+- `serve` starts the playable game for manual interaction.
+- `local` performs deterministic gameplay checks without model requests.
+- `live` runs a bounded autonomous Omega gameplay episode.
+
+Omega receives the player-visible board, score, collected-cell count, game phase and status as text. The model independently selects one of six allowed actions: up, down, left, right, pause or restart.
+
+The host executes the selected action in Chromium and records the resulting visible state, timestamp and Omega tool receipt. The model does not receive hidden game state or source code.
+
+The game verifier checks scoring, restart behavior, paused movement, board integrity, responsive layout and browser errors. Suspected defects are independently reproduced in fresh browser sessions.
+
+Each `artifacts/game-*/` directory contains an inspection record and available screenshot evidence. The inspection distinguishes autonomous findings from deterministic local probes.
+
+### Latest autonomous episode
+
+During the first cycle of `overnight-rmS3PR`, episode `game-RvrpZt` recorded:
+
+- 16 independently selected Omega actions.
+- Three unique energy cells collected.
+- Expected score: 300.
+- Final observed score: 600.
+- Independently verified scoring defect.
+- Final outcome: budget reached; game objective not completed.
+
+The scoring invariant detected the first discrepancy on action 11. Replaying that input prefix in a fresh browser reproduced 400 points instead of 300.
+
+A separate local probe confirmed that restarting retained previously collected cells.
+
+See the [recorded gameplay inspection](evidence/overnight-rmS3PR/game-RvrpZt/inspection.json) and [scoring reproduction screenshot](evidence/overnight-rmS3PR/game-RvrpZt/G1.png).
+
+Coverage is intentionally limited to the bundled Beacon Run game. The implementation is not a general-purpose agent for testing arbitrary online games.
+
+## Milestone 8: SonarQube Cloud integration
+
+DawnForge integrates live SonarQube findings with Omega-driven repair decisions, Tirion implementation, independent candidate verification and protected GitHub pull requests.
+
+The complete workflow, setup requirements and limitations are documented in the [SonarQube integration guide](sonarqube.md).
+
+### Read-only inspection
+
+```powershell
+npm.cmd run sonar -- inspect
+```
+
+This retrieves the configured SonarQube Cloud project's open issues and main analysis status. The inspection records its timestamp, analysis identifier, analyzed revision and quality gate.
+
+No model request is required for inspection. Local evidence is stored in the Git-ignored `.dawnforge-sonar/` directory.
+
+### Scoped repair delegation
+
+```powershell
+npm.cmd run sonar -- propose --issue ISSUE_KEY
+```
+
+Replace `ISSUE_KEY` with a supported open issue from the inspected revision.
+
+The proposal workflow:
+
+1. Validates the issue, target file, analyzed revision and supported repair scope.
+2. Allows Omega to select the authorized repair or defer.
+3. Delegates the selected repair to Tirion in a detached Git worktree.
+4. Independently checks the exact patch, execution receipts, typechecking and regression tests.
+5. Records the locally verified candidate as awaiting quality-gate verification and developer approval.
+
+Unsupported findings remain inspection-only. The model cannot authorize arbitrary files, commands or issue suppression.
+
+The proposal is bounded to one Omega request and at most ten Tirion requests. Live model usage requires configured CLI authentication.
+
+### Pull request quality gate verification
+
+After reviewing a locally verified candidate, a developer can publish the exact patch through a separate branch and pull request.
+
+```powershell
+npm.cmd run sonar -- gate-pr CANDIDATE_ID PR_NUMBER COMMIT_SHA
+```
+
+Replace the three placeholders with the actual candidate identifier, pull request number and candidate commit SHA.
+
+The verifier binds the result to the candidate patch, recorded base revision, pull request head commit, execution receipts and official SonarCloud check. It also checks the required status-check protection on the target branch.
+
+Missing, stale, failed or mismatched checks do not qualify as a passing candidate result.
+
+The standalone branch-analysis verification remains a separate workflow. A passing PR check is not substituted for a missing standalone branch analysis.
+
+A passing quality gate does not automatically approve or merge the candidate. The developer retains control of the final merge.
+
+### Demonstrated SonarQube repair
+
+SonarQube reported `typescript:S7737` in `src/engine.ts`, concerning the default `scenario` parameter.
+
+Omega selected the issue and delegated it to Tirion, which produced a narrow factory-function rewrite. Independent local verification passed, and the official SonarCloud PR check passed on exact candidate commit `51f6dd5`.
+
+The repository's main branch was protected by the required SonarCloud Code Analysis check. The reviewed repair was merged through [PR #8](https://github.com/YADHUKISHANTR/DawnForge/pull/8).
+
+The exact PR verification implementation was subsequently merged through [PR #9](https://github.com/YADHUKISHANTR/DawnForge/pull/9).
+
+Reviewed evidence:
+
+- [Fetched issue](evidence/sonar-m8/inspection.json)
+- [Omega decision](evidence/sonar-m8/decision.json)
+- [Tirion execution receipt](evidence/sonar-m8/tirion.json)
+- [Exact candidate patch](evidence/sonar-m8/candidate.patch)
+- [Independent verification](evidence/sonar-m8/verification.json)
+- [PR quality gate receipt](evidence/sonar-m8/pr-gate.json)
+
+These are historical records of the completed repair demonstration, not instructions to reapply the patch or reuse an old quality gate.
+
+### Overnight integration
+
+The overnight runner supports the additional options:
+
+| Option              | Purpose                                                       |
+| ------------------- | ------------------------------------------------------------- |
+| `--engines all`     | Enable UI, resilience and game inspections.                   |
+| `--game-actions 16` | Limit the autonomous gameplay episode to 16 selected actions. |
+| `--game-timeout 4m` | Set the gameplay deadline.                                    |
+| `--sonar inspect`   | Enable the read-only SonarQube observation.                   |
+
+The SonarQube stage runs during the first cycle. It consumes no model requests or repair slots.
+
+SonarQube repair delegation is a separate bounded CLI workflow; it does not automatically run during overnight inspection.
+
+The game engine attempts one autonomous episode per overnight run when its model budget permits. Subsequent gameplay inspections use deterministic local checks.
+
+Existing checkpoint, repair approval, isolation and budget safeguards remain in place.
+
+## Latest six-hour execution
+
+The recorded Milestone 8 run used:
+
+```powershell
+npm.cmd run overnight -- --duration 365m --interval 45m --engines all --game-actions 16 --game-timeout 4m --max-model-requests 80 --max-repairs 2 --sonar inspect
+```
+
+Run ID: `overnight-rmS3PR`
+
+Tested revision: `f54d15835ccaab06b5b8ec770f2b774912aa8205`
+
+| Metric                        |            Result |
+| ----------------------------- | ----------------: |
+| Operating time                | 6 hours 5 minutes |
+| Completed cycles              |                 9 |
+| UI inspections                |                 9 |
+| Resilience inspections        |                 9 |
+| Gameplay inspections          |                 9 |
+| Total browser inspections     |                27 |
+| Unique findings               |                11 |
+| Verified repair candidates    |                 2 |
+| Execution failures            |                 0 |
+| Recovery events               |                 0 |
+| Separate SonarQube inspection |         Completed |
+
+The run generated verified candidates for duplicate booking and mobile horizontal overflow. Both remained pending developer approval.
+
+The host continued deterministic testing after reaching the internal model-request limit in cycle 6.
+
+SonarQube's saved inspection reported a passing main quality gate, zero open issues and an analyzed revision matching the overnight checkout.
+
+The SonarQube static-analysis result is separate from the runtime and gameplay defects found by DawnForge.
+
+### Review the latest saved run
+
+```powershell
+npm.cmd run overnight:status -- overnight-rmS3PR
+npm.cmd run dashboard
+```
+
+These commands review existing local evidence when the corresponding artifact directories are available.
+
+Public submission evidence:
+
+- [Latest timestamped run log](../runs/overnight-rmS3PR.jsonl)
+- [Latest run summary](evidence/overnight-rmS3PR/summary.json)
+- [SonarQube overnight inspection](evidence/overnight-rmS3PR/sonar-inspection.json)
+- [Latest Morning Report](evidence/DawnForge-Morning-Report-M8.html)
+
+The original six-hour run and separate interruption-recovery demonstration remain available as historical evidence. Their underlying records are not overwritten by the Milestone 8 run.
+
+Complete local artifacts and detached repair worktrees remain private and Git-ignored. Only reviewed submission evidence is published.

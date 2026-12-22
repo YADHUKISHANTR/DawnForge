@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "mode": "sonarqube-pr-quality-gate",
+  "project": "YADHUKISHANTR_DawnForge",
+  "repository": "YADHUKISHANTR/DawnForge",
+  "number": 8,
+  "revision": "51f6dd527ce3f5dbff5dd2506ca4a077bc6e965f",
+  "binding": {
+    "base": "58131d5bcdbab7646a8cf7ed54e3ff3a6b2e7211",
+    "issue": "AaKIcsdkb3UZH4Aweaf6",
+    "patchSha256": "c46b80143c4de4d692f08a44b15be77daf922bea0c719854815f5154cb7466e6",
+    "verifiedAt": "2026-12-21T19:11:45.375Z",
+    "verificationSha256": "055cb94392c58d00682de46974d3c62901b8284f989885a19d8047c250fa7392"
+  },
+  "checkedAt": "2026-12-21T19:45:12.110Z",
+  "approval": "awaiting-developer-approval",
+  "state": "sonarqube-pr-quality-gate-passed",
+  "evidence": {
+    "pull": {
+      "id": 5959087508,
+      "number": 8,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "created_at": "2026-12-21T19:16:33Z",
+      "head": {
+        "ref": "dawnforge-sonar/scenario-default",
+        "sha": "51f6dd527ce3f5dbff5dd2506ca4a077bc6e965f",
+        "repo": {
+          "id": 1501734040,
+          "full_name": "YADHUKISHANTR/DawnForge"
+        }
+      },
+      "base": {
+        "ref": "main",
+        "sha": "58131d5bcdbab7646a8cf7ed54e3ff3a6b2e7211",
+        "repo": {
+          "id": 1501734040,
+          "full_name": "YADHUKISHANTR/DawnForge"
+        }
+      }
+    },
+    "branch": {
+      "name": "main",
+      "commit": {
+        "sha": "58131d5bcdbab7646a8cf7ed54e3ff3a6b2e7211"
+      },
+      "protected": true,
+      "protection": {
+        "enabled": true,
+        "required_status_checks": {
+          "enforcement_level": "everyone",
+          "contexts": [
+            "SonarCloud Code Analysis"
+          ],
+          "checks": [
+            {
+              "context": "SonarCloud Code Analysis",
+              "app_id": 12526
+            }
+          ]
+        }
+      }
+    },
+    "checks": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 157044055543,
+          "name": "SonarCloud Code Analysis",
+          "head_sha": "51f6dd527ce3f5dbff5dd2506ca4a077bc6e965f",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T19:16:41Z",
+          "completed_at": "2026-12-21T19:17:05Z",
+          "app": {
+            "id": 12526,
+            "slug": "sonarqubecloud"
+          },
+          "pull_requests": [
+            {
+              "url": "https://api.github.com/repos/YADHUKISHANTR/DawnForge/pulls/8",
+              "id": 5959087508,
+              "number": 8,
+              "head": {
+                "ref": "dawnforge-sonar/scenario-default",
+                "sha": "51f6dd527ce3f5dbff5dd2506ca4a077bc6e965f",
+                "repo": {
+                  "id": 1501734040,
+                  "url": "https://api.github.com/repos/YADHUKISHANTR/DawnForge"
+                }
+              },
+              "base": {
+                "ref": "main",
+                "sha": "58131d5bcdbab7646a8cf7ed54e3ff3a6b2e7211",
+                "repo": {
+                  "id": 1501734040,
+                  "url": "https://api.github.com/repos/YADHUKISHANTR/DawnForge"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

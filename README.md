@@ -2,110 +2,154 @@
 
 **Better software. Better games. By dawn.**
 
-DawnForge is an autonomous overnight software testing agent
-and AI game playtester powered by Omega and Tirion.
+DawnForge is an autonomous overnight software testing agent and AI game playtester powered by **Omega, Tirion and SonarQube Cloud**.
 
-While developers sleep, DawnForge inspects web applications,
-simulates network failures, autonomously plays browser games,
-detects defects, and generates independently verified repair
-candidates for human approval.
+While developers sleep, DawnForge inspects web applications, simulates network failures, autonomously plays browser games, detects defects and produces independently verified repair candidates for human approval.
 
-By morning, developers receive an evidence-driven report with
-prioritized findings, screenshots, execution traces, and
-verified repair proposals — without automatic merges.
+DawnForge also reads real SonarQube Cloud findings, delegates supported code repairs through Omega to Tirion, and verifies quality gates against exact pull request commits.
 
-- **UI Inspection:** Playwright and axe detect accessibility
-  violations, broken links, runtime errors, and responsive
-  layout defects across multiple viewport sizes.
+By morning, developers receive an evidence-driven report with prioritized findings, screenshots, execution traces and verified repair proposals — without automatic merges.
 
-- **Network Resilience Testing:** Simulates seven network
-  conditions and independently verifies database integrity
-  using SQLite.
+## Features
 
-- **Autonomous AI Game Playtester:** Omega observes the
-  visible game state and independently chooses its next move
-  in Beacon Run. Gameplay defects are reproduced through
-  independent browser replays.
-
-- **Verified Code Repair:** Tirion generates targeted patches
-  in isolated Git worktrees. DawnForge independently verifies
-  candidates before requesting developer approval.
-
-- **Overnight Execution:** Unattended scheduled testing with
-  persistent checkpoints, crash recovery, finding deduplication,
-  and controlled AI request budgets.
-
-- **Morning Report:** An accessible dashboard presents findings,
-  screenshots, verified repair candidates, execution history,
-  and downloadable HTML reports.
+- **UI Inspection:** Playwright and axe detect accessibility violations, broken links, runtime errors and responsive layout defects across multiple viewport sizes.
+- **Network Resilience Testing:** Simulates seven network conditions and independently verifies database integrity using SQLite.
+- **Autonomous AI Game Playtester:** Omega observes the visible game state and independently chooses its next move in Beacon Run. Gameplay defects are reproduced through independent browser replays.
+- **Verified Code Repair:** Omega plans supported repairs and delegates implementation to Tirion in isolated Git worktrees. DawnForge independently verifies candidates before requesting developer approval.
+- **SonarQube Integration:** Reads live code-quality findings, supports scoped Omega-to-Tirion repair delegation and verifies passing quality gates on exact pull request commits.
+- **Overnight Execution:** Unattended scheduled testing with persistent checkpoints, crash recovery, finding deduplication and controlled AI request budgets.
+- **Morning Report:** A local dashboard presents prioritized findings, screenshots, repair candidates, execution history, SonarQube evidence and downloadable HTML reports.
 
 ## Demo video
 
-[Watch DawnForge in action](https://youtu.be/8tZh5EweYEg)
+[Watch the original DawnForge demonstration](https://youtu.be/8tZh5EweYEg)
 
-## Code quality
+The original demonstration predates the completed Milestone 8 integration.
 
-[View DawnForge on SonarQube Cloud](https://sonarcloud.io/dashboard?id=YADHUKISHANTR_DawnForge)
+## Latest results
 
-SonarQube Cloud is used for static code analysis,
-reliability and security checks throughout development. Milestone 8 adds an
-opt-in [SonarQube inspection and candidate verification workflow](docs/sonarqube.md).
-It was not part of the published six-hour run.
+The upgraded DawnForge completed a genuine six-hour unattended run on December 22, 2026, at revision `f54d158`.
 
-## AI tools used
+| Metric                                   |   Recorded result |
+| ---------------------------------------- | ----------------: |
+| Operating time                           | 6 hours 5 minutes |
+| Completed cycles                         |                 9 |
+| Completed inspections                    |                27 |
+| Unique findings                          |                11 |
+| Critical findings                        |                 2 |
+| Serious findings                         |                 6 |
+| Moderate findings                        |                 3 |
+| Independently verified repair candidates |                 2 |
+| Execution failures                       |                 0 |
+| Recovery events                          |                 0 |
+| SonarQube overnight inspection           |         Completed |
+| SonarQube main quality gate              |            Passed |
+| Open SonarQube issues at inspection time |                 0 |
 
-- **Tirion:** Primary development and automated repair worker.
-- **Omega:** Agent orchestration, autonomous testing and gameplay.
-- **ChatGPT:** Project planning, development guidance and documentation.
-- **Google Gemini:** Three-second logo animation for the demo video.
-
-## Architecture
-
-| Component           | Role                                                                                                                                                                                                                                                                 |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Omega**           | The model-facing orchestrator. DawnForge uses the Omega CLI and SDK to select allowlisted inspection or game tools, interpret observations, scope repair plans, and dispatch a Tirion repair task.                                                                   |
-| **Tirion**          | The coding worker. It uses its own configured model to edit one allowlisted file in a detached Git worktree. It does not verify, approve, or apply the patch to the original checkout.                                                                               |
-| **Playwright**      | The browser executor and verifier. It drives headless Chromium, injects controlled booking failures, records screenshots and traces, and repeats checks independently of the model and coding worker.                                                                |
-| **SQLite**          | The booking source of truth: persisted rows distinguish a lost reply from a lost write or duplicate booking. A separate SQLite lock coordinates ownership of an overnight run; the JSON checkpoint records progress.                                                 |
-| **SonarQube Cloud** | Opt-in read-only Cloud API integration. Omega can select a supported finding for a detached Tirion repair. Independent local checks and a gate for the exact analyzed candidate commit remain separate from developer approval. |
+The 27 inspections comprise nine UI, nine resilience and nine gameplay inspections. A separate read-only SonarQube inspection was completed during the first cycle.
 
 ## Submission evidence
 
-| Execution evidence            | Timestamped log                                          | Run summary                                            |
-| ----------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
-| Six-hour unattended execution | [Event log](runs/overnight-d9s6oE.jsonl)                 | [Summary](docs/evidence/overnight-d9s6oE/summary.json) |
-| Interruption and recovery     | [Event log](docs/evidence/overnight-gqThqy/events.jsonl) | [Summary](docs/evidence/overnight-gqThqy/summary.json) |
+| Evidence                                       | Timestamped log                                          | Run summary                                            |
+| ---------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| Latest six-hour run with SonarQube integration | [Event log](runs/overnight-rmS3PR.jsonl)                 | [Summary](docs/evidence/overnight-rmS3PR/summary.json) |
+| Interruption and recovery demonstration        | [Event log](docs/evidence/overnight-gqThqy/events.jsonl) | [Summary](docs/evidence/overnight-gqThqy/summary.json) |
+| Original six-hour run (historical)             | [Event log](runs/overnight-d9s6oE.jsonl)                 | [Summary](docs/evidence/overnight-d9s6oE/summary.json) |
 
-### Six-hour overnight run
+### Morning reports
 
-`overnight-d9s6oE` ran at revision `9436589` and recorded **6 hours 5 minutes** of operating time. It finished as `completed-with-errors`: a model response in cycle 3 was rejected, but the resilience inspection still completed.
+- **[Latest Morning Report — Milestone 8](docs/evidence/DawnForge-Morning-Report-M8.html)**
+- [Original Morning Report](docs/evidence/DawnForge-Morning-Report.html)
 
-| Metric                                                     |              Recorded result |
-| ---------------------------------------------------------- | ---------------------------: |
-| Completed cycles                                           |                            9 |
-| Completed inspections                                      | 27 (9 UI, 9 booking, 9 game) |
-| Unique findings after deduplication                        |                           11 |
-| Independently verified repair candidates awaiting approval |                            2 |
-| Model-response failures                                    |                            1 |
-| Recovery events                                            |                            0 |
+Download the HTML files and open them in a browser for the formatted reports.
 
-The two candidates address duplicate bookings after a lost response (`repair-duplicate-WeD6ap`) and mobile overflow on the walk page (`repair-overflow-mdJDEP`). Both have passing verification receipts. Neither was approved or applied. The saved run is indexed by `artifacts/overnight-d9s6oE/summary.json`, with the underlying `checkpoint.json` and `events.jsonl` in the same directory.
+## SonarQube Cloud integration
 
-### Autonomous gameplay and independent replay
+[View DawnForge on SonarQube Cloud](https://sonarcloud.io/project/overview?id=YADHUKISHANTR_DawnForge)
 
-In cycle 1, `game-PsR9uz` recorded **16 model-selected actions**, each with an Omega tool receipt. The agent collected **all 3 energy cells**. Revisiting an already collected cell awarded extra points: the score at the end of the episode was **500 instead of 300**. The agent hit its action and request budget while the game was still in `Playing`; it did **not** reach the exit or finish the game.
+Milestone 8 connects live SonarQube findings to a bounded and independently verified repair workflow.
 
-The host's scoring invariant first flagged the defect on action 12. An independent deterministic replay of that 12-input prefix reproduced **400 instead of 300**. That earlier score is the reproduction checkpoint, not the final score of the 16-action episode. A separate restart defect came from a scripted local probe, not the autonomous episode. See `artifacts/game-PsR9uz/inspection.json`, `beacon.png` for the final state, and `G1.png` for the scoring reproduction. The scoring finding is not one of the overnight run's two verified repair candidates.
+1. DawnForge retrieves open issues through the SonarQube Cloud API.
+2. Omega reviews supported findings and chooses whether to delegate a repair.
+3. Tirion implements the selected repair in an isolated Git worktree.
+4. DawnForge independently verifies the exact candidate patch and execution receipts.
+5. A developer reviews the candidate and publishes it through a pull request.
+6. DawnForge verifies the official SonarCloud check against the exact candidate commit.
+7. GitHub branch protection requires the SonarCloud check to pass before merging.
 
-### Separate interruption-recovery demonstration
+The final merge remains under developer control.
 
-The recovery demonstration, `overnight-gqThqy`, was deliberately
-interrupted during a resilience inspection.
+### Demonstrated live repair
 
-After restarting, DawnForge restored its saved checkpoint,
-preserved the completed UI inspection, retried the incomplete
-inspection, and completed the remaining stages without
-repeating completed work.
+SonarQube reported `typescript:S7737` in `src/engine.ts`, concerning an object literal used as the default value for the `scenario` parameter.
+
+Omega selected the issue and delegated it to Tirion. Tirion generated a targeted patch that replaced the default object literal with a factory function.
+
+The patch passed independent local verification and the official SonarCloud quality gate on the exact candidate commit `51f6dd5`.
+
+- [SonarQube inspection](docs/evidence/sonar-m8/inspection.json)
+- [Omega decision](docs/evidence/sonar-m8/decision.json)
+- [Tirion execution receipt](docs/evidence/sonar-m8/tirion.json)
+- [Candidate patch](docs/evidence/sonar-m8/candidate.patch)
+- [Independent verification](docs/evidence/sonar-m8/verification.json)
+- [Exact PR quality gate verification](docs/evidence/sonar-m8/pr-gate.json)
+- [Verified and merged repair — PR #8](https://github.com/YADHUKISHANTR/DawnForge/pull/8)
+- [PR verification implementation — PR #9](https://github.com/YADHUKISHANTR/DawnForge/pull/9)
+
+The repaired issue was no longer open in the subsequent main-branch inspection. The protected main branch requires the official SonarCloud Code Analysis check.
+
+This live repair demonstration occurred separately, before the latest overnight run. The overnight SonarQube stage is read-only: it records the project's quality gate and open issues without consuming model requests or repair slots.
+
+See the [SonarQube integration guide](docs/sonarqube.md) for supported repair scope, verification requirements and CLI commands.
+
+## Latest six-hour overnight run
+
+Run `overnight-rmS3PR` completed successfully with no execution failures.
+
+Two independently verified repair candidates were generated:
+
+- Duplicate booking after a lost network response (`repair-duplicate-IAyq9M`).
+- Mobile horizontal overflow (`repair-overflow-Ds54OV`).
+
+Neither candidate was automatically approved or applied.
+
+DawnForge used Omega for live inspection and gameplay decisions and continued deterministic inspections after reaching its internal model budget. This allows scheduled testing to continue without uncontrolled model spending.
+
+The [saved SonarQube inspection](docs/evidence/overnight-rmS3PR/sonar-inspection.json) confirms that the analyzed revision matched the overnight revision, its main quality gate passed and no open issues were returned.
+
+The SonarQube result concerns static code analysis; the 11 runtime and gameplay findings are separate.
+
+## Autonomous gameplay and independent replay
+
+During the first cycle of the latest run, `game-RvrpZt` recorded 16 model-selected actions with individual Omega tool receipts.
+
+The agent collected all three energy cells and exposed a scoring defect: revisiting an already collected energy cell awarded extra points.
+
+| Gameplay metric               | Result                   |
+| ----------------------------- | ------------------------ |
+| Model-selected actions        | 16                       |
+| Unique energy cells collected | 3/3                      |
+| Expected score                | 300                      |
+| Final observed score          | 600                      |
+| Scoring defect                | Independently reproduced |
+| Episode outcome               | Budget reached           |
+
+The scoring invariant first detected the defect on action 11. An independent deterministic replay reproduced a score of 400 instead of 300 at that checkpoint.
+
+The autonomous episode did not reach the exit before its action budget expired. A separate restart defect was detected through a scripted local probe.
+
+- [Complete gameplay inspection and action receipts](docs/evidence/overnight-rmS3PR/game-RvrpZt/inspection.json)
+- [Final autonomous game state](docs/evidence/overnight-rmS3PR/game-RvrpZt/beacon.png)
+- [Scoring defect reproduction](docs/evidence/overnight-rmS3PR/game-RvrpZt/G1.png)
+- [Restart defect reproduction](docs/evidence/overnight-rmS3PR/game-RvrpZt/G2.png)
+
+The remaining eight overnight gameplay inspections used deterministic local checks. The scoring defect was not one of the two overnight repair candidates.
+
+## Separate interruption-recovery demonstration
+
+Run `overnight-gqThqy` was deliberately interrupted during a resilience inspection.
+
+After restarting, DawnForge restored its saved checkpoint, preserved the completed UI inspection, retried the incomplete inspection and completed the remaining stages.
 
 | Metric                | Recorded result |
 | --------------------- | --------------: |
@@ -117,22 +161,36 @@ repeating completed work.
 | Operating time        |  64.302 seconds |
 | Downtime              | 106.247 seconds |
 
-This demonstrates checkpoint-based crash recovery separately
-from the six-hour overnight run, `overnight-d9s6oE`.
+This demonstrates checkpoint-based crash recovery separately from both six-hour overnight runs.
 
-**Evidence availability:** The reviewed timestamped execution
-logs and run summaries are included in the repository under
-[docs/evidence](docs/evidence/).
+## Historical execution
 
-The original `artifacts/` directory remains Git-ignored.
-Historical screenshots, browser traces and detached repair
-worktrees are retained locally. A fresh clone can reproduce
-the local demonstrations but will not contain the historical
-dashboard results.
+The original six-hour run, `overnight-d9s6oE`, operated for six hours and five minutes at revision `9436589`.
+
+It completed nine cycles and 27 inspections, identified 11 unique findings and generated two independently verified repair candidates. It finished as `completed-with-errors` following one rejected model response.
+
+The original autonomous gameplay episode collected three energy cells and recorded a final score of 500 instead of 300.
+
+This run predates Milestone 8. Its original logs, summary and Morning Report are preserved for transparency.
+
+## Architecture
+
+| Component           | Role                                                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Omega               | Agent orchestration, allowlisted tool selection, gameplay decisions and scoped repair delegation.                      |
+| Tirion              | Coding worker that implements supported repairs in detached Git worktrees.                                             |
+| Playwright and axe  | Browser inspection, accessibility checks, controlled fault injection, gameplay execution and independent verification. |
+| SQLite              | Independent booking integrity verification and overnight run ownership coordination.                                   |
+| SonarQube Cloud     | Live static-analysis findings and code-quality gates.                                                                  |
+| GitHub              | Protected pull request workflow requiring the official SonarCloud check before merging.                                |
+| DawnForge scheduler | Scheduled execution, persistent checkpoints, request budgets, deduplicated findings and recovery.                      |
+| Dashboard           | Local evidence review, repair approval and Morning Report export.                                                      |
 
 ## Quick start
 
-Run from the repository root. You need **Node.js 22.18 or later**, npm, Git, and Playwright's Chromium headless shell. The examples use Windows PowerShell (`npm` and `npx` replace `npm.cmd` and `npx.cmd` in a POSIX shell).
+Run from the repository root. Requirements: Node.js 22.18 or later, npm, Git and Playwright's Chromium headless shell.
+
+The examples use Windows PowerShell. Replace `npm.cmd` and `npx.cmd` with `npm` and `npx` in a POSIX shell.
 
 ```powershell
 npm.cmd ci
@@ -142,41 +200,134 @@ npm.cmd run game -- local
 npm.cmd run dashboard
 ```
 
-These commands do not call a model. Open the **full private dashboard link** printed in the terminal; do not share it. The dashboard can review saved overnight and game evidence, and its **Local scans · no models** preset can populate a new run. To play Beacon Run manually, use `npm.cmd run game -- serve` or open the playable board from the Game Playtester tab. For a model-free crawl of an authorized loopback app, use `npm.cmd run scan -- <loopback-url>`.
+These commands do not call a model.
 
-### Authentication for optional live features
+Open the full private dashboard link printed in the terminal. Do not share this link.
 
-Install the Omega CLI (`@future-agi/omega`, tested with `1.5.0`) on `PATH`. Run `omega.cmd auth status` and use `omega.cmd setup` if OpenAI is not connected. No `.env` is required; keep credentials in the CLIs, not in the repository. For live repairs, install Tirion and sign in with its configured provider before launching DawnForge. The Windows overnight runner expects standard CLI install locations; see the [technical guide](docs/technical-guide.md).
+The dashboard supports local testing presets without model requests.
 
-- `npm.cmd run smoke` checks the live Omega connection; `npm.cmd run inspect` runs the built-in UI inspection with Omega analysis.
-- `npm.cmd run game -- live --actions 16 --requests 16 --timeout-ms 240000` starts a new autonomous episode. This sets the saved episode's limits, not its moves or outcome.
-- `npm.cmd run overnight:status -- overnight-d9s6oE` reads the saved completed run when its artifacts are present. Live run and resume commands are in the technical guide. Live commands can send data to configured providers and consume quota.
+To play Beacon Run manually:
 
-## Game Playtester: what it can and cannot do
+```powershell
+npm.cmd run game -- serve
+```
 
-The player sees a text representation of the rendered board, cell count, score, and game phase—not screenshots, hidden game state, or source code. It can choose only one of six actions per observation: up, down, left, right, pause, or restart. The model does not generate arbitrary inputs or choose a target URL. The host enforces action, request, and time limits; it does not substitute a scripted move when a model response fails.
+To inspect an authorized loopback application without models:
 
-Deterministic local probes and independent replay are separate from model play. They check the scoring and reset rules, paused movement, board state, layout, and browser errors. `game -- local` records no model-selected actions. Coverage is limited to the built-in Beacon Run demo in Chromium; the application is not a general game-playing agent, and an episode can end without completing the objective.
+```powershell
+npm.cmd run scan -- <loopback-url>
+```
+
+### Authentication for live features
+
+Install the Omega CLI (`@future-agi/omega`, tested with `1.5.0`) on `PATH`.
+
+```powershell
+omega.cmd auth status
+omega.cmd setup
+```
+
+Use setup if the model provider is not connected. For live repairs, install Tirion and sign in with its configured provider.
+
+No `.env` file is required for the demonstrated configuration. Keep credentials in the CLIs or authorized process environment, not in the repository.
+
+```powershell
+npm.cmd run smoke
+npm.cmd run inspect
+```
+
+### Autonomous gameplay
+
+```powershell
+npm.cmd run game -- live --actions 16 --requests 16 --timeout-ms 240000
+```
+
+### Six-hour overnight execution
+
+The following command matches the latest recorded overnight configuration:
+
+```powershell
+npm.cmd run overnight -- --duration 365m --interval 45m --engines all --game-actions 16 --game-timeout 4m --max-model-requests 80 --max-repairs 2 --sonar inspect
+```
+
+Live commands may consume model-provider allowance.
+
+### SonarQube inspection
+
+```powershell
+npm.cmd run sonar -- inspect
+```
+
+This read-only command queries SonarQube Cloud and does not require model requests. See [docs/sonarqube.md](docs/sonarqube.md) for the separate proposal and PR verification workflow.
+
+### Resume or inspect saved execution
+
+```powershell
+npm.cmd run overnight:status -- overnight-rmS3PR
+```
+
+For an interrupted run, follow the resume procedure in the [technical guide](docs/technical-guide.md).
+
+Historical status commands require the corresponding local artifacts.
+
+## Game Playtester: scope and limitations
+
+Omega receives a text representation of the rendered board, cell count, score and game phase — not hidden game state or source code.
+
+It chooses from six allowed actions: up, down, left, right, pause or restart. The host enforces action, request and time limits.
+
+Deterministic probes and independent replays are separate from autonomous model decisions. They verify scoring, restart behavior, paused movement, board state, responsive layout and browser errors.
+
+Coverage is currently limited to the built-in Beacon Run browser game. DawnForge is not a universal game-playing or arbitrary online-game testing agent.
 
 ## Verified repair and human approval
 
-1. **Bind the plan to evidence.** DawnForge validates the finding and allowed target before Omega delegates to Tirion. The supported targets are the Daybreak distance strip, the booking retry bug, and Beacon Run scoring.
-2. **Isolate and verify the edit.** Tirion edits a single file in a detached worktree. DawnForge's own verifier replays the relevant browser checks with fresh evidence and checks unrelated controls. For example, booking verification requires the retry to reuse its key and leave exactly one committed booking per intent; overflow verification measures visible content at the mobile viewport.
-3. **Require an explicit decision.** A passing receipt puts the candidate in **awaiting approval**, not in the original checkout. Review the diff, evidence, and patch SHA-256. The dashboard requires confirmation with a current, patch-bound review token; the CLI requires `--approve` with the exact reviewed digest. A read-only preflight such as `npm.cmd run repair -- check artifacts/repair-duplicate-WeD6ap` does not apply or re-run the repair.
+DawnForge binds repair plans to supported findings and source evidence.
 
-Before applying, the gate rechecks the branch and base revision, source evidence, verification and delegation receipts, the exact worktree diff, and the unchanged target file. It refuses stale or changed candidates. An explicit apply writes only an **unstaged** edit and records approval and application separately. DawnForge does not commit, merge, or push it. Keep the demonstration checkout and both detached worktrees intact until filming is complete.
+Tirion edits an allowlisted file in an isolated Git worktree. An independent verifier checks the resulting patch against relevant browser or regression checks.
 
-## Tests, limitations, and security boundaries
+A passing verification receipt does not automatically apply a patch. Candidates remain subject to an explicit developer decision.
+
+The application checks the base revision, source evidence, patch hash, execution receipts and target file before allowing supported repair application.
+
+For SonarQube candidates, the Cloud or PR quality gate is separately verified. A passing gate is not equivalent to developer approval.
+
+DawnForge does not automatically commit, push or merge code.
+
+## Tests and security boundaries
 
 ```powershell
 npm.cmd run typecheck
 npm.cmd test
 ```
 
-The test suite needs Git and the Chromium installation above. It exercises browser inspection, booking resilience, model-reply validation, repair gates, checkpoint recovery, the dashboard, and game replay without live model calls. The bundled defects are intentional; test fixtures keep their edits separate from the demonstration checkout.
+The test suite covers browser inspection, network resilience, model-response validation, repair gates, checkpoint recovery, dashboard behavior, game replay and SonarQube integration.
 
-- **Coverage:** The link crawler supports only loopback HTTP(S), follows rendered same-origin links with GET/HEAD, and caps URL discovery. It does not submit arbitrary forms or exhaustively test interactive states. Chromium viewport sizes are not physical devices. Booking fault injection runs only against the bundled demo with synthetic data.
-- **Recovery:** Checkpoints preserve completed evidence and saved budgets. On the original branch and revision, resume can adopt finished work or retry an incomplete inspection within its limits; it does not automatically replay an uncertain repair or resume mid-game from a saved move. A development run, live or local-only, is not evidence of a six-hour run.
-- **Trust and privacy:** Use trusted, authorized local apps and artifacts. The dashboard is loopback-only and single-user; its private session link is not a hosted authentication system. The detached worktree and Tirion tool allowlist limit the intended edit, not the risk of running untrusted repositories. Live modes send scoped observations or source to configured model providers. Keep login state, links, screenshots, traces, databases, worktrees, and reports private unless reviewed for release.
+- **Coverage:** Website crawling is limited to authorized loopback HTTP(S) targets. Network fault injection runs against the bundled demonstration application with synthetic data.
+- **Recovery:** Saved checkpoints preserve completed evidence and budgets. An interrupted inspection can be retried within its limits; uncertain repairs are not automatically repeated.
+- **Budget controls:** Model-request limits, bounded gameplay episodes and repair limits prevent uncontrolled autonomous execution.
+- **Privacy:** The dashboard is loopback-only and single-user. Private session links, credentials and unreviewed artifacts must not be published.
+- **Repair isolation:** Detached worktrees and allowlisted edits restrict repair scope but are not a sandbox for untrusted repositories.
 
-The [technical guide](docs/technical-guide.md) preserves the original milestone documentation, including the booking scenario matrix, repair CLI, overnight configuration and recovery procedures, and dashboard evidence details.
+Reviewed evidence is published under [docs/evidence](docs/evidence/) and [runs](runs/).
+
+The complete `artifacts/` and `.dawnforge-sonar/` directories are Git-ignored. A fresh clone can reproduce the demonstrations, but it will not automatically contain the historical dashboard state.
+
+## AI tools used
+
+- **Tirion:** Primary development and automated repair worker.
+- **Omega:** Agent orchestration, autonomous testing, gameplay and SonarQube repair delegation.
+- **ChatGPT:** Project planning, development guidance and documentation.
+- **Google Gemini:** Three-second logo animation for the demo video.
+
+## Documentation
+
+- [Technical guide](docs/technical-guide.md)
+- [SonarQube Cloud integration](docs/sonarqube.md)
+- [Submission evidence](docs/evidence/)
+
+## License
+
+DawnForge is released under the [MIT License](LICENSE).
+
+Built for the WeMakeDevs Night Shift Hackathon.

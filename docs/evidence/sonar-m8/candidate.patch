@@ -1,0 +1,15 @@
+diff --git a/src/engine.ts b/src/engine.ts
+index c4c0f48d2cd29bb86c2e7209b15a81d4f5e74706..ed62e12ec488fbae3601fe642f47b04f032c51eb 100644
+--- a/src/engine.ts
++++ b/src/engine.ts
+@@ -62,7 +62,9 @@ function brokenLink(target: Visit, href: string, selector: string): Issue | unde
+   };
+ }
+ 
+-export async function inspectSite(input: string, outputRoot = "artifacts", scenario: NetworkScenario = { name: "baseline" },
++function defaultInspectionScenario(): NetworkScenario { return { name: "baseline" }; }
++
++export async function inspectSite(input: string, outputRoot = "artifacts", scenario: NetworkScenario = defaultInspectionScenario(),
+                                   onDirectory?: (directory: string) => void) {
+   const start = localTarget(input);
+   const startedAt = now();
