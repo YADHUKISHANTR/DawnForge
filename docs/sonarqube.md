@@ -98,6 +98,7 @@ Milestone 4 apply command or dashboard action can apply a SonarQube proposal.
    cases. The dashboard displays recent recorded checks (up to 15 minutes, only
    while the local ref still matches). Recheck immediately before review; the
    dashboard snapshot is never merge authorization.
+
 4. A green exact-commit result still says **awaiting developer approval**. Review
    the PR and verify that the PR check is green on its latest commit. Do not merge
    on a main-branch badge, the dashboard's cached result, or a manual override.
@@ -164,3 +165,16 @@ opted-in runs. Older or opted-out runs say no SonarQube stage was recorded.
 The integration uses these documented v1 contracts, including the deprecated
 quality-gate endpoint. If Cloud retires or changes a contract, the client fails
 closed rather than substituting a project or main gate.
+
+## Generated report duplication scope
+
+The two exported Morning Reports share the same generated HTML template.
+
+SonarQube Cloud's duplication exclusions (`sonar.cpd.exclusions`) are limited to:
+
+- `docs/evidence/DawnForge-Morning-Report.html`
+- `docs/evidence/DawnForge-Morning-Report-M8.html`
+
+Both reports remain published and subject to other applicable analysis checks.
+Application source files remain subject to duplication detection, and
+the quality gate's 3% duplication threshold is unchanged.
