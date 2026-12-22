@@ -1,0 +1,14 @@
+{
+  "project": "YADHUKISHANTR_DawnForge",
+  "source": "https://sonarcloud.io",
+  "fetchedAt": "2026-12-21T20:11:34.207Z",
+  "analysis": {
+    "id": "cb8b849a-7b87-4a7a-80db-5e901c850ef3",
+    "date": "2026-12-21T20:03:58.000Z",
+    "revision": "f54d15835ccaab06b5b8ec770f2b774912aa8205"
+  },
+  "mainGate": "OK",
+  "total": 0,
+  "truncated": false,
+  "issues": []
+}

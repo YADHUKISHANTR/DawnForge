@@ -1,0 +1,33 @@
+{
+  "base": "58131d5bcdbab7646a8cf7ed54e3ff3a6b2e7211",
+  "issue": "AaKIcsdkb3UZH4Aweaf6",
+  "file": "src/engine.ts",
+  "patchSha256": "c46b80143c4de4d692f08a44b15be77daf922bea0c719854815f5154cb7466e6",
+  "workerId": "subagent_a04dd3d1-13aa-45a8-aa9a-f43e78994c58",
+  "traceId": "trace_f18b2e19-c9e6-4318-9c90-255d7f897f60",
+  "callId": "5dbe84a2-0cfa-4172-b46c-86802f201368",
+  "tool": "delegate_sonar_issue_1",
+  "receipts": {
+    "inspection.json": "140c21c7e92ecb28a70bc6cd24a5c60723acd74a429f2f55e4613624829ba015",
+    "decision.json": "0998ddbc0715027028bb659deed556545cb7712d7d6fdc78ce233c03db204bba",
+    "tirion.json": "ae2cb44da60d5096a052855b42159804feffe003c041b36c72762fce873731bf"
+  },
+  "startedAt": "2026-12-21T19:11:17.097Z",
+  "finishedAt": "2026-12-21T19:11:45.375Z",
+  "checks": [
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "stdoutSha256": "8eb7864b7363458c5e5a686ec0290df9654d060b165ea13a03d7377842cecad0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "passed": true,
+  "status": "local-verification-passed"
+}

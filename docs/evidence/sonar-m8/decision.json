@@ -1,0 +1,9 @@
+{
+  "traceId": "trace_f18b2e19-c9e6-4318-9c90-255d7f897f60",
+  "callId": "5dbe84a2-0cfa-4172-b46c-86802f201368",
+  "tool": "delegate_sonar_issue_1",
+  "base": "58131d5bcdbab7646a8cf7ed54e3ff3a6b2e7211",
+  "outcome": "delegated",
+  "issue": "AaKIcsdkb3UZH4Aweaf6",
+  "workerId": "subagent_a04dd3d1-13aa-45a8-aa9a-f43e78994c58"
+}

@@ -1,0 +1,2293 @@
+{
+  "id": "overnight-rmS3PR",
+  "head": "f54d15835ccaab06b5b8ec770f2b774912aa8205",
+  "branch": "main",
+  "status": "completed",
+  "options": {
+    "durationMs": 21900000,
+    "intervalMs": 2700000,
+    "maxRepairs": 2,
+    "maxModelRequests": 80,
+    "engines": [
+      "ui",
+      "resilience",
+      "game"
+    ],
+    "gameActions": 16,
+    "gameTimeoutMs": 240000,
+    "sonar": "inspect"
+  },
+  "startedAt": "2026-12-21T20:08:24.046Z",
+  "updatedAt": "2026-12-22T02:13:26.851Z",
+  "elapsedMs": 21900948,
+  "downtimeMs": 1857,
+  "reservedRequests": 78,
+  "cooldownUntilMs": 0,
+  "completedCycles": 9,
+  "inspectionsCompleted": 27,
+  "uniqueFindings": 11,
+  "recurringFindings": 11,
+  "findings": [
+    {
+      "key": "a1e6c3b8866de537efd8f064c3b5e5c59720aab88a0969c9d76864624e9c3afc",
+      "kind": "duplicate-submission",
+      "severity": "critical",
+      "page": "/book",
+      "selector": "#confirmation",
+      "scenario": "lost-response",
+      "profile": "defective",
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-Re95Ed/inspection.json",
+          "screenshot": "artifacts/resilience-Re95Ed/lost-response-defective.png",
+          "trace": "artifacts/resilience-Re95Ed/lost-response-defective.zip"
+        },
+        {
+          "cycle": 2,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-OCltO2/inspection.json",
+          "screenshot": "artifacts/resilience-OCltO2/lost-response-defective.png",
+          "trace": "artifacts/resilience-OCltO2/lost-response-defective.zip"
+        },
+        {
+          "cycle": 3,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-mXsRsp/inspection.json",
+          "screenshot": "artifacts/resilience-mXsRsp/lost-response-defective.png",
+          "trace": "artifacts/resilience-mXsRsp/lost-response-defective.zip"
+        },
+        {
+          "cycle": 4,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-kAzp4c/inspection.json",
+          "screenshot": "artifacts/resilience-kAzp4c/lost-response-defective.png",
+          "trace": "artifacts/resilience-kAzp4c/lost-response-defective.zip"
+        },
+        {
+          "cycle": 5,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-TRzChq/inspection.json",
+          "screenshot": "artifacts/resilience-TRzChq/lost-response-defective.png",
+          "trace": "artifacts/resilience-TRzChq/lost-response-defective.zip"
+        },
+        {
+          "cycle": 6,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-4eESxC/inspection.json",
+          "screenshot": "artifacts/resilience-4eESxC/lost-response-defective.png",
+          "trace": "artifacts/resilience-4eESxC/lost-response-defective.zip"
+        },
+        {
+          "cycle": 7,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-4JERcJ/inspection.json",
+          "screenshot": "artifacts/resilience-4JERcJ/lost-response-defective.png",
+          "trace": "artifacts/resilience-4JERcJ/lost-response-defective.zip"
+        },
+        {
+          "cycle": 8,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-sAW2xx/inspection.json",
+          "screenshot": "artifacts/resilience-sAW2xx/lost-response-defective.png",
+          "trace": "artifacts/resilience-sAW2xx/lost-response-defective.zip"
+        },
+        {
+          "cycle": 9,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-k0MLX1/inspection.json",
+          "screenshot": "artifacts/resilience-k0MLX1/lost-response-defective.png",
+          "trace": "artifacts/resilience-k0MLX1/lost-response-defective.zip"
+        }
+      ]
+    },
+    {
+      "key": "b7f496e2c4d5a9bcd4d6285b481e68ac834703fdd07ff112652e29d798242760",
+      "kind": "accessibility",
+      "severity": "critical",
+      "page": "/walks",
+      "selector": "#ridge",
+      "rule": "image-alt",
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-desktop.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-tablet.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-mobile.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-desktop.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-tablet.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-mobile.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-desktop.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-tablet.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-mobile.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-desktop.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-tablet.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-mobile.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-desktop.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-tablet.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-mobile.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-desktop.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-tablet.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-mobile.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-desktop.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-tablet.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-mobile.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-desktop.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-tablet.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-mobile.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-desktop.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F7",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-tablet.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F12",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-mobile.png"
+        }
+      ]
+    },
+    {
+      "key": "194dd3a481806bdf9ced4e30e99a601b72180f855f34a5f1fbc8d9223251a15f",
+      "kind": "game-restart",
+      "severity": "serious",
+      "page": "/beacon/",
+      "selector": null,
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-RvrpZt/inspection.json",
+          "screenshot": "artifacts/game-RvrpZt/G2.png"
+        },
+        {
+          "cycle": 2,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-Zy4nKc/inspection.json",
+          "screenshot": "artifacts/game-Zy4nKc/G2.png"
+        },
+        {
+          "cycle": 3,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-iPNbnW/inspection.json",
+          "screenshot": "artifacts/game-iPNbnW/G2.png"
+        },
+        {
+          "cycle": 4,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-SOkCVl/inspection.json",
+          "screenshot": "artifacts/game-SOkCVl/G2.png"
+        },
+        {
+          "cycle": 5,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-qQeTdg/inspection.json",
+          "screenshot": "artifacts/game-qQeTdg/G2.png"
+        },
+        {
+          "cycle": 6,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-7gwDpA/inspection.json",
+          "screenshot": "artifacts/game-7gwDpA/G2.png"
+        },
+        {
+          "cycle": 7,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-dYLZVI/inspection.json",
+          "screenshot": "artifacts/game-dYLZVI/G2.png"
+        },
+        {
+          "cycle": 8,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-F3bHqP/inspection.json",
+          "screenshot": "artifacts/game-F3bHqP/G2.png"
+        },
+        {
+          "cycle": 9,
+          "id": "G2",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-rdThCz/inspection.json",
+          "screenshot": "artifacts/game-rdThCz/G2.png"
+        }
+      ]
+    },
+    {
+      "key": "38145aa188d0121575b1fdfa063f791ae814d6c2f6a4796099c42656ebbd9fcb",
+      "kind": "frozen-loading",
+      "severity": "serious",
+      "page": "/book",
+      "selector": "#booking",
+      "scenario": "failed-request",
+      "profile": "defective",
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-Re95Ed/inspection.json",
+          "screenshot": "artifacts/resilience-Re95Ed/failed-request-defective.png",
+          "trace": "artifacts/resilience-Re95Ed/failed-request-defective.zip"
+        },
+        {
+          "cycle": 2,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-OCltO2/inspection.json",
+          "screenshot": "artifacts/resilience-OCltO2/failed-request-defective.png",
+          "trace": "artifacts/resilience-OCltO2/failed-request-defective.zip"
+        },
+        {
+          "cycle": 3,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-mXsRsp/inspection.json",
+          "screenshot": "artifacts/resilience-mXsRsp/failed-request-defective.png",
+          "trace": "artifacts/resilience-mXsRsp/failed-request-defective.zip"
+        },
+        {
+          "cycle": 4,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-kAzp4c/inspection.json",
+          "screenshot": "artifacts/resilience-kAzp4c/failed-request-defective.png",
+          "trace": "artifacts/resilience-kAzp4c/failed-request-defective.zip"
+        },
+        {
+          "cycle": 5,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-TRzChq/inspection.json",
+          "screenshot": "artifacts/resilience-TRzChq/failed-request-defective.png",
+          "trace": "artifacts/resilience-TRzChq/failed-request-defective.zip"
+        },
+        {
+          "cycle": 6,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-4eESxC/inspection.json",
+          "screenshot": "artifacts/resilience-4eESxC/failed-request-defective.png",
+          "trace": "artifacts/resilience-4eESxC/failed-request-defective.zip"
+        },
+        {
+          "cycle": 7,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-4JERcJ/inspection.json",
+          "screenshot": "artifacts/resilience-4JERcJ/failed-request-defective.png",
+          "trace": "artifacts/resilience-4JERcJ/failed-request-defective.zip"
+        },
+        {
+          "cycle": 8,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-sAW2xx/inspection.json",
+          "screenshot": "artifacts/resilience-sAW2xx/failed-request-defective.png",
+          "trace": "artifacts/resilience-sAW2xx/failed-request-defective.zip"
+        },
+        {
+          "cycle": 9,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-k0MLX1/inspection.json",
+          "screenshot": "artifacts/resilience-k0MLX1/failed-request-defective.png",
+          "trace": "artifacts/resilience-k0MLX1/failed-request-defective.zip"
+        }
+      ]
+    },
+    {
+      "key": "3afcc3925040f3cd4c2fc02e73f7954eb197afdcb8b4df623e07d95944d048db",
+      "kind": "recovery-failure",
+      "severity": "serious",
+      "page": "/book",
+      "selector": "#status",
+      "scenario": "offline",
+      "profile": "defective",
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-Re95Ed/inspection.json",
+          "screenshot": "artifacts/resilience-Re95Ed/offline-defective.png",
+          "trace": "artifacts/resilience-Re95Ed/offline-defective.zip"
+        },
+        {
+          "cycle": 2,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-OCltO2/inspection.json",
+          "screenshot": "artifacts/resilience-OCltO2/offline-defective.png",
+          "trace": "artifacts/resilience-OCltO2/offline-defective.zip"
+        },
+        {
+          "cycle": 3,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-mXsRsp/inspection.json",
+          "screenshot": "artifacts/resilience-mXsRsp/offline-defective.png",
+          "trace": "artifacts/resilience-mXsRsp/offline-defective.zip"
+        },
+        {
+          "cycle": 4,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-kAzp4c/inspection.json",
+          "screenshot": "artifacts/resilience-kAzp4c/offline-defective.png",
+          "trace": "artifacts/resilience-kAzp4c/offline-defective.zip"
+        },
+        {
+          "cycle": 5,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-TRzChq/inspection.json",
+          "screenshot": "artifacts/resilience-TRzChq/offline-defective.png",
+          "trace": "artifacts/resilience-TRzChq/offline-defective.zip"
+        },
+        {
+          "cycle": 6,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-4eESxC/inspection.json",
+          "screenshot": "artifacts/resilience-4eESxC/offline-defective.png",
+          "trace": "artifacts/resilience-4eESxC/offline-defective.zip"
+        },
+        {
+          "cycle": 7,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-4JERcJ/inspection.json",
+          "screenshot": "artifacts/resilience-4JERcJ/offline-defective.png",
+          "trace": "artifacts/resilience-4JERcJ/offline-defective.zip"
+        },
+        {
+          "cycle": 8,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-sAW2xx/inspection.json",
+          "screenshot": "artifacts/resilience-sAW2xx/offline-defective.png",
+          "trace": "artifacts/resilience-sAW2xx/offline-defective.zip"
+        },
+        {
+          "cycle": 9,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-k0MLX1/inspection.json",
+          "screenshot": "artifacts/resilience-k0MLX1/offline-defective.png",
+          "trace": "artifacts/resilience-k0MLX1/offline-defective.zip"
+        }
+      ]
+    },
+    {
+      "key": "a439d51b8a0261b56c6890a84c9fb7c9b5d8ceb9b0d9f5aa16983d72f36dda1e",
+      "kind": "broken-navigation",
+      "severity": "serious",
+      "page": "/walks",
+      "selector": "#map",
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-desktop.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-tablet.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-mobile.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-desktop.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-tablet.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-mobile.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-desktop.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-tablet.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-mobile.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-desktop.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-tablet.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-mobile.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-desktop.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-tablet.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-mobile.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-desktop.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-tablet.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-mobile.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-desktop.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-tablet.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-mobile.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-desktop.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-tablet.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-mobile.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F4",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-desktop.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F8",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-tablet.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F13",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-mobile.png"
+        }
+      ]
+    },
+    {
+      "key": "b1d6ad27a3075d82319031d3bf77ae1cd251c22cb924656665fa757caac88822",
+      "kind": "lost-form-data",
+      "severity": "serious",
+      "page": "/book",
+      "selector": "#booking",
+      "scenario": "http-500",
+      "profile": "defective",
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-Re95Ed/inspection.json",
+          "screenshot": "artifacts/resilience-Re95Ed/http-500-defective.png",
+          "trace": "artifacts/resilience-Re95Ed/http-500-defective.zip"
+        },
+        {
+          "cycle": 2,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-OCltO2/inspection.json",
+          "screenshot": "artifacts/resilience-OCltO2/http-500-defective.png",
+          "trace": "artifacts/resilience-OCltO2/http-500-defective.zip"
+        },
+        {
+          "cycle": 3,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-mXsRsp/inspection.json",
+          "screenshot": "artifacts/resilience-mXsRsp/http-500-defective.png",
+          "trace": "artifacts/resilience-mXsRsp/http-500-defective.zip"
+        },
+        {
+          "cycle": 4,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-kAzp4c/inspection.json",
+          "screenshot": "artifacts/resilience-kAzp4c/http-500-defective.png",
+          "trace": "artifacts/resilience-kAzp4c/http-500-defective.zip"
+        },
+        {
+          "cycle": 5,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-TRzChq/inspection.json",
+          "screenshot": "artifacts/resilience-TRzChq/http-500-defective.png",
+          "trace": "artifacts/resilience-TRzChq/http-500-defective.zip"
+        },
+        {
+          "cycle": 6,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-4eESxC/inspection.json",
+          "screenshot": "artifacts/resilience-4eESxC/http-500-defective.png",
+          "trace": "artifacts/resilience-4eESxC/http-500-defective.zip"
+        },
+        {
+          "cycle": 7,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-4JERcJ/inspection.json",
+          "screenshot": "artifacts/resilience-4JERcJ/http-500-defective.png",
+          "trace": "artifacts/resilience-4JERcJ/http-500-defective.zip"
+        },
+        {
+          "cycle": 8,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-sAW2xx/inspection.json",
+          "screenshot": "artifacts/resilience-sAW2xx/http-500-defective.png",
+          "trace": "artifacts/resilience-sAW2xx/http-500-defective.zip"
+        },
+        {
+          "cycle": 9,
+          "id": "F3",
+          "viewport": "desktop",
+          "inspection": "artifacts/resilience-k0MLX1/inspection.json",
+          "screenshot": "artifacts/resilience-k0MLX1/http-500-defective.png",
+          "trace": "artifacts/resilience-k0MLX1/http-500-defective.zip"
+        }
+      ]
+    },
+    {
+      "key": "e366bc7128416d4946ad06601635af155281f653fe6dcaeb55a65c3cbb813b0a",
+      "kind": "runtime",
+      "severity": "serious",
+      "page": "/walks",
+      "selector": null,
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-desktop.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-tablet.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-mobile.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-desktop.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-tablet.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-mobile.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-desktop.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-tablet.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-mobile.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-desktop.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-tablet.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-mobile.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-desktop.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-tablet.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-mobile.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-desktop.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-tablet.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-mobile.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-desktop.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-tablet.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-mobile.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-desktop.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-tablet.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-mobile.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F1",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-desktop.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F5",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-tablet.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F9",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-mobile.png"
+        }
+      ]
+    },
+    {
+      "key": "384c922c85be7cd06e4bd8cb49be93f3aca83c3ec8431a547b10337945c3d7af",
+      "kind": "game-score",
+      "severity": "moderate",
+      "page": "/beacon/",
+      "selector": null,
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "G1",
+          "viewport": "desktop",
+          "inspection": "artifacts/game-RvrpZt/inspection.json",
+          "screenshot": "artifacts/game-RvrpZt/G1.png"
+        },
+        {
+          "cycle": 2,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-Zy4nKc/inspection.json",
+          "screenshot": "artifacts/game-Zy4nKc/G1.png"
+        },
+        {
+          "cycle": 3,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-iPNbnW/inspection.json",
+          "screenshot": "artifacts/game-iPNbnW/G1.png"
+        },
+        {
+          "cycle": 4,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-SOkCVl/inspection.json",
+          "screenshot": "artifacts/game-SOkCVl/G1.png"
+        },
+        {
+          "cycle": 5,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-qQeTdg/inspection.json",
+          "screenshot": "artifacts/game-qQeTdg/G1.png"
+        },
+        {
+          "cycle": 6,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-7gwDpA/inspection.json",
+          "screenshot": "artifacts/game-7gwDpA/G1.png"
+        },
+        {
+          "cycle": 7,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-dYLZVI/inspection.json",
+          "screenshot": "artifacts/game-dYLZVI/G1.png"
+        },
+        {
+          "cycle": 8,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-F3bHqP/inspection.json",
+          "screenshot": "artifacts/game-F3bHqP/G1.png"
+        },
+        {
+          "cycle": 9,
+          "id": "G1",
+          "viewport": "mobile",
+          "inspection": "artifacts/game-rdThCz/inspection.json",
+          "screenshot": "artifacts/game-rdThCz/G1.png"
+        }
+      ]
+    },
+    {
+      "key": "55827a5735cc1848ec86e12ca8f1f7df8e8e4a1e2901d22f71c105395d6ca87a",
+      "kind": "overflow",
+      "severity": "moderate",
+      "page": "/walks",
+      "selector": "#distance",
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-mobile.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-mobile.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-mobile.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-mobile.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-mobile.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-mobile.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-mobile.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-mobile.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F11",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-mobile.png"
+        }
+      ]
+    },
+    {
+      "key": "55c7a70b737d6941d4428b09473be064b75f86cc0f53e137b110dbda502ba81f",
+      "kind": "clipped-text",
+      "severity": "moderate",
+      "page": "/walks",
+      "selector": "#meeting",
+      "cycles": 9,
+      "evidence": [
+        {
+          "cycle": 1,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-desktop.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-tablet.png"
+        },
+        {
+          "cycle": 1,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-XRWqtr/inspection.json",
+          "screenshot": "artifacts/run-XRWqtr/2-mobile.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-desktop.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-tablet.png"
+        },
+        {
+          "cycle": 2,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-5x8zNs/inspection.json",
+          "screenshot": "artifacts/run-5x8zNs/2-mobile.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-desktop.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-tablet.png"
+        },
+        {
+          "cycle": 3,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-CENbT0/inspection.json",
+          "screenshot": "artifacts/run-CENbT0/2-mobile.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-desktop.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-tablet.png"
+        },
+        {
+          "cycle": 4,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-MqGo2I/inspection.json",
+          "screenshot": "artifacts/run-MqGo2I/2-mobile.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-desktop.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-tablet.png"
+        },
+        {
+          "cycle": 5,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-utRwy2/inspection.json",
+          "screenshot": "artifacts/run-utRwy2/2-mobile.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-desktop.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-tablet.png"
+        },
+        {
+          "cycle": 6,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-BrWTEi/inspection.json",
+          "screenshot": "artifacts/run-BrWTEi/2-mobile.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-desktop.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-tablet.png"
+        },
+        {
+          "cycle": 7,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-KFJgW1/inspection.json",
+          "screenshot": "artifacts/run-KFJgW1/2-mobile.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-desktop.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-tablet.png"
+        },
+        {
+          "cycle": 8,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-f3xbZE/inspection.json",
+          "screenshot": "artifacts/run-f3xbZE/2-mobile.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F2",
+          "viewport": "desktop",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-desktop.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F6",
+          "viewport": "tablet",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-tablet.png"
+        },
+        {
+          "cycle": 9,
+          "id": "F10",
+          "viewport": "mobile",
+          "inspection": "artifacts/run-J5dJRs/inspection.json",
+          "screenshot": "artifacts/run-J5dJRs/2-mobile.png"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "target": "duplicate",
+      "directory": "repair-duplicate-IAyq9M",
+      "patchSha256": "55b46a607b84e54c8170e2c94c56721299d3ec7edc2f410e06a22e5cad7ff146",
+      "status": "pending",
+      "planTraceId": "trace_c6d2cb1a-a356-4695-9b6f-216218e74c1a",
+      "traceId": "trace_35fb8b83-2614-4786-a7b3-212e9eae3f20",
+      "callId": "react_call_0",
+      "workerId": "subagent_67bd5374-187b-4132-aa80-84132018c830",
+      "sessionId": "sess_9cb2def376f7e871",
+      "patch": "artifacts/repair-duplicate-IAyq9M/candidate.patch",
+      "verification": "artifacts/repair-duplicate-IAyq9M/verification.json"
+    },
+    {
+      "target": "overflow",
+      "directory": "repair-overflow-Ds54OV",
+      "patchSha256": "3459744a49ad2c34e701740f57eb60220505a9a1d0cd2c36cca72b3fad5dc6c8",
+      "status": "pending",
+      "planTraceId": "trace_79755985-55e8-47d6-984d-43c0c4f9f618",
+      "traceId": "trace_73ad61b6-0cef-44bb-ab7c-6dcb5c08d09f",
+      "callId": "react_call_0",
+      "workerId": "subagent_1f42cc31-8c99-4656-ac93-eac07310b8c6",
+      "sessionId": "sess_f7738f3101421a4a",
+      "patch": "artifacts/repair-overflow-Ds54OV/candidate.patch",
+      "verification": "artifacts/repair-overflow-Ds54OV/verification.json"
+    }
+  ],
+  "pendingApprovals": [
+    {
+      "target": "duplicate",
+      "directory": "repair-duplicate-IAyq9M",
+      "patchSha256": "55b46a607b84e54c8170e2c94c56721299d3ec7edc2f410e06a22e5cad7ff146",
+      "status": "pending",
+      "planTraceId": "trace_c6d2cb1a-a356-4695-9b6f-216218e74c1a",
+      "traceId": "trace_35fb8b83-2614-4786-a7b3-212e9eae3f20",
+      "callId": "react_call_0",
+      "workerId": "subagent_67bd5374-187b-4132-aa80-84132018c830",
+      "sessionId": "sess_9cb2def376f7e871",
+      "patch": "artifacts/repair-duplicate-IAyq9M/candidate.patch",
+      "verification": "artifacts/repair-duplicate-IAyq9M/verification.json"
+    },
+    {
+      "target": "overflow",
+      "directory": "repair-overflow-Ds54OV",
+      "patchSha256": "3459744a49ad2c34e701740f57eb60220505a9a1d0cd2c36cca72b3fad5dc6c8",
+      "status": "pending",
+      "planTraceId": "trace_79755985-55e8-47d6-984d-43c0c4f9f618",
+      "traceId": "trace_73ad61b6-0cef-44bb-ab7c-6dcb5c08d09f",
+      "callId": "react_call_0",
+      "workerId": "subagent_1f42cc31-8c99-4656-ac93-eac07310b8c6",
+      "sessionId": "sess_f7738f3101421a4a",
+      "patch": "artifacts/repair-overflow-Ds54OV/candidate.patch",
+      "verification": "artifacts/repair-overflow-Ds54OV/verification.json"
+    }
+  ],
+  "sonar": [
+    {
+      "status": "completed",
+      "artifact": "scan-CP2JO7",
+      "reportHash": "bcd41bbf33803cdfe816ee4a340b9a4561d27d73e160f45725022d377fc5fea4",
+      "inspection": {
+        "project": "YADHUKISHANTR_DawnForge",
+        "source": "https://sonarcloud.io",
+        "fetchedAt": "2026-12-21T20:11:34.207Z",
+        "analysis": {
+          "id": "cb8b849a-7b87-4a7a-80db-5e901c850ef3",
+          "date": "2026-12-21T20:03:58.000Z",
+          "revision": "f54d15835ccaab06b5b8ec770f2b774912aa8205"
+        },
+        "mainGate": "OK",
+        "total": 0,
+        "truncated": false,
+        "issues": []
+      }
+    }
+  ],
+  "failures": [],
+  "recoveries": [],
+  "cycles": [
+    {
+      "number": 1,
+      "startedAt": "2026-12-21T20:08:24.130Z",
+      "startedMs": 66,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:08:24.135Z",
+          "attempts": [
+            "d43507d1-e87e-4875-9372-ff13fed6bdda"
+          ],
+          "useModel": true,
+          "artifact": "run-XRWqtr",
+          "reportHash": "cf0cd50f837727750b4e0940881dab294f0ee8517b7d514e926570ef2e06eee9",
+          "omega": {
+            "traceId": "trace_935c9cd3-17da-43ee-9260-f8e33ac67690",
+            "callId": "react_call_0",
+            "tool": "inspect_ui"
+          },
+          "finishedAt": "2026-12-21T20:08:33.669Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:08:33.676Z",
+          "attempts": [
+            "b4655866-c1ee-4c28-bd95-5f3d25216722"
+          ],
+          "useModel": true,
+          "artifact": "resilience-Re95Ed",
+          "reportHash": "9bed7a3ffc064d4bdb6fe27e4b4d18e6c641370023e6edeeee2fe5f9c15d444a",
+          "omega": {
+            "traceId": "trace_cb8c8566-5d5d-49c0-88c5-e31327f29921",
+            "callId": "react_call_0",
+            "tool": "inspect_resilience"
+          },
+          "finishedAt": "2026-12-21T20:09:01.300Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:09:01.306Z",
+          "attempts": [
+            "26b4e251-e96c-44cf-8baf-f54755fa52ec"
+          ],
+          "useModel": true,
+          "artifact": "game-RvrpZt",
+          "game": {
+            "outcome": "budget",
+            "mode": "omega",
+            "requests": 16,
+            "actions": 16
+          },
+          "reportHash": "6b103f40c94ca732d42a03641042c3a3c89b6bca4174b118621244b79e2ce0fe",
+          "finishedAt": "2026-12-21T20:10:07.817Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:10:07.823Z",
+          "attempts": [
+            "c21823c0-75e7-4e50-ba3f-730187cb62a6"
+          ],
+          "useModel": true,
+          "source": "resilience-Re95Ed",
+          "sourceHash": "9bed7a3ffc064d4bdb6fe27e4b4d18e6c641370023e6edeeee2fe5f9c15d444a",
+          "artifact": "repair-duplicate-IAyq9M",
+          "candidate": {
+            "target": "duplicate",
+            "directory": "repair-duplicate-IAyq9M",
+            "patchSha256": "55b46a607b84e54c8170e2c94c56721299d3ec7edc2f410e06a22e5cad7ff146",
+            "status": "pending",
+            "planTraceId": "trace_c6d2cb1a-a356-4695-9b6f-216218e74c1a",
+            "traceId": "trace_35fb8b83-2614-4786-a7b3-212e9eae3f20",
+            "callId": "react_call_0",
+            "workerId": "subagent_67bd5374-187b-4132-aa80-84132018c830",
+            "sessionId": "sess_9cb2def376f7e871"
+          },
+          "finishedAt": "2026-12-21T20:10:55.519Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:10:55.531Z",
+          "attempts": [
+            "1dcbf8be-a888-4495-a226-91df5089aa2a"
+          ],
+          "useModel": true,
+          "source": "run-XRWqtr",
+          "sourceHash": "cf0cd50f837727750b4e0940881dab294f0ee8517b7d514e926570ef2e06eee9",
+          "artifact": "repair-overflow-Ds54OV",
+          "candidate": {
+            "target": "overflow",
+            "directory": "repair-overflow-Ds54OV",
+            "patchSha256": "3459744a49ad2c34e701740f57eb60220505a9a1d0cd2c36cca72b3fad5dc6c8",
+            "status": "pending",
+            "planTraceId": "trace_79755985-55e8-47d6-984d-43c0c4f9f618",
+            "traceId": "trace_73ad61b6-0cef-44bb-ab7c-6dcb5c08d09f",
+            "callId": "react_call_0",
+            "workerId": "subagent_1f42cc31-8c99-4656-ac93-eac07310b8c6",
+            "sessionId": "sess_f7738f3101421a4a"
+          },
+          "finishedAt": "2026-12-21T20:11:30.515Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-21T20:11:30.529Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-21T20:11:30.529Z"
+        },
+        {
+          "kind": "sonar",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:11:30.534Z",
+          "attempts": [
+            "e8058072-61cd-4eca-a12d-57d59b7e1a8c"
+          ],
+          "useModel": false,
+          "artifact": "scan-CP2JO7",
+          "reportHash": "bcd41bbf33803cdfe816ee4a340b9a4561d27d73e160f45725022d377fc5fea4",
+          "finishedAt": "2026-12-21T20:11:34.253Z"
+        }
+      ],
+      "finishedAt": "2026-12-21T20:11:34.259Z"
+    },
+    {
+      "number": 2,
+      "startedAt": "2026-12-21T20:53:24.155Z",
+      "startedMs": 2700082,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:53:24.162Z",
+          "attempts": [
+            "c3edf217-14f7-499e-9220-a33147152a34"
+          ],
+          "useModel": true,
+          "artifact": "run-5x8zNs",
+          "reportHash": "1eb250d85e671e81391bf439591e82ba4fe93f69857795c82c69004b6b685bf7",
+          "omega": {
+            "traceId": "trace_41c43444-015a-41f2-abe7-00d67123b2fd",
+            "callId": "react_call_0",
+            "tool": "inspect_ui"
+          },
+          "finishedAt": "2026-12-21T20:53:33.854Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:53:33.861Z",
+          "attempts": [
+            "01e19aee-5343-4f11-ac74-e2f07b61ee03"
+          ],
+          "useModel": true,
+          "artifact": "resilience-OCltO2",
+          "reportHash": "51d7db1f8548ce357fb3707a3ad9d9abac2f8b507f170cacdd41d6241fc3da08",
+          "omega": {
+            "traceId": "trace_caa0e3a6-0576-4e40-8a88-63fc8ba7ca50",
+            "callId": "react_call_0",
+            "tool": "inspect_resilience"
+          },
+          "finishedAt": "2026-12-21T20:53:53.995Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-21T20:53:54.002Z",
+          "attempts": [
+            "484655e4-c963-41e5-944f-4e577b123574"
+          ],
+          "useModel": false,
+          "reason": "autonomous episode already attempted; local replay only",
+          "artifact": "game-Zy4nKc",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "d5fb6aaa6b1e5a77157406d583775f58898253aad5d9c6c1162017b31a51b357",
+          "finishedAt": "2026-12-21T20:53:59.884Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-21T20:53:59.897Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T20:53:59.897Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-21T20:53:59.905Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T20:53:59.905Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-21T20:53:59.911Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-21T20:53:59.911Z"
+        }
+      ],
+      "finishedAt": "2026-12-21T20:53:59.916Z"
+    },
+    {
+      "number": 3,
+      "startedAt": "2026-12-21T21:38:24.171Z",
+      "startedMs": 5400097,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-21T21:38:24.178Z",
+          "attempts": [
+            "c9c715bb-b1a8-4665-8f76-6fbd1bf7b6fc"
+          ],
+          "useModel": true,
+          "artifact": "run-CENbT0",
+          "reportHash": "a6e0c5dbefab47358318b9c0d9d94266abec90f3cd11aee99f577abcb1dbe149",
+          "omega": {
+            "traceId": "trace_880875d6-d7c8-4474-ae70-98d3ce3e4f48",
+            "callId": "react_call_0",
+            "tool": "inspect_ui"
+          },
+          "finishedAt": "2026-12-21T21:38:34.054Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-21T21:38:34.060Z",
+          "attempts": [
+            "030cd447-433e-4345-90ed-bdc7f8233097"
+          ],
+          "useModel": true,
+          "artifact": "resilience-mXsRsp",
+          "reportHash": "f09b7cdabe31f9b675c2c7f6599182eba4b021a64743a75632d419a2f07c67a6",
+          "omega": {
+            "traceId": "trace_40cc09db-c4d3-445e-a570-dfddf689307e",
+            "callId": "react_call_0",
+            "tool": "inspect_resilience"
+          },
+          "finishedAt": "2026-12-21T21:38:51.171Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-21T21:38:51.178Z",
+          "attempts": [
+            "c64e0fae-7939-4e36-bb99-6474653c2a28"
+          ],
+          "useModel": false,
+          "reason": "autonomous episode already attempted; local replay only",
+          "artifact": "game-iPNbnW",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "255e4c395ab1176931513bab0e43e095c80d65ddbf51a00feac2ed9ecb5ceaf8",
+          "finishedAt": "2026-12-21T21:38:57.155Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-21T21:38:57.160Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T21:38:57.160Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-21T21:38:57.166Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T21:38:57.166Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-21T21:38:57.171Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-21T21:38:57.171Z"
+        }
+      ],
+      "finishedAt": "2026-12-21T21:38:57.178Z"
+    },
+    {
+      "number": 4,
+      "startedAt": "2026-12-21T22:23:24.188Z",
+      "startedMs": 8100116,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-21T22:23:24.195Z",
+          "attempts": [
+            "e3ef3cfd-46d9-4193-8f27-d5174b4f48b6"
+          ],
+          "useModel": true,
+          "artifact": "run-MqGo2I",
+          "reportHash": "b94e8be62e68655817eae6f58418bbc349f4b89318baff39bcc099087d06f0c5",
+          "omega": {
+            "traceId": "trace_60dc9eea-1c5f-4a75-b210-bcc09d203293",
+            "callId": "react_call_0",
+            "tool": "inspect_ui"
+          },
+          "finishedAt": "2026-12-21T22:23:34.294Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-21T22:23:34.301Z",
+          "attempts": [
+            "2f63909a-f62d-4d46-8912-8918323e34ff"
+          ],
+          "useModel": true,
+          "artifact": "resilience-kAzp4c",
+          "reportHash": "797731776dc9dc7653819b180954980f4c571dc840b5095105ab4a4f17e52d01",
+          "omega": {
+            "traceId": "trace_503a77fb-5712-457e-8519-9259ece0510d",
+            "callId": "react_call_0",
+            "tool": "inspect_resilience"
+          },
+          "finishedAt": "2026-12-21T22:23:55.257Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-21T22:23:55.265Z",
+          "attempts": [
+            "2aecae1d-a6bf-43e0-a687-252ea5702dec"
+          ],
+          "useModel": false,
+          "reason": "autonomous episode already attempted; local replay only",
+          "artifact": "game-SOkCVl",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "1bbbc2bab88879eef1068470bb300e171997675a7bab1efdfa128a99295b2c3a",
+          "finishedAt": "2026-12-21T22:24:01.147Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-21T22:24:01.152Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T22:24:01.152Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-21T22:24:01.158Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T22:24:01.158Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-21T22:24:01.165Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-21T22:24:01.165Z"
+        }
+      ],
+      "finishedAt": "2026-12-21T22:24:01.170Z"
+    },
+    {
+      "number": 5,
+      "startedAt": "2026-12-21T23:08:24.201Z",
+      "startedMs": 10800136,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-21T23:08:24.207Z",
+          "attempts": [
+            "95353749-bd3b-4157-a6dd-e8dd2ad1d6df"
+          ],
+          "useModel": true,
+          "artifact": "run-utRwy2",
+          "reportHash": "2dedd467d8bbfa76ff7b17f5d9b7d14864769b1be9d4beb240b8354cdbd8d6ca",
+          "omega": {
+            "traceId": "trace_5857ffd0-517d-49ae-a931-973b9a5672ab",
+            "callId": "react_call_0",
+            "tool": "inspect_ui"
+          },
+          "finishedAt": "2026-12-21T23:08:34.223Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-21T23:08:34.231Z",
+          "attempts": [
+            "3a46a08f-14d7-4f6a-894d-034259196187"
+          ],
+          "useModel": true,
+          "artifact": "resilience-TRzChq",
+          "reportHash": "689ef8e7daac455c33c1050cdf4a162baa472f7a922f33572fa63e41ba38da1f",
+          "omega": {
+            "traceId": "trace_aab4934d-a8cf-4ac1-a0f2-281999e9715e",
+            "callId": "react_call_0",
+            "tool": "inspect_resilience"
+          },
+          "finishedAt": "2026-12-21T23:08:51.062Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-21T23:08:51.068Z",
+          "attempts": [
+            "23cf2171-44bc-4859-a9ec-a9f385f35fc2"
+          ],
+          "useModel": false,
+          "reason": "autonomous episode already attempted; local replay only",
+          "artifact": "game-qQeTdg",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "e86b25644af0dbe504fb70cd8dc5f4b3e1d8352353eaac7770fbc6b485675073",
+          "finishedAt": "2026-12-21T23:08:56.998Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-21T23:08:57.004Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T23:08:57.004Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-21T23:08:57.011Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T23:08:57.011Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-21T23:08:57.016Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-21T23:08:57.016Z"
+        }
+      ],
+      "finishedAt": "2026-12-21T23:08:57.022Z"
+    },
+    {
+      "number": 6,
+      "startedAt": "2026-12-21T23:53:24.220Z",
+      "startedMs": 13500150,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-21T23:53:24.227Z",
+          "attempts": [
+            "9c1a373e-5a9e-4ac8-92b9-845c930b6e90"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "run-BrWTEi",
+          "reportHash": "ff2111f321a70eaf99343e085b255eb9fa33793a6ee9d356f6d723f78702a709",
+          "finishedAt": "2026-12-21T23:53:30.804Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-21T23:53:30.810Z",
+          "attempts": [
+            "19bcdc17-a11a-4a39-a643-72244e0062e1"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "resilience-4eESxC",
+          "reportHash": "2fc514a652982b0523937e275e969715b821425281176f494923a8087c57c131",
+          "finishedAt": "2026-12-21T23:53:44.173Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-21T23:53:44.178Z",
+          "attempts": [
+            "673bd4a5-4837-4552-bea1-29ba92a5dff6"
+          ],
+          "useModel": false,
+          "reason": "autonomous episode already attempted; local replay only",
+          "artifact": "game-7gwDpA",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "14ae8636ed0da5ae649207a4b1f9716ccb0c11cf7a20cd5773f741eaf234a4d5",
+          "finishedAt": "2026-12-21T23:53:50.046Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-21T23:53:50.053Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T23:53:50.053Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-21T23:53:50.059Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-21T23:53:50.059Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-21T23:53:50.066Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-21T23:53:50.066Z"
+        }
+      ],
+      "finishedAt": "2026-12-21T23:53:50.074Z"
+    },
+    {
+      "number": 7,
+      "startedAt": "2026-12-22T00:38:24.234Z",
+      "startedMs": 16200163,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-22T00:38:24.242Z",
+          "attempts": [
+            "048252b6-17e2-4de3-936a-0f7c31d69386"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "run-KFJgW1",
+          "reportHash": "6511a32eb2b322cca3b610baec5798375580e5be39232329c35d0883fc496bee",
+          "finishedAt": "2026-12-22T00:38:30.576Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-22T00:38:30.582Z",
+          "attempts": [
+            "3cb72f85-1832-41ac-83ac-3a43a6fe85b5"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "resilience-4JERcJ",
+          "reportHash": "b0bcd1f15334bc3e337b3e6f2ab031870db2af7104e0627aec6dd4edfbedd372",
+          "finishedAt": "2026-12-22T00:38:44.043Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-22T00:38:44.050Z",
+          "attempts": [
+            "6428bd6e-8d97-4163-bc1e-a7d6b47da6f7"
+          ],
+          "useModel": false,
+          "reason": "autonomous episode already attempted; local replay only",
+          "artifact": "game-dYLZVI",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "20eef0333897f66b77cd83396f7277f1b6e30df9b017dc9f4036a03a65cd0dbb",
+          "finishedAt": "2026-12-22T00:38:50.011Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-22T00:38:50.017Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-22T00:38:50.017Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-22T00:38:50.023Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-22T00:38:50.023Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-22T00:38:50.029Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-22T00:38:50.029Z"
+        }
+      ],
+      "finishedAt": "2026-12-22T00:38:50.034Z"
+    },
+    {
+      "number": 8,
+      "startedAt": "2026-12-22T01:23:26.097Z",
+      "startedMs": 18900184,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-22T01:23:26.104Z",
+          "attempts": [
+            "3039ef1d-d7cf-4b29-8be7-6888bdc21863"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "run-f3xbZE",
+          "reportHash": "c6f5054558a6cec7ed63f3813d0a56531ca17ebca77e6c847057a62c3327ec25",
+          "finishedAt": "2026-12-22T01:23:32.548Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-22T01:23:32.554Z",
+          "attempts": [
+            "4141619b-4382-44de-b52f-5716e3f25591"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "resilience-sAW2xx",
+          "reportHash": "e3b3407371018b0288c94d88c31894bed5c62c801296e78fb046debae33378a7",
+          "finishedAt": "2026-12-22T01:23:46.045Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-22T01:23:46.051Z",
+          "attempts": [
+            "10f22a2d-1145-4b08-b07f-427b5b6f78eb"
+          ],
+          "useModel": false,
+          "reason": "autonomous episode already attempted; local replay only",
+          "artifact": "game-F3bHqP",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "18a8bf08bebbacfbca1e9981c493ea0670f77f18a098c18b3f41ca2ba7a3074f",
+          "finishedAt": "2026-12-22T01:23:51.953Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-22T01:23:51.960Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-22T01:23:51.961Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-22T01:23:51.967Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-22T01:23:51.967Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-22T01:23:51.974Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-22T01:23:51.974Z"
+        }
+      ],
+      "finishedAt": "2026-12-22T01:23:51.980Z"
+    },
+    {
+      "number": 9,
+      "startedAt": "2026-12-22T02:08:26.120Z",
+      "startedMs": 21600203,
+      "stages": [
+        {
+          "kind": "ui",
+          "status": "completed",
+          "startedAt": "2026-12-22T02:08:26.127Z",
+          "attempts": [
+            "812efa6c-9d87-450c-8098-47493c73cdd4"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "run-J5dJRs",
+          "reportHash": "acb388f5f0dda4e51f18e798cfc61481468552b81ed74783bacf1c0afc22172b",
+          "finishedAt": "2026-12-22T02:08:32.527Z",
+          "findings": 13
+        },
+        {
+          "kind": "resilience",
+          "status": "completed",
+          "startedAt": "2026-12-22T02:08:32.532Z",
+          "attempts": [
+            "17d0650a-53c2-434a-a6c6-b6523fe240f1"
+          ],
+          "useModel": false,
+          "reason": "model request limit",
+          "artifact": "resilience-k0MLX1",
+          "reportHash": "abd227acbb27b407b2cc7178b63d01bbfe73f27ad1c73fd11b979118c660350c",
+          "finishedAt": "2026-12-22T02:08:46.069Z",
+          "findings": 4
+        },
+        {
+          "kind": "game",
+          "status": "completed",
+          "startedAt": "2026-12-22T02:08:46.075Z",
+          "attempts": [
+            "f0333cfb-37d0-4684-b07e-7d7c98df04fd"
+          ],
+          "useModel": false,
+          "reason": "autonomous episode already attempted; local replay only",
+          "artifact": "game-rdThCz",
+          "game": {
+            "outcome": "local-only",
+            "mode": "local",
+            "requests": 0,
+            "actions": 0
+          },
+          "reportHash": "e2c30c1a191485b319761a47563aa4ae68fa5f21477547b691a1d30c484fe995",
+          "finishedAt": "2026-12-22T02:08:51.969Z",
+          "findings": 2
+        },
+        {
+          "kind": "duplicate",
+          "status": "skipped",
+          "startedAt": "2026-12-22T02:08:51.979Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-22T02:08:51.979Z"
+        },
+        {
+          "kind": "overflow",
+          "status": "skipped",
+          "startedAt": "2026-12-22T02:08:51.986Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "already attempted for this revision",
+          "finishedAt": "2026-12-22T02:08:51.986Z"
+        },
+        {
+          "kind": "beacon",
+          "status": "skipped",
+          "startedAt": "2026-12-22T02:08:51.992Z",
+          "attempts": [],
+          "useModel": false,
+          "reason": "repair limit",
+          "finishedAt": "2026-12-22T02:08:51.993Z"
+        }
+      ],
+      "finishedAt": "2026-12-22T02:08:51.999Z"
+    }
+  ]
+}

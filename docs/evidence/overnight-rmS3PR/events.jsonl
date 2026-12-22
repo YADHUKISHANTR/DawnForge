@@ -1,0 +1,130 @@
+{"time":"2026-12-21T20:08:24.124Z","elapsedMs":66,"cycle":0,"event":"run.started"}
+{"time":"2026-12-21T20:08:24.130Z","elapsedMs":72,"cycle":1,"event":"cycle.started"}
+{"time":"2026-12-21T20:08:24.135Z","elapsedMs":77,"cycle":1,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-21T20:08:33.669Z","elapsedMs":9611,"cycle":1,"event":"stage.completed","stage":"ui","artifact":"run-XRWqtr","omega":{"traceId":"trace_935c9cd3-17da-43ee-9260-f8e33ac67690","callId":"react_call_0","tool":"inspect_ui"}}
+{"time":"2026-12-21T20:08:33.676Z","elapsedMs":9618,"cycle":1,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-21T20:09:01.300Z","elapsedMs":37242,"cycle":1,"event":"stage.completed","stage":"resilience","artifact":"resilience-Re95Ed","omega":{"traceId":"trace_cb8c8566-5d5d-49c0-88c5-e31327f29921","callId":"react_call_0","tool":"inspect_resilience"}}
+{"time":"2026-12-21T20:09:01.306Z","elapsedMs":37248,"cycle":1,"event":"stage.started","stage":"game"}
+{"time":"2026-12-21T20:10:07.817Z","elapsedMs":103759,"cycle":1,"event":"stage.completed","stage":"game","artifact":"game-RvrpZt"}
+{"time":"2026-12-21T20:10:07.823Z","elapsedMs":103765,"cycle":1,"event":"stage.started","stage":"duplicate"}
+{"time":"2026-12-21T20:10:55.519Z","elapsedMs":151461,"cycle":1,"event":"stage.completed","stage":"duplicate","artifact":"repair-duplicate-IAyq9M","workerId":"subagent_67bd5374-187b-4132-aa80-84132018c830","delegationTraceId":"trace_35fb8b83-2614-4786-a7b3-212e9eae3f20"}
+{"time":"2026-12-21T20:10:55.531Z","elapsedMs":151473,"cycle":1,"event":"stage.started","stage":"overflow"}
+{"time":"2026-12-21T20:11:30.515Z","elapsedMs":186457,"cycle":1,"event":"stage.completed","stage":"overflow","artifact":"repair-overflow-Ds54OV","workerId":"subagent_1f42cc31-8c99-4656-ac93-eac07310b8c6","delegationTraceId":"trace_73ad61b6-0cef-44bb-ab7c-6dcb5c08d09f"}
+{"time":"2026-12-21T20:11:30.529Z","elapsedMs":186471,"cycle":1,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-21T20:11:30.534Z","elapsedMs":186476,"cycle":1,"event":"stage.started","stage":"sonar"}
+{"time":"2026-12-21T20:11:34.253Z","elapsedMs":190195,"cycle":1,"event":"stage.completed","stage":"sonar","artifact":"scan-CP2JO7"}
+{"time":"2026-12-21T20:11:34.259Z","elapsedMs":190201,"cycle":1,"event":"cycle.completed"}
+{"time":"2026-12-21T20:53:24.140Z","elapsedMs":2700082,"cycle":1,"event":"interval.elapsed"}
+{"time":"2026-12-21T20:53:24.155Z","elapsedMs":2700097,"cycle":2,"event":"cycle.started"}
+{"time":"2026-12-21T20:53:24.162Z","elapsedMs":2700103,"cycle":2,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-21T20:53:33.854Z","elapsedMs":2709796,"cycle":2,"event":"stage.completed","stage":"ui","artifact":"run-5x8zNs","omega":{"traceId":"trace_41c43444-015a-41f2-abe7-00d67123b2fd","callId":"react_call_0","tool":"inspect_ui"}}
+{"time":"2026-12-21T20:53:33.861Z","elapsedMs":2709803,"cycle":2,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-21T20:53:53.995Z","elapsedMs":2729937,"cycle":2,"event":"stage.completed","stage":"resilience","artifact":"resilience-OCltO2","omega":{"traceId":"trace_caa0e3a6-0576-4e40-8a88-63fc8ba7ca50","callId":"react_call_0","tool":"inspect_resilience"}}
+{"time":"2026-12-21T20:53:54.002Z","elapsedMs":2729944,"cycle":2,"event":"stage.started","stage":"game"}
+{"time":"2026-12-21T20:53:54.008Z","elapsedMs":2729950,"cycle":2,"event":"model.skipped","stage":"game","reason":"autonomous episode already attempted; local replay only"}
+{"time":"2026-12-21T20:53:59.884Z","elapsedMs":2735826,"cycle":2,"event":"stage.completed","stage":"game","artifact":"game-Zy4nKc"}
+{"time":"2026-12-21T20:53:59.897Z","elapsedMs":2735839,"cycle":2,"event":"stage.skipped","stage":"duplicate","reason":"already attempted for this revision"}
+{"time":"2026-12-21T20:53:59.905Z","elapsedMs":2735846,"cycle":2,"event":"stage.skipped","stage":"overflow","reason":"already attempted for this revision"}
+{"time":"2026-12-21T20:53:59.911Z","elapsedMs":2735853,"cycle":2,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-21T20:53:59.916Z","elapsedMs":2735858,"cycle":2,"event":"cycle.completed"}
+{"time":"2026-12-21T21:38:24.155Z","elapsedMs":5400097,"cycle":2,"event":"interval.elapsed"}
+{"time":"2026-12-21T21:38:24.171Z","elapsedMs":5400113,"cycle":3,"event":"cycle.started"}
+{"time":"2026-12-21T21:38:24.178Z","elapsedMs":5400120,"cycle":3,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-21T21:38:34.054Z","elapsedMs":5409996,"cycle":3,"event":"stage.completed","stage":"ui","artifact":"run-CENbT0","omega":{"traceId":"trace_880875d6-d7c8-4474-ae70-98d3ce3e4f48","callId":"react_call_0","tool":"inspect_ui"}}
+{"time":"2026-12-21T21:38:34.060Z","elapsedMs":5410002,"cycle":3,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-21T21:38:51.171Z","elapsedMs":5427113,"cycle":3,"event":"stage.completed","stage":"resilience","artifact":"resilience-mXsRsp","omega":{"traceId":"trace_40cc09db-c4d3-445e-a570-dfddf689307e","callId":"react_call_0","tool":"inspect_resilience"}}
+{"time":"2026-12-21T21:38:51.178Z","elapsedMs":5427120,"cycle":3,"event":"stage.started","stage":"game"}
+{"time":"2026-12-21T21:38:51.184Z","elapsedMs":5427126,"cycle":3,"event":"model.skipped","stage":"game","reason":"autonomous episode already attempted; local replay only"}
+{"time":"2026-12-21T21:38:57.155Z","elapsedMs":5433097,"cycle":3,"event":"stage.completed","stage":"game","artifact":"game-iPNbnW"}
+{"time":"2026-12-21T21:38:57.160Z","elapsedMs":5433102,"cycle":3,"event":"stage.skipped","stage":"duplicate","reason":"already attempted for this revision"}
+{"time":"2026-12-21T21:38:57.166Z","elapsedMs":5433108,"cycle":3,"event":"stage.skipped","stage":"overflow","reason":"already attempted for this revision"}
+{"time":"2026-12-21T21:38:57.171Z","elapsedMs":5433113,"cycle":3,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-21T21:38:57.178Z","elapsedMs":5433120,"cycle":3,"event":"cycle.completed"}
+{"time":"2026-12-21T22:23:24.174Z","elapsedMs":8100116,"cycle":3,"event":"interval.elapsed"}
+{"time":"2026-12-21T22:23:24.188Z","elapsedMs":8100130,"cycle":4,"event":"cycle.started"}
+{"time":"2026-12-21T22:23:24.195Z","elapsedMs":8100137,"cycle":4,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-21T22:23:34.294Z","elapsedMs":8110237,"cycle":4,"event":"stage.completed","stage":"ui","artifact":"run-MqGo2I","omega":{"traceId":"trace_60dc9eea-1c5f-4a75-b210-bcc09d203293","callId":"react_call_0","tool":"inspect_ui"}}
+{"time":"2026-12-21T22:23:34.301Z","elapsedMs":8110243,"cycle":4,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-21T22:23:55.257Z","elapsedMs":8131199,"cycle":4,"event":"stage.completed","stage":"resilience","artifact":"resilience-kAzp4c","omega":{"traceId":"trace_503a77fb-5712-457e-8519-9259ece0510d","callId":"react_call_0","tool":"inspect_resilience"}}
+{"time":"2026-12-21T22:23:55.265Z","elapsedMs":8131207,"cycle":4,"event":"stage.started","stage":"game"}
+{"time":"2026-12-21T22:23:55.273Z","elapsedMs":8131215,"cycle":4,"event":"model.skipped","stage":"game","reason":"autonomous episode already attempted; local replay only"}
+{"time":"2026-12-21T22:24:01.147Z","elapsedMs":8137089,"cycle":4,"event":"stage.completed","stage":"game","artifact":"game-SOkCVl"}
+{"time":"2026-12-21T22:24:01.152Z","elapsedMs":8137094,"cycle":4,"event":"stage.skipped","stage":"duplicate","reason":"already attempted for this revision"}
+{"time":"2026-12-21T22:24:01.158Z","elapsedMs":8137100,"cycle":4,"event":"stage.skipped","stage":"overflow","reason":"already attempted for this revision"}
+{"time":"2026-12-21T22:24:01.165Z","elapsedMs":8137107,"cycle":4,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-21T22:24:01.170Z","elapsedMs":8137112,"cycle":4,"event":"cycle.completed"}
+{"time":"2026-12-21T23:08:24.194Z","elapsedMs":10800136,"cycle":4,"event":"interval.elapsed"}
+{"time":"2026-12-21T23:08:24.201Z","elapsedMs":10800143,"cycle":5,"event":"cycle.started"}
+{"time":"2026-12-21T23:08:24.207Z","elapsedMs":10800149,"cycle":5,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-21T23:08:34.223Z","elapsedMs":10810165,"cycle":5,"event":"stage.completed","stage":"ui","artifact":"run-utRwy2","omega":{"traceId":"trace_5857ffd0-517d-49ae-a931-973b9a5672ab","callId":"react_call_0","tool":"inspect_ui"}}
+{"time":"2026-12-21T23:08:34.231Z","elapsedMs":10810173,"cycle":5,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-21T23:08:51.062Z","elapsedMs":10827004,"cycle":5,"event":"stage.completed","stage":"resilience","artifact":"resilience-TRzChq","omega":{"traceId":"trace_aab4934d-a8cf-4ac1-a0f2-281999e9715e","callId":"react_call_0","tool":"inspect_resilience"}}
+{"time":"2026-12-21T23:08:51.068Z","elapsedMs":10827010,"cycle":5,"event":"stage.started","stage":"game"}
+{"time":"2026-12-21T23:08:51.076Z","elapsedMs":10827018,"cycle":5,"event":"model.skipped","stage":"game","reason":"autonomous episode already attempted; local replay only"}
+{"time":"2026-12-21T23:08:56.998Z","elapsedMs":10832940,"cycle":5,"event":"stage.completed","stage":"game","artifact":"game-qQeTdg"}
+{"time":"2026-12-21T23:08:57.004Z","elapsedMs":10832946,"cycle":5,"event":"stage.skipped","stage":"duplicate","reason":"already attempted for this revision"}
+{"time":"2026-12-21T23:08:57.011Z","elapsedMs":10832953,"cycle":5,"event":"stage.skipped","stage":"overflow","reason":"already attempted for this revision"}
+{"time":"2026-12-21T23:08:57.016Z","elapsedMs":10832958,"cycle":5,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-21T23:08:57.022Z","elapsedMs":10832964,"cycle":5,"event":"cycle.completed"}
+{"time":"2026-12-21T23:53:24.208Z","elapsedMs":13500150,"cycle":5,"event":"interval.elapsed"}
+{"time":"2026-12-21T23:53:24.220Z","elapsedMs":13500162,"cycle":6,"event":"cycle.started"}
+{"time":"2026-12-21T23:53:24.227Z","elapsedMs":13500169,"cycle":6,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-21T23:53:24.233Z","elapsedMs":13500174,"cycle":6,"event":"model.skipped","stage":"ui","reason":"model request limit"}
+{"time":"2026-12-21T23:53:30.805Z","elapsedMs":13506746,"cycle":6,"event":"stage.completed","stage":"ui","artifact":"run-BrWTEi"}
+{"time":"2026-12-21T23:53:30.810Z","elapsedMs":13506752,"cycle":6,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-21T23:53:30.817Z","elapsedMs":13506759,"cycle":6,"event":"model.skipped","stage":"resilience","reason":"model request limit"}
+{"time":"2026-12-21T23:53:44.173Z","elapsedMs":13520115,"cycle":6,"event":"stage.completed","stage":"resilience","artifact":"resilience-4eESxC"}
+{"time":"2026-12-21T23:53:44.178Z","elapsedMs":13520120,"cycle":6,"event":"stage.started","stage":"game"}
+{"time":"2026-12-21T23:53:44.184Z","elapsedMs":13520126,"cycle":6,"event":"model.skipped","stage":"game","reason":"autonomous episode already attempted; local replay only"}
+{"time":"2026-12-21T23:53:50.046Z","elapsedMs":13525987,"cycle":6,"event":"stage.completed","stage":"game","artifact":"game-7gwDpA"}
+{"time":"2026-12-21T23:53:50.053Z","elapsedMs":13525995,"cycle":6,"event":"stage.skipped","stage":"duplicate","reason":"already attempted for this revision"}
+{"time":"2026-12-21T23:53:50.059Z","elapsedMs":13526001,"cycle":6,"event":"stage.skipped","stage":"overflow","reason":"already attempted for this revision"}
+{"time":"2026-12-21T23:53:50.066Z","elapsedMs":13526008,"cycle":6,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-21T23:53:50.074Z","elapsedMs":13526016,"cycle":6,"event":"cycle.completed"}
+{"time":"2026-12-22T00:38:24.220Z","elapsedMs":16200163,"cycle":6,"event":"interval.elapsed"}
+{"time":"2026-12-22T00:38:24.234Z","elapsedMs":16200177,"cycle":7,"event":"cycle.started"}
+{"time":"2026-12-22T00:38:24.242Z","elapsedMs":16200184,"cycle":7,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-22T00:38:24.248Z","elapsedMs":16200190,"cycle":7,"event":"model.skipped","stage":"ui","reason":"model request limit"}
+{"time":"2026-12-22T00:38:30.576Z","elapsedMs":16206518,"cycle":7,"event":"stage.completed","stage":"ui","artifact":"run-KFJgW1"}
+{"time":"2026-12-22T00:38:30.582Z","elapsedMs":16206524,"cycle":7,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-22T00:38:30.588Z","elapsedMs":16206529,"cycle":7,"event":"model.skipped","stage":"resilience","reason":"model request limit"}
+{"time":"2026-12-22T00:38:44.043Z","elapsedMs":16219985,"cycle":7,"event":"stage.completed","stage":"resilience","artifact":"resilience-4JERcJ"}
+{"time":"2026-12-22T00:38:44.050Z","elapsedMs":16219992,"cycle":7,"event":"stage.started","stage":"game"}
+{"time":"2026-12-22T00:38:44.056Z","elapsedMs":16219998,"cycle":7,"event":"model.skipped","stage":"game","reason":"autonomous episode already attempted; local replay only"}
+{"time":"2026-12-22T00:38:50.011Z","elapsedMs":16225953,"cycle":7,"event":"stage.completed","stage":"game","artifact":"game-dYLZVI"}
+{"time":"2026-12-22T00:38:50.017Z","elapsedMs":16225959,"cycle":7,"event":"stage.skipped","stage":"duplicate","reason":"already attempted for this revision"}
+{"time":"2026-12-22T00:38:50.023Z","elapsedMs":16225965,"cycle":7,"event":"stage.skipped","stage":"overflow","reason":"already attempted for this revision"}
+{"time":"2026-12-22T00:38:50.029Z","elapsedMs":16225970,"cycle":7,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-22T00:38:50.034Z","elapsedMs":16225976,"cycle":7,"event":"cycle.completed"}
+{"time":"2026-12-22T01:23:26.086Z","elapsedMs":18900184,"cycle":7,"event":"interval.elapsed"}
+{"time":"2026-12-22T01:23:26.097Z","elapsedMs":18900194,"cycle":8,"event":"cycle.started"}
+{"time":"2026-12-22T01:23:26.104Z","elapsedMs":18900202,"cycle":8,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-22T01:23:26.110Z","elapsedMs":18900208,"cycle":8,"event":"model.skipped","stage":"ui","reason":"model request limit"}
+{"time":"2026-12-22T01:23:32.548Z","elapsedMs":18906645,"cycle":8,"event":"stage.completed","stage":"ui","artifact":"run-f3xbZE"}
+{"time":"2026-12-22T01:23:32.554Z","elapsedMs":18906651,"cycle":8,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-22T01:23:32.560Z","elapsedMs":18906658,"cycle":8,"event":"model.skipped","stage":"resilience","reason":"model request limit"}
+{"time":"2026-12-22T01:23:46.045Z","elapsedMs":18920142,"cycle":8,"event":"stage.completed","stage":"resilience","artifact":"resilience-sAW2xx"}
+{"time":"2026-12-22T01:23:46.051Z","elapsedMs":18920148,"cycle":8,"event":"stage.started","stage":"game"}
+{"time":"2026-12-22T01:23:46.056Z","elapsedMs":18920154,"cycle":8,"event":"model.skipped","stage":"game","reason":"autonomous episode already attempted; local replay only"}
+{"time":"2026-12-22T01:23:51.953Z","elapsedMs":18926051,"cycle":8,"event":"stage.completed","stage":"game","artifact":"game-F3bHqP"}
+{"time":"2026-12-22T01:23:51.961Z","elapsedMs":18926058,"cycle":8,"event":"stage.skipped","stage":"duplicate","reason":"already attempted for this revision"}
+{"time":"2026-12-22T01:23:51.967Z","elapsedMs":18926065,"cycle":8,"event":"stage.skipped","stage":"overflow","reason":"already attempted for this revision"}
+{"time":"2026-12-22T01:23:51.974Z","elapsedMs":18926072,"cycle":8,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-22T01:23:51.980Z","elapsedMs":18926077,"cycle":8,"event":"cycle.completed"}
+{"time":"2026-12-22T02:08:26.106Z","elapsedMs":21600203,"cycle":8,"event":"interval.elapsed"}
+{"time":"2026-12-22T02:08:26.120Z","elapsedMs":21600217,"cycle":9,"event":"cycle.started"}
+{"time":"2026-12-22T02:08:26.127Z","elapsedMs":21600224,"cycle":9,"event":"stage.started","stage":"ui"}
+{"time":"2026-12-22T02:08:26.134Z","elapsedMs":21600231,"cycle":9,"event":"model.skipped","stage":"ui","reason":"model request limit"}
+{"time":"2026-12-22T02:08:32.527Z","elapsedMs":21606624,"cycle":9,"event":"stage.completed","stage":"ui","artifact":"run-J5dJRs"}
+{"time":"2026-12-22T02:08:32.532Z","elapsedMs":21606630,"cycle":9,"event":"stage.started","stage":"resilience"}
+{"time":"2026-12-22T02:08:32.538Z","elapsedMs":21606636,"cycle":9,"event":"model.skipped","stage":"resilience","reason":"model request limit"}
+{"time":"2026-12-22T02:08:46.069Z","elapsedMs":21620166,"cycle":9,"event":"stage.completed","stage":"resilience","artifact":"resilience-k0MLX1"}
+{"time":"2026-12-22T02:08:46.075Z","elapsedMs":21620173,"cycle":9,"event":"stage.started","stage":"game"}
+{"time":"2026-12-22T02:08:46.083Z","elapsedMs":21620180,"cycle":9,"event":"model.skipped","stage":"game","reason":"autonomous episode already attempted; local replay only"}
+{"time":"2026-12-22T02:08:51.969Z","elapsedMs":21626066,"cycle":9,"event":"stage.completed","stage":"game","artifact":"game-rdThCz"}
+{"time":"2026-12-22T02:08:51.979Z","elapsedMs":21626076,"cycle":9,"event":"stage.skipped","stage":"duplicate","reason":"already attempted for this revision"}
+{"time":"2026-12-22T02:08:51.986Z","elapsedMs":21626084,"cycle":9,"event":"stage.skipped","stage":"overflow","reason":"already attempted for this revision"}
+{"time":"2026-12-22T02:08:51.993Z","elapsedMs":21626090,"cycle":9,"event":"stage.skipped","stage":"beacon","reason":"repair limit"}
+{"time":"2026-12-22T02:08:51.999Z","elapsedMs":21626096,"cycle":9,"event":"cycle.completed"}
+{"time":"2026-12-22T02:13:25.922Z","elapsedMs":21900020,"cycle":9,"event":"interval.elapsed"}
+{"time":"2026-12-22T02:13:26.851Z","elapsedMs":21900948,"cycle":9,"event":"run.completed"}

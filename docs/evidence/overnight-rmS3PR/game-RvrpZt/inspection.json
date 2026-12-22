@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "objective": "Collect three energy cells, then reach the exit to light the relay.",
+  "observation": "visible DOM",
+  "fingerprint": "70214cafd418856711e1785e654b1f1204be0e72f3bdc1009978b643a41572bf",
+  "startedAt": "2026-12-21T20:09:03.554Z",
+  "limits": {
+    "maxActions": 16,
+    "maxRequests": 16,
+    "timeoutMs": 240000
+  },
+  "outcome": "budget",
+  "mode": "omega",
+  "requests": 16,
+  "actions": [
+    {
+      "time": "2026-12-21T20:09:07.879Z",
+      "action": "right",
+      "state": {
+        "board": [
+          "#######",
+          "#S@..E#",
+          "#.##..#",
+          "#C..C.#",
+          "#######"
+        ],
+        "position": 9,
+        "score": 100,
+        "cells": 1,
+        "phase": "Playing",
+        "status": "Relay offline. Collect all three cells.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_04dc04a8-238e-40b3-868c-cf3010e7a8a3",
+        "callId": "4d7740cb-5ae1-4925-ba28-4551f8d745e5",
+        "tool": "game_right"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:11.328Z",
+      "action": "left",
+      "state": {
+        "board": [
+          "#######",
+          "#@...E#",
+          "#.##..#",
+          "#C..C.#",
+          "#######"
+        ],
+        "position": 8,
+        "score": 100,
+        "cells": 1,
+        "phase": "Playing",
+        "status": "Relay offline. Collect all three cells.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_27526305-d37d-4289-9b54-2aa6de81b2ad",
+        "callId": "b92a6181-88f9-4621-aa78-6d7a75fd6477",
+        "tool": "game_left"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:15.317Z",
+      "action": "down",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#@##..#",
+          "#C..C.#",
+          "#######"
+        ],
+        "position": 15,
+        "score": 100,
+        "cells": 1,
+        "phase": "Playing",
+        "status": "Relay offline. Collect all three cells.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_c41fabda-c5eb-44ac-a564-4f2472070cd3",
+        "callId": "4a3f285f-559e-4e62-a53f-6535c117c9de",
+        "tool": "game_down"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:17.604Z",
+      "action": "down",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#@..C.#",
+          "#######"
+        ],
+        "position": 22,
+        "score": 200,
+        "cells": 2,
+        "phase": "Playing",
+        "status": "Relay offline. Collect all three cells.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_3d4c0855-65f0-4439-8a2e-aec0841bb58f",
+        "callId": "9de35d99-b0e4-4fa4-a1ea-88fa4fb63ad9",
+        "tool": "game_down"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:20.944Z",
+      "action": "right",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#.@.C.#",
+          "#######"
+        ],
+        "position": 23,
+        "score": 200,
+        "cells": 2,
+        "phase": "Playing",
+        "status": "Relay offline. Collect all three cells.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_f10a1f71-415d-4c81-a87d-464da6565e37",
+        "callId": "14fa535d-1740-408a-a495-28d3e1b9716a",
+        "tool": "game_right"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:24.473Z",
+      "action": "right",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#..@C.#",
+          "#######"
+        ],
+        "position": 24,
+        "score": 200,
+        "cells": 2,
+        "phase": "Playing",
+        "status": "Relay offline. Collect all three cells.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_e825b656-da07-437f-9e72-4b10a5776a44",
+        "callId": "00c56ee8-a093-42ff-8602-b33759d3fa3f",
+        "tool": "game_right"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:27.174Z",
+      "action": "right",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#...@.#",
+          "#######"
+        ],
+        "position": 25,
+        "score": 300,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_8b52f99c-fc49-4433-8fd4-aae8bd47441f",
+        "callId": "6d4a2690-710e-4ed9-b638-086d85dac3d7",
+        "tool": "game_right"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:32.509Z",
+      "action": "right",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#....@#",
+          "#######"
+        ],
+        "position": 26,
+        "score": 300,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_756c07de-6c8a-4624-bb13-331bd8871a6f",
+        "callId": "956b2006-ec67-41d4-a3eb-6e71a353a27d",
+        "tool": "game_right"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:35.986Z",
+      "action": "up",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##.@#",
+          "#.....#",
+          "#######"
+        ],
+        "position": 19,
+        "score": 300,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_4c7a4324-b6b1-4be0-8314-4294c278788d",
+        "callId": "7a841fbb-00aa-4759-8e84-6e5a038463b1",
+        "tool": "game_up"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:40.094Z",
+      "action": "down",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#....@#",
+          "#######"
+        ],
+        "position": 26,
+        "score": 300,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_518a033c-ea46-4fe2-9dbd-66d0576df5d2",
+        "callId": "be23e9d4-fa1e-4bc4-92be-5567f78b48c7",
+        "tool": "game_down"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:44.721Z",
+      "action": "left",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#...@.#",
+          "#######"
+        ],
+        "position": 25,
+        "score": 400,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_2a1b2554-4497-4ba2-a79b-2312f20aff01",
+        "callId": "8efb134c-e2e5-489a-a42c-85601582c6d7",
+        "tool": "game_left"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:49.126Z",
+      "action": "up",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##@.#",
+          "#.....#",
+          "#######"
+        ],
+        "position": 18,
+        "score": 400,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_46faea07-a8cb-430f-a21e-d59095cd0f7b",
+        "callId": "95af5e71-7216-4d7c-a935-3aa9483f02b9",
+        "tool": "game_up"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:53.958Z",
+      "action": "down",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#...@.#",
+          "#######"
+        ],
+        "position": 25,
+        "score": 500,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_5dfd6117-1f42-4551-bfe9-899965c5bb7d",
+        "callId": "18e9a0a5-ee2c-4f89-b677-1d2ff45bdc3a",
+        "tool": "game_down"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:56.905Z",
+      "action": "left",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#..@..#",
+          "#######"
+        ],
+        "position": 24,
+        "score": 500,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_7cd532b4-b7c6-4ea8-8cb7-461f95be8be1",
+        "callId": "07d3ddb5-bcbd-4418-924a-c4f4f86dd9dc",
+        "tool": "game_left"
+      }
+    },
+    {
+      "time": "2026-12-21T20:09:59.167Z",
+      "action": "right",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#...@.#",
+          "#######"
+        ],
+        "position": 25,
+        "score": 600,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_8af6169c-3e85-49bf-a369-76ecfcc2a997",
+        "callId": "b73e384c-8b83-4bb7-9acf-8ccc81a05a8d",
+        "tool": "game_right"
+      }
+    },
+    {
+      "time": "2026-12-21T20:10:04.821Z",
+      "action": "left",
+      "state": {
+        "board": [
+          "#######",
+          "#S...E#",
+          "#.##..#",
+          "#..@..#",
+          "#######"
+        ],
+        "position": 24,
+        "score": 600,
+        "cells": 3,
+        "phase": "Playing",
+        "status": "Exit unlocked. Bring the cells to the relay.",
+        "overflow": 0
+      },
+      "receipt": {
+        "traceId": "trace_5c31bcb9-59b7-4195-9392-485cb117bd37",
+        "callId": "1ddaff9a-6655-4fb5-aea6-cbbb7a7d3840",
+        "tool": "game_left"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "kind": "game-score",
+      "expected": "Score 300 for 3 unique cells",
+      "observed": "Score 400 with 3 unique cells",
+      "id": "G1",
+      "timestamp": "2026-12-21T20:10:06.563Z",
+      "severity": "moderate",
+      "inputs": [
+        "right",
+        "left",
+        "down",
+        "down",
+        "right",
+        "right",
+        "right",
+        "right",
+        "up",
+        "down",
+        "left"
+      ],
+      "screenshot": "G1.png",
+      "screenshotSha256": "7ded1e5f048ec03d106ce318b08cb3f0d851ab419d97ece60ee4682142ae2f5e",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 960
+      },
+      "reproduction": "verified",
+      "origin": "autonomous"
+    },
+    {
+      "kind": "game-restart",
+      "expected": "Start tile, 0 cells, score 0, playing",
+      "observed": "1 cells, score 100, Playing, tile 8",
+      "id": "G2",
+      "timestamp": "2026-12-21T20:10:07.688Z",
+      "severity": "serious",
+      "inputs": [
+        "up",
+        "right",
+        "pause",
+        "left",
+        "pause",
+        "left",
+        "right",
+        "restart"
+      ],
+      "screenshot": "G2.png",
+      "screenshotSha256": "bfd369ab66d156ccb3922c68038e563db8b9ddae9285654bf09a8cf4ce464929",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "reproduction": "verified",
+      "origin": "local-check"
+    }
+  ],
+  "suspected": [
+    {
+      "kind": "game-score",
+      "step": 11
+    }
+  ],
+  "state": {
+    "board": [
+      "#######",
+      "#S...E#",
+      "#.##..#",
+      "#..@..#",
+      "#######"
+    ],
+    "position": 24,
+    "score": 600,
+    "cells": 3,
+    "phase": "Playing",
+    "status": "Exit unlocked. Bring the cells to the relay.",
+    "overflow": 0
+  },
+  "initial": {
+    "board": [
+      "#######",
+      "#@C..E#",
+      "#.##..#",
+      "#C..C.#",
+      "#######"
+    ],
+    "position": 8,
+    "score": 0,
+    "cells": 0,
+    "phase": "Playing",
+    "status": "Relay offline. Collect all three cells.",
+    "overflow": 0
+  },
+  "preview": "beacon.png",
+  "previewSha256": "64ee9951a07adadc5f67c92fda6cf40ee5a81acd52fcd7223a2e6f2d69901a2d",
+  "finishedAt": "2026-12-21T20:10:07.688Z"
+}
