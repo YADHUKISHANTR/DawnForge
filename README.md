@@ -22,7 +22,7 @@ By morning, developers receive an evidence-driven report with prioritized findin
 
 ## Demo video
 
-[Watch the original DawnForge demonstration](https://www.youtube.com/watch?v=3jHmy59S_fE)
+[Watch the complete DawnForge hackathon demonstration](https://www.youtube.com/watch?v=3jHmy59S_fE)
 
 The original demonstration predates the completed Milestone 8 integration.
 
