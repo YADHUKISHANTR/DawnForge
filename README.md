@@ -22,7 +22,7 @@ By morning, developers receive an evidence-driven report with prioritized findin
 
 ## Demo video
 
-[Watch the original DawnForge demonstration](https://youtu.be/8tZh5EweYEg)
+[Watch the complete DawnForge hackathon demonstration](https://www.youtube.com/watch?v=3jHmy59S_fE)
 
 The original demonstration predates the completed Milestone 8 integration.
 
@@ -318,7 +318,6 @@ The complete `artifacts/` and `.dawnforge-sonar/` directories are Git-ignored. A
 - **Tirion:** Primary development and automated repair worker.
 - **Omega:** Agent orchestration, autonomous testing, gameplay and SonarQube repair delegation.
 - **ChatGPT:** Project planning, development guidance and documentation.
-- **Google Gemini:** Three-second logo animation for the demo video.
 
 ## Documentation
 
